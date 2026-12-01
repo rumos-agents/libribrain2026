@@ -1,0 +1,155 @@
+Current lb/train.py formula (verified by reading the file):
+  select_tau = float(cfg.get("select_tau", 0.0)); assert select_tau in TAUS
+  score = r.get(f"val_sentence/tau{select_tau}/bacc10", -1)   # single fixed tau, never max()
+
+=== /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/ctrl_timing/A1_meg (6 eval points) ===
+  step=  500  stored val_score=0.2556  tau0=0.2556  tau0.5=0.2305  tau1.0=0.2284  -> fixed-tau0
+  step= 1000  stored val_score=0.3411  tau0=0.3411  tau0.5=0.3235  tau1.0=0.3018  -> fixed-tau0
+  step= 1500  stored val_score=0.3689  tau0=0.3689  tau0.5=0.3490  tau1.0=0.3271  -> fixed-tau0
+  step= 2000  stored val_score=0.3825  tau0=0.3825  tau0.5=0.3665  tau1.0=0.3446  -> fixed-tau0
+  step= 2500  stored val_score=0.4085  tau0=0.4085  tau0.5=0.3998  tau1.0=0.3570  -> fixed-tau0
+  step= 3000  stored val_score=0.4090  tau0=0.4090  tau0.5=0.4029  tau1.0=0.3671  -> fixed-tau0
+  best.pt: step=3000 stored val_score=0.4090 vs val_sentence/tau0.0/bacc10=0.4090 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/ctrl_timing/A1_zero_meg (6 eval points) ===
+  step=  500  stored val_score=0.2564  tau0=0.2564  tau0.5=0.2374  tau1.0=0.2361  -> fixed-tau0
+  step= 1000  stored val_score=0.2381  tau0=0.2381  tau0.5=0.2538  tau1.0=0.2285  -> fixed-tau0
+  step= 1500  stored val_score=0.2435  tau0=0.2435  tau0.5=0.2347  tau1.0=0.2332  -> fixed-tau0
+  step= 2000  stored val_score=0.2632  tau0=0.2632  tau0.5=0.2432  tau1.0=0.2467  -> fixed-tau0
+  step= 2500  stored val_score=0.2755  tau0=0.2755  tau0.5=0.2523  tau1.0=0.2438  -> fixed-tau0
+  step= 3000  stored val_score=0.2750  tau0=0.2750  tau0.5=0.2546  tau1.0=0.2437  -> fixed-tau0
+  best.pt: step=2500 stored val_score=0.2755 vs val_sentence/tau0.0/bacc10=0.2755 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/gpu_smoke/A0 (6 eval points) ===
+  step=  500  stored val_score=0.2562  tau0=0.2309  tau0.5=0.2562  tau1.0=0.2486  -> MAX-OVER-TAU
+  step= 1000  stored val_score=0.2840  tau0=0.2683  tau0.5=0.2665  tau1.0=0.2840  -> MAX-OVER-TAU
+  step= 1500  stored val_score=0.2787  tau0=0.2656  tau0.5=0.2787  tau1.0=0.2678  -> MAX-OVER-TAU
+  step= 2000  stored val_score=0.2922  tau0=0.2746  tau0.5=0.2922  tau1.0=0.2918  -> MAX-OVER-TAU
+  step= 2500  stored val_score=0.2912  tau0=0.2693  tau0.5=0.2850  tau1.0=0.2912  -> MAX-OVER-TAU
+  step= 3000  stored val_score=0.2987  tau0=0.2808  tau0.5=0.2987  tau1.0=0.2967  -> MAX-OVER-TAU
+  best.pt: step=3000 stored val_score=0.2987 vs val_sentence/tau0.0/bacc10=0.2808 (diff +0.0179)  cfg select_tau in run_info=None
+
+=== /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/gpu_smoke/A1 (6 eval points) ===
+  step=  500  stored val_score=0.3416  tau0=0.2923  tau0.5=0.3277  tau1.0=0.3416  -> MAX-OVER-TAU
+  step= 1000  stored val_score=0.4060  tau0=0.3804  tau0.5=0.4060  tau1.0=0.3947  -> MAX-OVER-TAU
+  step= 1500  stored val_score=0.4717  tau0=0.4170  tau0.5=0.4580  tau1.0=0.4717  -> MAX-OVER-TAU
+  step= 2000  stored val_score=0.5123  tau0=0.4617  tau0.5=0.5123  tau1.0=0.4881  -> MAX-OVER-TAU
+  step= 2500  stored val_score=0.5095  tau0=0.4553  tau0.5=0.5095  tau1.0=0.5083  -> MAX-OVER-TAU
+  step= 3000  stored val_score=0.5243  tau0=0.4602  tau0.5=0.5115  tau1.0=0.5243  -> MAX-OVER-TAU
+  best.pt: step=3000 stored val_score=0.5243 vs val_sentence/tau0.0/bacc10=0.4602 (diff +0.0640)  cfg select_tau in run_info=None
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/h51 (2 eval points) ===
+  step=   15  stored val_score=0.2306  tau0=0.2306  tau0.5=0.1296  tau1.0=0.0926  -> fixed-tau0
+  step=   30  stored val_score=0.1841  tau0=0.1841  tau0.5=0.1667  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2306 vs val_sentence/tau0.0/bacc10=0.2306 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/meg (2 eval points) ===
+  step=   15  stored val_score=0.2766  tau0=0.2766  tau0.5=0.1556  tau1.0=0.0370  -> fixed-tau0
+  step=   30  stored val_score=0.2431  tau0=0.2431  tau0.5=0.1741  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2766 vs val_sentence/tau0.0/bacc10=0.2766 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/zero (2 eval points) ===
+  step=   15  stored val_score=0.2729  tau0=0.2729  tau0.5=0.1667  tau1.0=0.1481  -> fixed-tau0
+  step=   30  stored val_score=0.3011  tau0=0.3011  tau0.5=0.1852  tau1.0=0.1481  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.3011 vs val_sentence/tau0.0/bacc10=0.3011 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/A0_hybrid (2 eval points) ===
+  step=   15  stored val_score=0.2281  tau0=0.2281  tau0.5=0.1587  tau1.0=0.1054  -> fixed-tau0
+  step=   30  stored val_score=0.2123  tau0=0.2123  tau0.5=0.1122  tau1.0=0.0896  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2281 vs val_sentence/tau0.0/bacc10=0.2281 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/full_tau0 (2 eval points) ===
+  step=   15  stored val_score=0.0926  tau0=0.2090  tau0.5=0.1456  tau1.0=0.0926  -> other
+  step=   30  stored val_score=0.0741  tau0=0.2838  tau0.5=0.2024  tau1.0=0.0741  -> other
+  best.pt: step=15 stored val_score=0.0926 vs val_sentence/tau0.0/bacc10=0.2090 (diff -0.1164)  cfg select_tau in run_info=1.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/hybrid_tau1 (2 eval points) ===
+  step=   15  stored val_score=0.2574  tau0=0.2574  tau0.5=0.1111  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2506  tau0=0.2506  tau0.5=0.0926  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2574 vs val_sentence/tau0.0/bacc10=0.2574 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/v50_tau1 (2 eval points) ===
+  step=   15  stored val_score=0.2540  tau0=0.2540  tau0.5=0.1111  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2633  tau0=0.2633  tau0.5=0.0926  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.2633 vs val_sentence/tau0.0/bacc10=0.2633 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_multi/A0 (2 eval points) ===
+  step=   15  stored val_score=0.2118  tau0=0.2118  tau0.5=0.1593  tau1.0=0.1294  -> fixed-tau0
+  step=   30  stored val_score=0.2431  tau0=0.2431  tau0.5=0.1868  tau1.0=0.1373  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.2431 vs val_sentence/tau0.0/bacc10=0.2431 (diff +0.0000)  cfg select_tau in run_info=None
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_multi/A1 (2 eval points) ===
+  step=   15  stored val_score=0.2160  tau0=0.2160  tau0.5=0.0797  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2339  tau0=0.2339  tau0.5=0.1084  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.2339 vs val_sentence/tau0.0/bacc10=0.2339 (diff +0.0000)  cfg select_tau in run_info=None
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_tau/A1_tau0 (2 eval points) ===
+  step=   15  stored val_score=0.0741  tau0=0.2210  tau0.5=0.2209  tau1.0=0.0741  -> other
+  step=   30  stored val_score=0.1111  tau0=0.2259  tau0.5=0.1852  tau1.0=0.1111  -> other
+  best.pt: step=30 stored val_score=0.1111 vs val_sentence/tau0.0/bacc10=0.2259 (diff -0.1148)  cfg select_tau in run_info=1.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_tau/A1_trainTau1 (2 eval points) ===
+  step=   15  stored val_score=0.2593  tau0=0.2593  tau0.5=0.2037  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2394  tau0=0.2394  tau0.5=0.1296  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2593 vs val_sentence/tau0.0/bacc10=0.2593 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_v2/a4b1 (2 eval points) ===
+  step=   15  stored val_score=0.2885  tau0=0.2885  tau0.5=0.0741  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2885  tau0=0.2885  tau0.5=0.1891  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=15 stored val_score=0.2885 vs val_sentence/tau0.0/bacc10=0.2885 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_v2/plain_tau1 (2 eval points) ===
+  step=   15  stored val_score=0.0741  tau0=0.2824  tau0.5=0.0877  tau1.0=0.0741  -> other
+  step=   30  stored val_score=0.0741  tau0=0.3386  tau0.5=0.1901  tau1.0=0.0741  -> other
+  best.pt: step=15 stored val_score=0.0741 vs val_sentence/tau0.0/bacc10=0.2824 (diff -0.2083)  cfg select_tau in run_info=1.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/A0_a4 (4 eval points) ===
+  step=   15  stored val_score=0.3110  tau0=0.3110  tau0.5=0.2821  tau1.0=0.2077  -> fixed-tau0
+  step=   30  stored val_score=0.2925  tau0=0.2925  tau0.5=0.2316  tau1.0=0.1553  -> fixed-tau0
+  step=   15  stored val_score=0.2630  tau0=0.2630  tau0.5=0.2300  tau1.0=0.1884  -> fixed-tau0
+  step=   30  stored val_score=0.2657  tau0=0.2657  tau0.5=0.2343  tau1.0=0.2597  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.2657 vs val_sentence/tau0.0/bacc10=0.2657 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a0 (4 eval points) ===
+  step=   15  stored val_score=0.2973  tau0=0.2973  tau0.5=0.2019  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.3198  tau0=0.3198  tau0.5=0.1667  tau1.0=0.0741  -> fixed-tau0
+  step=   15  stored val_score=0.2108  tau0=0.2108  tau0.5=0.1687  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2608  tau0=0.2608  tau0.5=0.2222  tau1.0=0.0741  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.2608 vs val_sentence/tau0.0/bacc10=0.2608 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a4 (4 eval points) ===
+  step=   15  stored val_score=0.2428  tau0=0.2428  tau0.5=0.1477  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2672  tau0=0.2672  tau0.5=0.2006  tau1.0=0.0766  -> fixed-tau0
+  step=   15  stored val_score=0.3119  tau0=0.3119  tau0.5=0.1825  tau1.0=0.1111  -> fixed-tau0
+  step=   30  stored val_score=0.3360  tau0=0.3360  tau0.5=0.1825  tau1.0=0.1111  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.3360 vs val_sentence/tau0.0/bacc10=0.3360 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a4_b1 (4 eval points) ===
+  step=   15  stored val_score=0.2958  tau0=0.2958  tau0.5=0.1379  tau1.0=0.0741  -> fixed-tau0
+  step=   30  stored val_score=0.2691  tau0=0.2691  tau0.5=0.1609  tau1.0=0.0370  -> fixed-tau0
+  step=   15  stored val_score=0.3009  tau0=0.3009  tau0.5=0.1926  tau1.0=0.1667  -> fixed-tau0
+  step=   30  stored val_score=0.3357  tau0=0.3357  tau0.5=0.1741  tau1.0=0.1667  -> fixed-tau0
+  best.pt: step=30 stored val_score=0.3357 vs val_sentence/tau0.0/bacc10=0.3357 (diff +0.0000)  cfg select_tau in run_info=0.0
+
+=== SUMMARY: runs whose stored val_score disagrees with the current fixed-tau0 formula ===
+  /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/ctrl_timing/A1_meg best_step=3000  stored=0.4090 tau0=0.4090 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/ctrl_timing/A1_zero_meg best_step=2500  stored=0.2755 tau0=0.2755 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/gpu_smoke/A0 best_step=3000  stored=0.2987 tau0=0.2808 diff=+0.0179  -> LEAK (max-over-tau at some/all eval points)
+  /home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/gpu_smoke/A1 best_step=3000  stored=0.5243 tau0=0.4602 diff=+0.0640  -> LEAK (max-over-tau at some/all eval points)
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/h51 best_step=15    stored=0.2306 tau0=0.2306 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/meg best_step=15    stored=0.2766 tau0=0.2766 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ctrl/zero best_step=30    stored=0.3011 tau0=0.3011 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/A0_hybrid best_step=15    stored=0.2281 tau0=0.2281 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/full_tau0 best_step=15    stored=0.0926 tau0=0.2090 diff=-0.1164  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/hybrid_tau1 best_step=15    stored=0.2574 tau0=0.2574 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads/v50_tau1 best_step=30    stored=0.2633 tau0=0.2633 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_multi/A0 best_step=30    stored=0.2431 tau0=0.2431 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_multi/A1 best_step=30    stored=0.2339 tau0=0.2339 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_tau/A1_tau0 best_step=30    stored=0.1111 tau0=0.2259 diff=-0.1148  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_tau/A1_trainTau1 best_step=15    stored=0.2593 tau0=0.2593 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_v2/a4b1 best_step=15    stored=0.2885 tau0=0.2885 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_v2/plain_tau1 best_step=15    stored=0.0741 tau0=0.2824 diff=-0.2083  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/A0_a4 best_step=30    stored=0.2657 tau0=0.2657 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a0 best_step=30    stored=0.2608 tau0=0.2608 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a4 best_step=30    stored=0.3360 tau0=0.3360 diff=+0.0000  -> consistent with fixed tau0
+  /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_weighted/a4_b1 best_step=30    stored=0.3357 tau0=0.3357 diff=+0.0000  -> consistent with fixed tau0

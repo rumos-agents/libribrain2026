@@ -1,0 +1,51 @@
+[00:43:51] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[00:43:58] sessions selected 4 of 166; events+index in 7s
+[00:43:58] data ready: 4 sessions, 0.9 h, t=7s
+[00:43:58] index: 8036 usable words, train units 239, val units 198
+[00:43:58] broad: 2 subjects, 2 sessions, 0.31 h, 2741 words; 53.1% of train units (= crop share when broad_weight is None)
+[00:43:58]   sub-13..22: 1 subjects, 0.21 h, 1857 words (per subject 0.21 h, 1857 words)
+[00:43:58]   sub-23..32: 1 subjects, 0.10 h, 884 words (per subject 0.10 h, 884 words)
+[00:43:58] broad eval filter: sub-0 texts also heard by loaded broad sessions [('Sherlock1', '12')] excluded from val/test; val units remaining 198 of 198, test units remaining 0 of 0
+[00:43:58] === RUN vit_binary_w03: {"name": "vit_binary_w03", "arch": "A1", "subject_embed": "binary", "broad_weight": 0.3, "alpha": 4.0, "beta": 1.0}
+[00:43:58] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:43:58] subjects: subject_embed binary, broad_weight 0.3 (None = proportional to train units)
+[00:43:58] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:43:58] precision fp32, workers 0, train words 4609, sampling default
+[00:43:58] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:43:59] step 10 loss 18.6316 (CE_V 7.2505, CE_51 2.8453) lr 7.50e-04 18.68 it/s elapsed 1s
+[00:43:59] EVAL val_sentence/tau0.5/bacc10=0.2222 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.2222 val_word/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1591 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=18.9413 ce_v=7.3241 ce51=2.9043 examples=120 word_epochs=0.1080 elapsed=1.1641 val_loss=14.0081 val_score=0.2595 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:00] step 20 loss 18.6766 (CE_V 7.2676, CE_51 2.8523) lr 2.50e-04 10.90 it/s elapsed 1s
+[00:44:00] step 30 loss 18.1976 (CE_V 7.1645, CE_51 2.7583) lr 0.00e+00 19.36 it/s elapsed 2s
+[00:44:00] EVAL val_sentence/tau0.5/bacc10=0.1852 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1852 val_word/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1364 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=18.1976 ce_v=7.1645 ce51=2.7583 examples=240 word_epochs=0.2194 elapsed=2.3057 val_loss=13.7703 val_score=0.2852 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:00] training done: 30 steps, best val_sentence bacc10 0.2852
+[00:44:02] holdout: 960 rows, tau=0.0, best step 30 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/rebased/smoke_broad_ses12/vit_binary_w03/submission_deep.csv
+[00:44:02] RUN_OK vit_binary_w03 best 0.2852 t=12s
+[00:44:02] === RUN vit_persubj: {"name": "vit_persubj", "arch": "A1", "subject_embed": "per_subject", "alpha": 4.0, "beta": 1.0}
+[00:44:02] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:44:02] subjects: subject_embed per_subject, broad_weight None (None = proportional to train units)
+[00:44:02] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:44:02] precision fp32, workers 0, train words 4609, sampling default
+[00:44:02] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:44:03] step 10 loss 17.1509 (CE_V 7.7420, CE_51 2.3522) lr 7.50e-04 17.55 it/s elapsed 1s
+[00:44:03] EVAL val_sentence/tau0.5/bacc10=0.1389 val_sentence/tau0.5/bacc1=0.0370 val_word/tau0.5/bacc10=0.1111 val_word/tau0.5/bacc1=0.0370 trainsub_sentence/tau0.5/bacc10=0.1818 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1818 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=17.2295 ce_v=7.6192 ce51=2.4026 examples=120 word_epochs=0.1150 elapsed=1.2186 val_loss=13.9181 val_score=0.2459 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:04] step 20 loss 17.0428 (CE_V 7.5340, CE_51 2.3772) lr 2.50e-04 10.86 it/s elapsed 1s
+[00:44:04] step 30 loss 17.2784 (CE_V 7.4405, CE_51 2.4595) lr 0.00e+00 18.24 it/s elapsed 2s
+[00:44:05] EVAL val_sentence/tau0.5/bacc10=0.1327 val_sentence/tau0.5/bacc1=0.0370 val_word/tau0.5/bacc10=0.1512 val_word/tau0.5/bacc1=0.0370 trainsub_sentence/tau0.5/bacc10=0.1818 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1818 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=17.2784 ce_v=7.4405 ce51=2.4595 examples=240 word_epochs=0.2326 elapsed=2.3747 val_loss=13.6133 val_score=0.2750 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:05] training done: 30 steps, best val_sentence bacc10 0.2750
+[00:44:06] holdout: 960 rows, tau=0.0, best step 30 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/rebased/smoke_broad_ses12/vit_persubj/submission_deep.csv
+[00:44:06] RUN_OK vit_persubj best 0.2750 t=16s
+[00:44:06] === RUN a0_binary: {"name": "a0_binary", "arch": "A0", "subject_embed": "binary", "alpha": 4.0, "beta": 1.0}
+[00:44:06] model A0 params 15.31M, head full (2001 outputs), zero_meg False
+[00:44:06] subjects: subject_embed binary, broad_weight None (None = proportional to train units)
+[00:44:06] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:44:06] precision fp32, workers 0, train words 4609, sampling default
+[00:44:06] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:44:07] step 10 loss 12.7602 (CE_V 6.9278, CE_51 1.4581) lr 7.50e-04 16.00 it/s elapsed 1s
+[00:44:08] EVAL val_sentence/tau0.5/bacc10=0.2903 val_sentence/tau0.5/bacc1=0.0139 val_word/tau0.5/bacc10=0.2956 val_word/tau0.5/bacc1=0.0152 trainsub_sentence/tau0.5/bacc10=0.2235 trainsub_sentence/tau0.5/bacc1=0.0598 trainsub_word/tau0.5/bacc10=0.2462 trainsub_word/tau0.5/bacc1=0.0598 step=15 loss=13.0866 ce_v=6.9147 ce51=1.5430 examples=120 word_epochs=0.1018 elapsed=1.2213 val_loss=15.9558 val_score=0.3335 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:08] step 20 loss 13.4983 (CE_V 6.9165, CE_51 1.6454) lr 2.50e-04 10.65 it/s elapsed 2s
+[00:44:09] step 30 loss 13.9224 (CE_V 6.8416, CE_51 1.7702) lr 0.00e+00 16.75 it/s elapsed 2s
+[00:44:09] EVAL val_sentence/tau0.5/bacc10=0.3076 val_sentence/tau0.5/bacc1=0.0256 val_word/tau0.5/bacc10=0.3076 val_word/tau0.5/bacc1=0.0256 trainsub_sentence/tau0.5/bacc10=0.2659 trainsub_sentence/tau0.5/bacc1=0.0826 trainsub_word/tau0.5/bacc10=0.2659 trainsub_word/tau0.5/bacc1=0.0826 step=30 loss=13.9224 ce_v=6.8416 ce51=1.7702 examples=240 word_epochs=0.2070 elapsed=2.4368 val_loss=15.9034 val_score=0.3665 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:44:09] training done: 30 steps, best val_sentence bacc10 0.3665
+[00:44:11] holdout: 960 rows, tau=0.0, best step 30 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/rebased/smoke_broad_ses12/a0_binary/submission_deep.csv
+[00:44:11] RUN_OK a0_binary best 0.3665 t=20s
+[00:44:11] ALL_DONE total 20s

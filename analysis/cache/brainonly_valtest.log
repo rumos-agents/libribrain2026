@@ -1,0 +1,105 @@
+local val: 4697 scored isolated words; 0 sentence chunks, 0 scored rows
+/home/rumo/Work/python/competitions/libribrain2026/lb/data.py:466: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x[i, :, :t] = torch.from_numpy(b["x"])
+  base_s0      iso_raw done
+  base_s0      iso_splice done
+  base_s0      iso_noise done
+  base_s1      iso_raw done
+  base_s1      iso_splice done
+  base_s1      iso_noise done
+  base_s2      iso_raw done
+  base_s2      iso_splice done
+  base_s2      iso_noise done
+  ph1          iso_raw done
+  ph1          iso_splice done
+  ph1          iso_noise done
+  ph1_10p_s0   iso_raw done
+  ph1_10p_s0   iso_splice done
+  ph1_10p_s0   iso_noise done
+  ph1_10p_s1   iso_raw done
+  ph1_10p_s1   iso_splice done
+  ph1_10p_s1   iso_noise done
+  ph_base_s0   iso_raw done
+  ph_base_s0   iso_splice done
+  ph_base_s0   iso_noise done
+  ph_base_s1   iso_raw done
+  ph_base_s1   iso_splice done
+  ph_base_s1   iso_noise done
+  ph_fill_s10  iso_raw done
+  ph_fill_s10  iso_splice done
+  ph_fill_s10  iso_noise done
+  ph_fill_s11  iso_raw done
+  ph_fill_s11  iso_splice done
+  ph_fill_s11  iso_noise done
+  ph_fill_s12  iso_raw done
+  ph_fill_s12  iso_splice done
+  ph_fill_s12  iso_noise done
+  ph_fill_s13  iso_raw done
+  ph_fill_s13  iso_splice done
+  ph_fill_s13  iso_noise done
+  ph_fill_s14  iso_raw done
+  ph_fill_s14  iso_splice done
+  ph_fill_s14  iso_noise done
+  ph_fill_s15  iso_raw done
+  ph_fill_s15  iso_splice done
+  ph_fill_s15  iso_noise done
+  ph_fill_s16  iso_raw done
+  ph_fill_s16  iso_splice done
+  ph_fill_s16  iso_noise done
+  ph_fill_s17  iso_raw done
+  ph_fill_s17  iso_splice done
+  ph_fill_s17  iso_noise done
+  ph_fill_s18  iso_raw done
+  ph_fill_s18  iso_splice done
+  ph_fill_s18  iso_noise done
+  seed21       iso_raw done
+  seed21       iso_splice done
+  seed21       iso_noise done
+  expert0      iso_raw done
+  expert0      iso_splice done
+  expert0      iso_noise done
+  expert1      iso_raw done
+  expert1      iso_splice done
+  expert1      iso_noise done
+  expert3      iso_raw done
+  expert3      iso_splice done
+  expert3      iso_noise done
+  timing_only  iso_raw done
+  timing_only  iso_splice done
+  timing_only  iso_noise done
+
+balanced accuracy (macro over words, tau 1) - top-1 / top-10;  chance 0.020 / 0.200
+model / ensemble                   iso_raw      iso_splice       iso_noise       sent_real      sent_noise
+base_s0                     0.049 / 0.355  0.039 / 0.243  0.020 / 0.209               -               -
+base_s1                     0.036 / 0.329  0.033 / 0.240  0.023 / 0.199               -               -
+base_s2                     0.041 / 0.313  0.025 / 0.245  0.012 / 0.210               -               -
+ph1                         0.058 / 0.347  0.035 / 0.238  0.014 / 0.203               -               -
+ph1_10p_s0                  0.059 / 0.363  0.035 / 0.250  0.023 / 0.199               -               -
+ph1_10p_s1                  0.055 / 0.357  0.030 / 0.256  0.022 / 0.193               -               -
+ph_base_s0                  0.054 / 0.360  0.041 / 0.258  0.017 / 0.202               -               -
+ph_base_s1                  0.041 / 0.329  0.020 / 0.227  0.024 / 0.199               -               -
+ph_fill_s10                 0.045 / 0.337  0.036 / 0.234  0.021 / 0.196               -               -
+ph_fill_s11                 0.050 / 0.354  0.030 / 0.258  0.021 / 0.204               -               -
+ph_fill_s12                 0.068 / 0.346  0.028 / 0.244  0.019 / 0.219               -               -
+ph_fill_s13                 0.052 / 0.370  0.041 / 0.255  0.020 / 0.196               -               -
+ph_fill_s14                 0.056 / 0.374  0.050 / 0.268  0.015 / 0.192               -               -
+ph_fill_s15                 0.047 / 0.345  0.032 / 0.250  0.030 / 0.204               -               -
+ph_fill_s16                 0.045 / 0.332  0.030 / 0.231  0.022 / 0.199               -               -
+ph_fill_s17                 0.049 / 0.347  0.037 / 0.245  0.019 / 0.200               -               -
+ph_fill_s18                 0.058 / 0.337  0.036 / 0.223  0.019 / 0.192               -               -
+seed21                      0.052 / 0.356  0.031 / 0.251  0.023 / 0.203               -               -
+expert0                     0.042 / 0.237  0.061 / 0.340  0.020 / 0.194               -               -
+expert1                     0.035 / 0.284  0.051 / 0.346  0.021 / 0.191               -               -
+expert3                     0.034 / 0.253  0.040 / 0.314  0.025 / 0.207               -               -
+timing_only                 0.020 / 0.200  0.020 / 0.200  0.020 / 0.200               -               -
+phase1_s20                               -               -               -               -               -
+phase1_s21                               -               -               -               -               -
+old6 (main / 0.667)         0.058 / 0.369  0.033 / 0.264  0.019 / 0.203               -               -
+16 (old6+10 new ph)         0.068 / 0.367  0.043 / 0.245  0.022 / 0.209               -               -
+ph14+seed21                 0.072 / 0.375  0.042 / 0.245  0.017 / 0.213               -               -
+expert ensemble (0,1,3)     0.052 / 0.265  0.047 / 0.366  0.017 / 0.195               -               -
+phase-1 ensemble (s20+s21)               -               -               -               -               -
+phase-1 + expert ensemble                -               -               -               -               -
+bootstrap SD (iso_splice, by sentence unit) expert ensemble (0,1,3): top-1 0.005, top-10 0.011
+bootstrap SD (iso_splice, by sentence unit) seed21: top-1 0.005, top-10 0.009
+bootstrap SD (iso_splice, by sentence unit) old6 (main / 0.667): top-1 0.004, top-10 0.011

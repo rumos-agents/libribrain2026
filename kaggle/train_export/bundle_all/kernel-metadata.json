@@ -1,0 +1,16 @@
+{
+ "id": "rumoschilling/libribrain-train-export-all",
+ "title": "libribrain train export all",
+ "code_file": "run.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "rumoschilling/libribrain-ckpt17"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,10 @@
+{
+ "ckpts": [
+  "/home/rumo/Work/python/competitions/libribrain2026/server_runs/curr2b/curr_ph_dur_emb_s21/best.pt",
+  "/home/rumo/Work/python/competitions/libribrain2026/server_runs/fill/ph_fill_s14/best.pt"
+ ],
+ "steps": 25,
+ "crop_seed": 777,
+ "kind": "hitcorr",
+ "temp": 0.5
+}

@@ -1,0 +1,169 @@
+[
+ {
+  "slug": "rumoschilling/libribrain-env-probe",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/probe",
+  "purpose": "CPU env probe",
+  "pushed": "2026-10-04 23:30",
+  "fetched": true
+ },
+ {
+  "slug": "rumoschilling/libribrain-gpu-smoke",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/gpu_smoke",
+  "purpose": "GPU smoke A0/A1 old loss, 15.7h",
+  "pushed": "2026-10-04 23:52",
+  "fetched": true
+ },
+ {
+  "slug": "rumoschilling/libribrain-ctrl-timing",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/ctrl_timing",
+  "purpose": "A1 meg vs zero_meg timing control, 15.7h",
+  "pushed": "2026-10-05 00:14",
+  "fetched": true,
+  "expect_by": "2026-10-05 00:45",
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full-k1",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full_k1",
+  "purpose": "STALLED (I/O); ends on time budget, results void",
+  "pushed": "2026-10-05 00:39",
+  "expect_by": "2026-10-05 04:10",
+  "fetched": true,
+  "final_status": "COMPLETE (void: I/O stall)"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full-k2",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full_k2",
+  "purpose": "STALLED (I/O); ends on time budget, results void",
+  "pushed": "2026-10-05 00:39",
+  "expect_by": "2026-10-05 04:10",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-loader-bench",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/loader_bench",
+  "purpose": "CPU: full-data loader benchmark, buffered vs random",
+  "pushed": "2026-10-05 02:55",
+  "expect_by": "2026-10-05 03:50",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full2-k1",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full2-k1",
+  "purpose": "full2 k1: plain, zero_meg, a4b0, A0",
+  "pushed": "2026-10-05 03:58",
+  "expect_by": "2026-10-05 09:30",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full2-k2",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full2-k2",
+  "purpose": "full2 k2: plain_seed1, mix_start, mix_single40, head51",
+  "pushed": "2026-10-05 03:58",
+  "expect_by": "2026-10-05 09:30",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full3-k3",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full3-k3",
+  "purpose": "full3 k3: iso, iso_broad_bin, nobroad, broad_bin (matched val)",
+  "pushed": "2026-10-05 09:08",
+  "expect_by": "2026-10-05 14:38",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full3-k4",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full3-k4",
+  "purpose": "full3 k4: iso_ph05, ph05, ph1, plain_seed2 (matched val)",
+  "pushed": "2026-10-05 09:09",
+  "expect_by": "2026-10-05 14:39",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-full4-long",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/full4-long",
+  "purpose": "LONG base plain CE ~20 passes",
+  "pushed": "2026-10-09 00:25",
+  "expect_by": "2026-10-09 06:25",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-final-a",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/final-a",
+  "purpose": "ph1 ~10 passes (seed0), best + best_word ckpts",
+  "pushed": "2026-10-11 22:16",
+  "expect_by": "2026-10-12 01:56",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-final-b",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/final-b",
+  "purpose": "mem probe x3 + ph1 ~10 passes seed1",
+  "pushed": "2026-10-11 22:16",
+  "expect_by": "2026-10-12 03:16",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-probe-noise-cpu",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/probe-noise-cpu",
+  "purpose": "CPU probe: input noise 0/1/2 on 2-session memorisation setup",
+  "pushed": "2026-10-11 23:29",
+  "expect_by": "2026-10-12 04:29",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-hero-aug",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/hero-aug",
+  "purpose": "hero aug: broad+ph1, 5 h",
+  "pushed": "2026-10-13 00:19",
+  "expect_by": "2026-10-13 06:19",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-hero-noaug",
+  "dest": "/home/rumo/Work/python/competitions/libribrain2026/kaggle_runs/hero-noaug",
+  "purpose": "hero noaug: broad+ph1, 5 h",
+  "pushed": "2026-10-13 00:19",
+  "expect_by": "2026-10-13 06:19",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-local1s-long",
+  "dest": "kaggle_runs/local1s-long",
+  "purpose": "local 1 s window per word (no timing/context), matched to full4-long",
+  "pushed": "2026-10-13 11:36",
+  "expect_by": "2026-10-13 17:16",
+  "fetched": true,
+  "final_status": "COMPLETE"
+ },
+ {
+  "slug": "rumoschilling/libribrain-dascoli-ref",
+  "dest": "kaggle_runs/dascoli-ref-v2",
+  "purpose": "d'Ascoli v2: + weights, inference check, ses-11 truncated, holdout scores",
+  "pushed": "2026-10-13 21:47",
+  "expect_by": "2026-10-13 16:26",
+  "fetched": false,
+  "final_status": "COMPLETE",
+  "expected_min": 150
+ },
+ {
+  "slug": "rumoschilling/libribrain-dascoli-trunc",
+  "dest": "kaggle_runs/dascoli-trunc",
+  "purpose": "d'Ascoli Sherlock setup + TRUNC_AUG (half of train windows cut like holdout), guard 3 h",
+  "pushed": "2026-10-14 23:58",
+  "expect_by": "2026-10-15 03:18",
+  "fetched": false
+ }
+]

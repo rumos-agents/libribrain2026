@@ -1,0 +1,9 @@
+channel_types pattern (first 9): [np.str_('mag'), np.str_('grad'), np.str_('grad'), np.str_('mag'), np.str_('grad'), np.str_('grad'), np.str_('mag'), np.str_('grad'), np.str_('grad')]  (expect mag,grad,grad repeating)
+
+Sherlock1 ses-10 (train): median MAD  mag=2.981e-13  grad=6.024e-12  ratio grad/mag=20.204
+MOCHATIMIT ses-1 (train):    median MAD  mag=3.266e-13  grad=6.515e-12  ratio grad/mag=19.951  (same channel_types order confirmed across corpora)
+holdout subj00 sentences:    median MAD  mag=2.913e-13  grad=6.169e-12  ratio grad/mag=21.175
+
+across the 102 individual mag-channel positions: corr(log MAD train, log MAD holdout) = 0.974 (expect a clear positive correlation if channel order is aligned; near 0 if scrambled)
+
+Verdict: grad/mag ratio train=20.20 vs holdout=21.17 (same order of magnitude: True); per-channel correlation 0.974 (positive, consistent with matched channel order)

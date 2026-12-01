@@ -1,0 +1,26 @@
+[00:19:29] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[00:19:36] sessions selected 5 of 166; events+index in 7s
+[00:19:36] data ready: 5 sessions, 1.1 h, t=7s
+[00:19:41] phonemes: 2624152 rows, 41 types (+ none)
+[00:19:41] index: 10745 usable words, train units 239, val units 394
+[00:19:41] broad: 2 subjects, 2 sessions, 0.31 h, 2741 words; 53.1% of train units (= crop share when broad_weight is None)
+[00:19:41]   sub-13..22: 1 subjects, 0.21 h, 1857 words (per subject 0.21 h, 1857 words)
+[00:19:41]   sub-23..32: 1 subjects, 0.10 h, 884 words (per subject 0.10 h, 884 words)
+[00:19:41] broad eval filter: sub-0 texts also heard by loaded broad sessions [('Sherlock1', '12')] excluded from val/test; val units remaining 394 of 394, test units remaining 0 of 0
+[00:19:41] === RUN aug: {"name": "aug"}
+[00:19:41] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:19:41] subjects: subject_embed binary, broad_weight None (None = proportional to train units)
+[00:19:41] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[00:19:41] precision fp32, workers 2, train words 4609, sampling {'single': 0.15, 'start': 0.35, 'mid': 0.25, 'long': 0.25}
+[00:19:41] eval sets (preloaded): val_sentstart=20, val_sentence=60, val_word=167, trainsub_sentstart=10, trainsub_sentence=21, trainsub_word=59 in 0s
+[00:19:42] step 10 loss 11.4417 (CE_V 7.7054, CE_51 3.7363) lr 8.80e-06 prog 0.23 12.44 it/s elapsed 1s
+[00:19:43] step 20 loss 11.4518 (CE_V 7.7050, CE_51 3.7468) lr 1.08e-05 prog 0.47 15.45 it/s elapsed 1s
+[00:19:44] EVAL val_sentstart/tau0.5/bacc10=0.0560 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.0755 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1714 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=20 loss=11.4518 ce_v=7.7050 ce51=3.7468 examples=160 word_epochs=0.1940 elapsed=1.8843 val_loss=7.6818 select_set=val_sentstart val_score=0.0400 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[00:19:44] step 30 loss 11.4444 (CE_V 7.6963, CE_51 3.7481) lr 5.26e-06 prog 0.72 9.04 it/s elapsed 3s
+[00:19:45] step 40 loss 11.4365 (CE_V 7.6901, CE_51 3.7463) lr 6.17e-08 prog 0.97 15.39 it/s elapsed 3s
+[00:19:45] EVAL val_sentstart/tau0.5/bacc10=0.0480 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1041 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1429 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=40 loss=11.4365 ce_v=7.6901 ce51=3.7463 examples=320 word_epochs=0.4046 elapsed=3.5911 val_loss=7.6689 select_set=val_sentstart val_score=0.0400 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[00:19:46] EVAL val_sentstart/tau0.5/bacc10=0.0480 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1041 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1429 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=41 loss=11.4356 ce_v=7.6903 ce51=3.7453 examples=328 word_epochs=0.4164 elapsed=4.0502 val_loss=7.6689 select_set=val_sentstart val_score=0.0400 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[00:19:46] training done: 41 steps, best val_sentstart bacc10 0.0400
+[00:19:48] holdout: 960 rows, tau=1.0, best step 20 -> /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_aug/aug/submission_deep.csv
+[00:19:48] RUN_OK aug best 0.0400 t=19s
+[00:19:48] ALL_DONE total 19s

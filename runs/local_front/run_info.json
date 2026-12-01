@@ -1,0 +1,78 @@
+{
+ "env": {
+  "python": "3.14.7",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "n_gpu": 0,
+  "cpus": 12
+ },
+ "cfg": {
+  "arch": "A1",
+  "d": 128,
+  "depth": 4,
+  "heads": 4,
+  "dropout": 0.1,
+  "loss": "full",
+  "alpha": 0.0,
+  "beta": 0.0,
+  "lr": 0.0005,
+  "wd": 0.05,
+  "warmup": 300,
+  "steps": 6000,
+  "batch_size": 64,
+  "eval_every": 1000,
+  "log_every": 200,
+  "eval_max_units": null,
+  "trainsub_units": 100,
+  "trainsub_sessions": 2,
+  "workers": 3,
+  "buffer_sessions": 3,
+  "crops_per_unit": 4.0,
+  "require_gpu": false,
+  "sessions": [
+   "Sherlock2_ses-10_run-1",
+   "Sherlock2_ses-11_run-1",
+   "Sherlock2_ses-12_run-1",
+   "Sherlock2_ses-1_run-1",
+   "Sherlock2_ses-2_run-1",
+   "Sherlock2_ses-3_run-1",
+   "Sherlock2_ses-4_run-1",
+   "Sherlock2_ses-5_run-1",
+   "Sherlock2_ses-6_run-1",
+   "Sherlock2_ses-7_run-1",
+   "Sherlock2_ses-8_run-1",
+   "Sherlock2_ses-9_run-1",
+   "Sherlock1_ses-10_run-1",
+   "Sherlock1_ses-11_run-2"
+  ],
+  "mix": {
+   "single": 1.0
+  },
+  "select_set": "val_word",
+  "select_tau": 1.0,
+  "time_budget_s": 2700,
+  "seed": 0,
+  "predict_holdout": false,
+  "sessions_file": "/home/rumo/Work/python/competitions/libribrain2026/data/sessions.json",
+  "work_dir": "/home/rumo/Work/python/competitions/libribrain2026/data/work",
+  "out_dir": "/home/rumo/Work/python/competitions/libribrain2026/runs/local_front",
+  "runs": [
+   {
+    "name": "conv250",
+    "front": "conv",
+    "stride": 8
+   },
+   {
+    "name": "lpconv50",
+    "front": "lp_conv",
+    "stride": 2
+   },
+   {
+    "name": "brain50",
+    "front": "brain",
+    "stride": 2
+   }
+  ]
+ }
+}

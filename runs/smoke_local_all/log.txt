@@ -1,0 +1,4 @@
+[23:50:35] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[23:50:42] sessions selected 5 of 166; events+index in 7s
+[23:50:42] data ready: 5 sessions, 1.1 h, t=7s
+[23:50:42] train_all: 394 val + 0 test units moved into training; zones removed; no validation

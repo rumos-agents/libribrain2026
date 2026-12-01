@@ -1,0 +1,56 @@
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+# dataset, model outputs and bulky run artefacts (kept locally)
+data/
+kaggle_runs/
+server_runs/
+submissions/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.safetensors
+*.lock
+# clones of other repositories
+verification/repo_57267734/
+kaggle/dascoli_ref/smoke_work/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+# prediction files (960 rows each)
+submission*.csv
+verification/repro_57267734.csv
+# generated Kaggle kernel bundles (base64 zip of lb/ and helpers; dascoli_* also embed third-party neuralset)
+kaggle/bundles/libribrain-ctrl-timing/run.py
+kaggle/bundles/libribrain-final-a/run.py
+kaggle/bundles/libribrain-final-b/run.py
+kaggle/bundles/libribrain-full-k1/run.py
+kaggle/bundles/libribrain-full-k2/run.py
+kaggle/bundles/libribrain-full2-k1/run.py
+kaggle/bundles/libribrain-full2-k2/run.py
+kaggle/bundles/libribrain-full3-k3/run.py
+kaggle/bundles/libribrain-full3-k4/run.py
+kaggle/bundles/libribrain-full4-long-ph1/run.py
+kaggle/bundles/libribrain-full4-long-seed1/run.py
+kaggle/bundles/libribrain-full4-long/run.py
+kaggle/bundles/libribrain-gpu-smoke/run.py
+kaggle/bundles/libribrain-hero-aug/run.py
+kaggle/bundles/libribrain-hero-noaug/run.py
+kaggle/bundles/libribrain-loader-bench/run.py
+kaggle/bundles/libribrain-local1s-long/run.py
+kaggle/bundles/libribrain-probe-noise-cpu/run.py
+kaggle/bundles/libribrain-throughput/run.py
+kaggle/lm_holdout/run.py
+kaggle/lm_proxy/run.py
+kaggle/lm_wide/run.py
+kaggle/train_export/bundle/run.py
+kaggle/train_export/bundle_all/run.py
+kaggle/dascoli_ref/run.py
+kaggle/dascoli_trunc/run.py
+verification/pkg_57267734/code/dascoli_ref/run.py

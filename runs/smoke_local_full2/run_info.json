@@ -1,0 +1,64 @@
+{
+ "env": {
+  "python": "3.14.7",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "n_gpu": 0,
+  "cpus": 12
+ },
+ "cfg": {
+  "arch": "A1",
+  "d": 64,
+  "depth": 2,
+  "heads": 2,
+  "stride": 8,
+  "dropout": 0.1,
+  "loss": "full",
+  "lr": 0.0005,
+  "wd": 0.05,
+  "warmup": 500,
+  "steps": 30,
+  "batch_size": 8,
+  "eval_every": 15,
+  "log_every": 10,
+  "eval_max_units": 20,
+  "trainsub_units": 10,
+  "workers": 2,
+  "require_gpu": false,
+  "sessions": [
+   "Sherlock1_ses-10_run-1",
+   "Sherlock1_ses-11_run-2"
+  ],
+  "dl_threads": 6,
+  "time_budget_s": 4200,
+  "seed": 0,
+  "work_dir": "/home/rumo/Work/python/competitions/libribrain2026/data/work",
+  "out_dir": "/home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_full2",
+  "alpha": 0.0,
+  "beta": 0.0,
+  "select_tau": 1.0,
+  "buffer_sessions": 2,
+  "crops_per_unit": 4.0,
+  "select_set": "val_sentstart",
+  "runs": [
+   {
+    "name": "plain"
+   },
+   {
+    "name": "plain_zero_meg",
+    "zero_meg": true
+   },
+   {
+    "name": "a4b0",
+    "alpha": 4.0
+   },
+   {
+    "name": "A0_plain",
+    "arch": "A0",
+    "lr": 0.001
+   }
+  ],
+  "sessions_file": "/home/rumo/Work/python/competitions/libribrain2026/data/sessions.json"
+ }
+}

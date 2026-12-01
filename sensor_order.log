@@ -1,0 +1,7 @@
+first names: ['MEG0111', 'MEG0112', 'MEG0113', 'MEG0121', 'MEG0122', 'MEG0123', 'MEG0131', 'MEG0132', 'MEG0133'] ... last: ['MEG2641', 'MEG2642', 'MEG2643']
+
+1. Spearman(index distance, physical distance) over location pairs: 0.568
+2. index-adjacent location is among its 6 physical nearest neighbours: 0.80 (random chance: 0.06)
+   index-adjacent pairs farther apart than half the median pair distance: 10 of 101, e.g. [('MEG0241', 'MEG0311', np.float64(0.81)), ('MEG0441', 'MEG0511', np.float64(0.85)), ('MEG0741', 'MEG0811', np.float64(1.1)), ('MEG1141', 'MEG1211', np.float64(0.77)), ('MEG1341', 'MEG1411', np.float64(0.62)), ('MEG1441', 'MEG1511', np.float64(1.88))]
+
+3. mean |signal corr|: within triplet=0.148  grad of index-adjacent location=0.316  grad of physical nearest location=0.245  random location pair=0.160

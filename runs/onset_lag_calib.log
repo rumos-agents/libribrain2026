@@ -1,0 +1,16 @@
+  Er, Eh = epochs(rx, ron, {k}).mean(0), epochs(hx, hon, {k}).mean(0)
+  ret = ret.dtype.type(ret / rcount)
+given onsets late by   +0 ms (expect lag   -0): word0:   -12 ms (r 0.39) | word1:   -40 ms (r 0.36) | word2:   -60 ms (r 0.38) | word3:  +412 ms (r 0.24)
+given onsets late by  +70 ms (expect lag  -70): word0:   -84 ms (r 0.54) | word1:  -108 ms (r 0.26) | word2:  -132 ms (r 0.33) | word3:  +460 ms (r 0.25)
+given onsets late by +150 ms (expect lag -150): word0:  -164 ms (r 0.65) | word1:  -188 ms (r 0.23) | word2:  -212 ms (r 0.32) | word3:  +392 ms (r 0.24)
+Traceback (most recent call last):
+  File "/home/rumo/Work/python/competitions/libribrain2026/analysis/onset_lag_calib.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/rumo/Work/python/competitions/libribrain2026/analysis/onset_lag_calib.py", line 46, in main
+    lag, r = lag_search(Er, Eh, 125)
+             ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/rumo/Work/python/competitions/libribrain2026/analysis/onset_lag.py", line 40, in lag_search
+    b = B[G][:, max(0, L): B.shape[1] - max(0, -L)]
+        ~^^^
+IndexError: invalid index to scalar variable.

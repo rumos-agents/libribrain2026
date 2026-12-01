@@ -1,0 +1,16 @@
+[23:28:47] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[23:28:54] sessions selected 3 of 162; events+index in 7s
+[23:28:54] data ready: 3 sessions, 0.9 h, t=7s
+[23:28:54] index: 7923 usable words, train units 242, val units 198
+[23:28:54] === RUN noise1: {"train_sessions": ["Sherlock1_ses-9_run-1", "Sherlock1_ses-10_run-1"], "mix": {"single": 1.0}, "select_set": "val_word", "steps": 30, "time_budget_s": 60, "eval_every": 15, "trainsub_units": 100000, "trainsub_sessions": 2, "save_preds_every_eval": false, "dropout": 0.1, "wd": 0.05, "name": "noise1", "input_noise": 1.0}
+[23:28:54] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[23:28:54] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[23:28:54] precision fp32, workers 2, train words 4496, sampling {'single': 1.0}
+[23:28:54] training restricted to 2 sessions: ['Sherlock1_ses-9_run-1', 'Sherlock1_ses-10_run-1']
+[23:28:57] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=242, trainsub_sentence=662, trainsub_word=1699 in 3s
+[23:29:06] EVAL val_sentstart/tau0.5/bacc10=0.1570 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1850 val_sentence/tau0.5/bacc1=0.0213 val_word/tau0.5/bacc10=0.1713 val_word/tau0.5/bacc1=0.0213 trainsub_sentstart/tau0.5/bacc10=0.1975 trainsub_sentstart/tau0.5/bacc1=0.0458 trainsub_sentence/tau0.5/bacc10=0.1926 trainsub_sentence/tau0.5/bacc1=0.0200 trainsub_word/tau0.5/bacc10=0.1981 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=7.6504 ce_v=7.6504 ce51=0.0000 examples=960 word_epochs=0.2135 elapsed=8.2292 val_loss=7.6916 select_set=val_word val_score=0.1461 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[23:29:14] EVAL val_sentstart/tau0.5/bacc10=0.1570 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1838 val_sentence/tau0.5/bacc1=0.0213 val_word/tau0.5/bacc10=0.1777 val_word/tau0.5/bacc1=0.0213 trainsub_sentstart/tau0.5/bacc10=0.1975 trainsub_sentstart/tau0.5/bacc1=0.0458 trainsub_sentence/tau0.5/bacc10=0.1918 trainsub_sentence/tau0.5/bacc1=0.0234 trainsub_word/tau0.5/bacc10=0.1955 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=7.6512 ce_v=7.6512 ce51=0.0000 examples=1920 word_epochs=0.4270 elapsed=16.2186 val_loss=7.6770 select_set=val_word val_score=0.1511 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[23:29:20] EVAL val_sentstart/tau0.5/bacc10=0.1570 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1838 val_sentence/tau0.5/bacc1=0.0213 val_word/tau0.5/bacc10=0.1777 val_word/tau0.5/bacc1=0.0213 trainsub_sentstart/tau0.5/bacc10=0.1975 trainsub_sentstart/tau0.5/bacc1=0.0458 trainsub_sentence/tau0.5/bacc10=0.1918 trainsub_sentence/tau0.5/bacc1=0.0234 trainsub_word/tau0.5/bacc10=0.1955 trainsub_word/tau0.5/bacc1=0.0000 step=31 loss=7.6520 ce_v=7.6520 ce51=0.0000 examples=1984 word_epochs=0.4413 elapsed=22.8395 val_loss=7.6770 select_set=val_word val_score=0.1511 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[23:29:20] training done: 31 steps, best val_word bacc10 0.1511
+[23:29:20] RUN_OK noise1 best 0.1511 t=34s
+[23:29:20] ALL_DONE total 34s

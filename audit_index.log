@@ -1,0 +1,33 @@
+words per corpus x split (split: 0 train, 1 val, 2 test)
+split            0      1      2     All
+corpus                                  
+MOCHATIMIT    5373    728    821    6922
+Sherlock    650091   3427   3576  657094
+TIMIT        45617   4252   4517   54386
+TheMoth      57289   2709   1812   61810
+All         758370  11116  10726  780212
+
+competition-vocab tokens per corpus x split
+split            0     1     2     All
+corpus                                
+MOCHATIMIT    1487   232   219    1938
+Sherlock    265113  1308  1364  267785
+TIMIT        14184  1342  1284   16810
+TheMoth      24510  1226   799   26535
+All         305294  4108  3666  313068
+
+units per corpus x split
+split           0     1     2    All
+corpus                              
+MOCHATIMIT    715    96   109    920
+Sherlock    44487   198   172  44857
+TIMIT        5224   517   559   6300
+TheMoth      7736   196   272   8204
+All         58162  1007  1112  60281
+units with mixed split labels: 0
+sessions per corpus: {'Sherlock': 114, 'TheMoth': 30, 'TIMIT': 14, 'MOCHATIMIT': 4}
+exclusion zones: 1281; val+test units in TIMIT/MOCHA: 1281
+val: TIMIT/MOCHA units 613, distinct texts 239, texts also in train 0
+test: TIMIT/MOCHA units 668, distinct texts 242, texts also in train 0
+val: mean fraction of 5-grams shared with train TIMIT/MOCHA texts: 0.022
+test: mean fraction of 5-grams shared with train TIMIT/MOCHA texts: 0.011

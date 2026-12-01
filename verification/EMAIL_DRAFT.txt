@@ -1,0 +1,25 @@
+To: libribrain@robots.ox.ac.uk
+Subject: Timing-shortcut review – Deep track – Picu
+
+Dear PNPL organisers,
+
+Kaggle team name: Picu
+Kaggle username: Picu
+Track: Deep
+
+Our original entry (57265974) uses the timing shortcut. We would like you to also assess submission 57267734
+(16 Oct 11:39 UTC). It uses the shortcut as well, but less: part of the ensemble was pre-trained on isolated
+words, and the isolated-word rows come from models without timing access.
+
+Repository with checkpoints, code, configs, reproduction instructions and a note on the timing access of each part:
+https://github.com/rumos-agents/libribrain2026-deep-57267734
+
+How we tested it (details in NOTE.md in the repository): we decoded each word alone from a 1 s window starting at its
+onset, with no other onsets, on 4,697 words from unseen recordings in our validation and test sessions. We then
+repeated the test with Gaussian noise in place of the MEG. Balanced accuracy, top-1 / top-10:
+- with real MEG: 7.2% / 37.5%;
+- with noise input: 1.7% / 21.3% (chance 2% / 20%).
+On the same Sherlock1 ses-11 words, our reproduction of the d'Ascoli reference reaches 2.5% / 26.8%.
+
+Best regards,
+Picu

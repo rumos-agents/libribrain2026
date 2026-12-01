@@ -1,0 +1,123 @@
+local val: 2534 scored isolated words; 943 sentence chunks, 2534 scored rows
+/home/rumo/Work/python/competitions/libribrain2026/lb/data.py:465: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x[i, :, :t] = torch.from_numpy(b["x"])
+  base_s0      iso_raw done
+  base_s0      iso_splice done
+  base_s0      iso_noise done
+  base_s0      sent_real done
+  base_s0      sent_noise done
+  base_s1      iso_raw done
+  base_s1      iso_splice done
+  base_s1      iso_noise done
+  base_s1      sent_real done
+  base_s1      sent_noise done
+  base_s2      iso_raw done
+  base_s2      iso_splice done
+  base_s2      iso_noise done
+  base_s2      sent_real done
+  base_s2      sent_noise done
+  ph1          iso_raw done
+  ph1          iso_splice done
+  ph1          iso_noise done
+  ph1          sent_real done
+  ph1          sent_noise done
+  ph1_10p_s0   iso_raw done
+  ph1_10p_s0   iso_splice done
+  ph1_10p_s0   iso_noise done
+  ph1_10p_s0   sent_real done
+  ph1_10p_s0   sent_noise done
+  ph1_10p_s1   iso_raw done
+  ph1_10p_s1   iso_splice done
+  ph1_10p_s1   iso_noise done
+  ph1_10p_s1   sent_real done
+  ph1_10p_s1   sent_noise done
+  ph_base_s0   iso_raw done
+  ph_base_s0   iso_splice done
+  ph_base_s0   iso_noise done
+  ph_base_s1   iso_raw done
+  ph_base_s1   iso_splice done
+  ph_base_s1   iso_noise done
+  ph_fill_s10  iso_raw done
+  ph_fill_s10  iso_splice done
+  ph_fill_s10  iso_noise done
+  ph_fill_s11  iso_raw done
+  ph_fill_s11  iso_splice done
+  ph_fill_s11  iso_noise done
+  ph_fill_s12  iso_raw done
+  ph_fill_s12  iso_splice done
+  ph_fill_s12  iso_noise done
+  ph_fill_s13  iso_raw done
+  ph_fill_s13  iso_splice done
+  ph_fill_s13  iso_noise done
+  ph_fill_s13  sent_real done
+  ph_fill_s13  sent_noise done
+  ph_fill_s14  iso_raw done
+  ph_fill_s14  iso_splice done
+  ph_fill_s14  iso_noise done
+  ph_fill_s14  sent_real done
+  ph_fill_s14  sent_noise done
+  ph_fill_s15  iso_raw done
+  ph_fill_s15  iso_splice done
+  ph_fill_s15  iso_noise done
+  ph_fill_s16  iso_raw done
+  ph_fill_s16  iso_splice done
+  ph_fill_s16  iso_noise done
+  ph_fill_s17  iso_raw done
+  ph_fill_s17  iso_splice done
+  ph_fill_s17  iso_noise done
+  ph_fill_s18  iso_raw done
+  ph_fill_s18  iso_splice done
+  ph_fill_s18  iso_noise done
+  seed21       iso_raw done
+  seed21       iso_splice done
+  seed21       iso_noise done
+  seed21       sent_real done
+  seed21       sent_noise done
+  expert0      iso_raw done
+  expert0      iso_splice done
+  expert0      iso_noise done
+  expert0      sent_real done
+  expert0      sent_noise done
+  expert1      iso_raw done
+  expert1      iso_splice done
+  expert1      iso_noise done
+  expert3      iso_raw done
+  expert3      iso_splice done
+  expert3      iso_noise done
+  timing_only  iso_raw done
+  timing_only  iso_splice done
+  timing_only  iso_noise done
+  timing_only  sent_real done
+  timing_only  sent_noise done
+
+balanced accuracy (macro over words, tau 1) - top-1 / top-10;  chance 0.020 / 0.200
+model / ensemble                   iso_raw      iso_splice       iso_noise       sent_real      sent_noise
+base_s0                     0.059 / 0.354  0.036 / 0.246  0.011 / 0.202  0.148 / 0.655  0.085 / 0.515
+base_s1                     0.036 / 0.336  0.046 / 0.246  0.012 / 0.203  0.151 / 0.647  0.082 / 0.528
+base_s2                     0.037 / 0.330  0.022 / 0.268  0.030 / 0.184  0.158 / 0.646  0.101 / 0.553
+ph1                         0.072 / 0.355  0.041 / 0.258  0.021 / 0.209  0.174 / 0.657  0.089 / 0.533
+ph1_10p_s0                  0.058 / 0.363  0.033 / 0.253  0.020 / 0.209  0.136 / 0.633  0.071 / 0.452
+ph1_10p_s1                  0.059 / 0.351  0.037 / 0.273  0.026 / 0.203  0.153 / 0.628  0.075 / 0.456
+ph_base_s0                  0.070 / 0.353  0.042 / 0.264  0.011 / 0.201               -               -
+ph_base_s1                  0.040 / 0.319  0.022 / 0.239  0.015 / 0.201               -               -
+ph_fill_s10                 0.061 / 0.326  0.042 / 0.228  0.016 / 0.197               -               -
+ph_fill_s11                 0.047 / 0.348  0.036 / 0.256  0.034 / 0.197               -               -
+ph_fill_s12                 0.081 / 0.351  0.035 / 0.270  0.019 / 0.209               -               -
+ph_fill_s13                 0.060 / 0.365  0.040 / 0.277  0.020 / 0.199  0.155 / 0.640  0.064 / 0.483
+ph_fill_s14                 0.069 / 0.389  0.056 / 0.279  0.014 / 0.216  0.173 / 0.633  0.064 / 0.473
+ph_fill_s15                 0.051 / 0.343  0.046 / 0.258  0.021 / 0.220               -               -
+ph_fill_s16                 0.048 / 0.332  0.050 / 0.275  0.029 / 0.191               -               -
+ph_fill_s17                 0.053 / 0.343  0.047 / 0.261  0.025 / 0.225               -               -
+ph_fill_s18                 0.063 / 0.339  0.050 / 0.243  0.014 / 0.217               -               -
+seed21                      0.050 / 0.380  0.029 / 0.271  0.036 / 0.215  0.190 / 0.681  0.061 / 0.434
+expert0                     0.050 / 0.242  0.065 / 0.339  0.028 / 0.197  0.141 / 0.539  0.048 / 0.367
+expert1                     0.041 / 0.293  0.044 / 0.349  0.024 / 0.235               -               -
+expert3                     0.030 / 0.257  0.054 / 0.307  0.040 / 0.216               -               -
+timing_only                 0.020 / 0.200  0.020 / 0.200  0.020 / 0.200  0.099 / 0.565  0.099 / 0.565
+old6 (main / 0.667)         0.064 / 0.369  0.044 / 0.266  0.014 / 0.185  0.182 / 0.688  0.081 / 0.537
+16 (old6+10 new ph)         0.077 / 0.365  0.053 / 0.264  0.019 / 0.219               -               -
+ph14+seed21                 0.081 / 0.370  0.052 / 0.268  0.019 / 0.202               -               -
+expert ensemble (0,1,3)     0.060 / 0.271  0.047 / 0.362  0.021 / 0.224               -               -
+bootstrap SD (iso_splice, by sentence unit) expert ensemble (0,1,3): top-1 0.009, top-10 0.017
+bootstrap SD (iso_splice, by sentence unit) seed21: top-1 0.007, top-10 0.015
+bootstrap SD (iso_splice, by sentence unit) old6 (main / 0.667): top-1 0.010, top-10 0.020

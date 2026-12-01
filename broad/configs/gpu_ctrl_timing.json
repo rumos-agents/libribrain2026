@@ -1,0 +1,42 @@
+{
+ "arch": "A1",
+ "d": 384,
+ "depth": 8,
+ "heads": 6,
+ "stride": 8,
+ "dropout": 0.1,
+ "loss": "full",
+ "lr": 0.0005,
+ "wd": 0.05,
+ "warmup": 300,
+ "steps": 3000,
+ "batch_size": 64,
+ "eval_every": 500,
+ "log_every": 100,
+ "eval_max_units": null,
+ "trainsub_units": 300,
+ "workers": 3,
+ "require_gpu": true,
+ "sessions": "subset",
+ "max_train_sessions": 10,
+ "dl_threads": 6,
+ "time_budget_s": 1500,
+ "seed": 0,
+ "work_dir": "/kaggle/temp_lb",
+ "out_dir": "/kaggle/working",
+ "runs": [
+  {
+   "name": "A1_meg",
+   "arch": "A1",
+   "alpha": 4.0,
+   "beta": 1.0
+  },
+  {
+   "name": "A1_zero_meg",
+   "arch": "A1",
+   "alpha": 4.0,
+   "beta": 1.0,
+   "zero_meg": true
+  }
+ ]
+}

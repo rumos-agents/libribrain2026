@@ -1,0 +1,8 @@
+own re-derivation: 960 rows (868 sentence, 92 word)
+pnpl canonical loader: 960 rows
+own re-derivation matches pnpl canonical metadata row-for-row (source, epoch, word, onset).
+lb.data.load_holdout row count 960 matches; max |onset diff| vs own re-derivation: 0.00e+00s
+
+sentence clip durations: max 4.120s, n sentences > MAX_T (6.0s): 0 of 156
+latest word onset across all sentences: 2.450s (MAX_T cap is 6.0s; margin 3.550s)
+All current holdout sentences fit comfortably under MAX_T: the missing-query-filter bug in load_holdout (see audit/08) is currently DORMANT for this exact holdout file, not currently causing wrong predictions -- but it is still a latent bug in the code.

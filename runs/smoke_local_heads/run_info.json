@@ -1,0 +1,64 @@
+{
+ "env": {
+  "python": "3.14.7",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "n_gpu": 0,
+  "cpus": 12
+ },
+ "cfg": {
+  "arch": "A1",
+  "d": 64,
+  "depth": 2,
+  "heads": 2,
+  "stride": 8,
+  "dropout": 0.1,
+  "loss": "full",
+  "lr": 0.001,
+  "wd": 0.05,
+  "warmup": 5,
+  "steps": 30,
+  "batch_size": 8,
+  "eval_every": 15,
+  "log_every": 10,
+  "eval_max_units": 20,
+  "trainsub_units": 10,
+  "workers": 0,
+  "require_gpu": false,
+  "sessions": [
+   "Sherlock1_ses-10_run-1",
+   "Sherlock1_ses-11_run-2"
+  ],
+  "sessions_file": "/home/rumo/Work/python/competitions/libribrain2026/data/sessions.json",
+  "work_dir": "/home/rumo/Work/python/competitions/libribrain2026/data/work",
+  "out_dir": "/home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_heads",
+  "seed": 0,
+  "runs": [
+   {
+    "name": "hybrid_tau1",
+    "arch": "A1",
+    "loss": "hybrid",
+    "train_tau": 1.0
+   },
+   {
+    "name": "v50_tau1",
+    "arch": "A1",
+    "loss": "v50",
+    "train_tau": 1.0
+   },
+   {
+    "name": "full_tau0",
+    "arch": "A1",
+    "loss": "full",
+    "train_tau": 0.0
+   },
+   {
+    "name": "A0_hybrid",
+    "arch": "A0",
+    "loss": "hybrid",
+    "train_tau": 1.0
+   }
+  ]
+ }
+}

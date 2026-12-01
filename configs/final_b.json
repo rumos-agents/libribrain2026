@@ -1,0 +1,102 @@
+{
+ "arch": "A1",
+ "d": 384,
+ "depth": 8,
+ "heads": 6,
+ "stride": 8,
+ "dropout": 0.1,
+ "loss": "full",
+ "lr": 0.0005,
+ "wd": 0.05,
+ "warmup": 500,
+ "steps": 30000,
+ "batch_size": 64,
+ "eval_every": 2000,
+ "log_every": 500,
+ "eval_max_units": null,
+ "trainsub_units": 300,
+ "workers": null,
+ "require_gpu": true,
+ "sessions": "all",
+ "dl_threads": 6,
+ "time_budget_s": 10000,
+ "seed": 0,
+ "work_dir": "/kaggle/temp_lb",
+ "out_dir": "/kaggle/working",
+ "alpha": 0.0,
+ "beta": 0.0,
+ "select_tau": 1.0,
+ "buffer_sessions": 8,
+ "crops_per_unit": 4.0,
+ "select_set": "val_sentstart",
+ "save_preds_every_eval": true,
+ "save_best_word": true,
+ "runs": [
+  {
+   "train_sessions": [
+    "Sherlock1_ses-9_run-1",
+    "Sherlock1_ses-10_run-1"
+   ],
+   "mix": {
+    "single": 1.0
+   },
+   "select_set": "val_word",
+   "steps": 6000,
+   "time_budget_s": 1500,
+   "eval_every": 500,
+   "trainsub_units": 100000,
+   "trainsub_sessions": 2,
+   "save_preds_every_eval": false,
+   "name": "probe_reg",
+   "dropout": 0.1,
+   "wd": 0.05
+  },
+  {
+   "train_sessions": [
+    "Sherlock1_ses-9_run-1",
+    "Sherlock1_ses-10_run-1"
+   ],
+   "mix": {
+    "single": 1.0
+   },
+   "select_set": "val_word",
+   "steps": 6000,
+   "time_budget_s": 1500,
+   "eval_every": 500,
+   "trainsub_units": 100000,
+   "trainsub_sessions": 2,
+   "save_preds_every_eval": false,
+   "name": "probe_noreg",
+   "dropout": 0.0,
+   "wd": 0.0
+  },
+  {
+   "train_sessions": [
+    "Sherlock1_ses-9_run-1",
+    "Sherlock1_ses-10_run-1"
+   ],
+   "mix": {
+    "single": 1.0
+   },
+   "select_set": "val_word",
+   "steps": 6000,
+   "time_budget_s": 1500,
+   "eval_every": 500,
+   "trainsub_units": 100000,
+   "trainsub_sessions": 2,
+   "save_preds_every_eval": false,
+   "name": "probe_bigfront_noreg",
+   "dropout": 0.0,
+   "wd": 0.0,
+   "stem": [
+    1024
+   ],
+   "stem_extra": 4
+  },
+  {
+   "name": "ph1_10p_seed1",
+   "phoneme_aux": 1.0,
+   "seed": 1
+  }
+ ]
+}

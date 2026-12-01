@@ -1,0 +1,10 @@
+[17:32:03] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[17:32:10] sessions selected 3 of 162; events+index in 7s
+[17:32:10] data ready: 3 sessions, 0.9 h, t=7s
+[17:32:10] index: 7923 usable words, train units 242, val units 198
+[17:32:10] === RUN reg: {"name": "reg", "dropout": 0.1, "wd": 0.05}
+[17:32:10] model A1 params 16.78M, head full (2001 outputs), zero_meg False
+[17:32:10] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[17:32:10] precision fp32, workers 2, train words 4496, sampling {'single': 1.0}
+[17:32:13] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=242, trainsub_sentence=662, trainsub_word=1699 in 3s
+[17:33:37] step 100 loss 6.1615 (CE_V 6.1615, CE_51 0.0000) lr 1.66e-04 prog 0.02 1.20 it/s elapsed 83s

@@ -1,0 +1,92 @@
+[10:30:19] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[10:30:26] sessions selected 14 of 162; events+index in 7s
+[10:31:11] prepared 10/12 sessions in 45s
+[10:32:43] prepared 12/12 sessions in 137s
+[10:32:43] data ready: 14 sessions, 5.2 h, t=144s
+[10:32:43] index: 49058 usable words, train units 3021, val units 198
+[10:32:43] === RUN noop: {"name": "noop", "steps": 1, "time_budget_s": 1}
+[10:32:43] model A1 params 1.86M, head full (2001 outputs), zero_meg False
+[10:32:43] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[10:32:43] precision fp32, workers 3, train words 45631, sampling {'single': 1.0}
+[10:32:45] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=100, trainsub_sentence=208, trainsub_word=500 in 2s
+[10:32:52] EVAL val_sentstart/tau0.5/bacc10=0.1785 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.2048 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1567 val_word/tau0.5/bacc1=0.0213 trainsub_sentstart/tau0.5/bacc10=0.1527 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1782 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1518 trainsub_word/tau0.5/bacc1=0.0217 step=2 loss=7.6277 ce_v=7.6277 ce51=0.0000 examples=128 word_epochs=0.0028 elapsed=6.5412 val_loss=7.6626 select_set=val_word val_score=0.1383 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:32:52] training done: 2 steps, best val_word bacc10 0.1383
+[10:32:52] RUN_OK noop best 0.1383 t=153s
+[10:32:52] ALL_DONE total 153s
+[10:32:53] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[10:33:00] sessions selected 14 of 162; events+index in 7s
+[10:33:00] data ready: 14 sessions, 5.2 h, t=7s
+[10:33:00] index: 49058 usable words, train units 3021, val units 198
+[10:33:00] === RUN conv250: {"name": "conv250", "front": "conv", "stride": 8}
+[10:33:00] model A1 params 1.86M, head full (2001 outputs), zero_meg False
+[10:33:00] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[10:33:00] precision fp32, workers 3, train words 45631, sampling {'single': 1.0}
+[10:33:01] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=100, trainsub_sentence=208, trainsub_word=500 in 2s
+[10:33:31] step 200 loss 6.0853 (CE_V 6.0853, CE_51 0.0000) lr 3.32e-04 prog 0.03 6.89 it/s elapsed 29s
+[10:34:00] step 400 loss 5.8041 (CE_V 5.8041, CE_51 0.0000) lr 4.95e-04 prog 0.07 6.99 it/s elapsed 58s
+[10:34:28] step 600 loss 5.7916 (CE_V 5.7916, CE_51 0.0000) lr 4.88e-04 prog 0.10 6.99 it/s elapsed 86s
+[10:34:57] step 800 loss 5.7620 (CE_V 5.7620, CE_51 0.0000) lr 4.78e-04 prog 0.13 6.85 it/s elapsed 115s
+[10:35:26] step 1000 loss 5.6932 (CE_V 5.6932, CE_51 0.0000) lr 4.67e-04 prog 0.17 6.97 it/s elapsed 144s
+[10:35:31] EVAL val_sentstart/tau0.5/bacc10=0.2568 val_sentstart/tau0.5/bacc1=0.0159 val_sentence/tau0.5/bacc10=0.2373 val_sentence/tau0.5/bacc1=0.0164 val_word/tau0.5/bacc10=0.2531 val_word/tau0.5/bacc1=0.0274 trainsub_sentstart/tau0.5/bacc10=0.2223 trainsub_sentstart/tau0.5/bacc1=0.0268 trainsub_sentence/tau0.5/bacc10=0.2223 trainsub_sentence/tau0.5/bacc1=0.0223 trainsub_word/tau0.5/bacc10=0.2840 trainsub_word/tau0.5/bacc1=0.0390 step=1000 loss=5.6932 ce_v=5.6932 ce51=0.0000 examples=64000 word_epochs=1.4026 elapsed=149.0290 val_loss=5.5143 select_set=val_word val_score=0.2617 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:36:00] step 1200 loss 5.6449 (CE_V 5.6449, CE_51 0.0000) lr 4.52e-04 prog 0.20 5.96 it/s elapsed 178s
+[10:36:29] step 1400 loss 5.6483 (CE_V 5.6483, CE_51 0.0000) lr 4.36e-04 prog 0.23 6.82 it/s elapsed 207s
+[10:36:59] step 1600 loss 5.5907 (CE_V 5.5907, CE_51 0.0000) lr 4.17e-04 prog 0.27 6.77 it/s elapsed 236s
+[10:37:29] step 1800 loss 5.5626 (CE_V 5.5626, CE_51 0.0000) lr 3.97e-04 prog 0.30 6.66 it/s elapsed 267s
+[10:37:58] step 2000 loss 5.6137 (CE_V 5.6137, CE_51 0.0000) lr 3.75e-04 prog 0.33 6.68 it/s elapsed 296s
+[10:38:04] EVAL val_sentstart/tau0.5/bacc10=0.2292 val_sentstart/tau0.5/bacc1=0.0119 val_sentence/tau0.5/bacc10=0.2248 val_sentence/tau0.5/bacc1=0.0187 val_word/tau0.5/bacc10=0.2945 val_word/tau0.5/bacc1=0.0399 trainsub_sentstart/tau0.5/bacc10=0.2331 trainsub_sentstart/tau0.5/bacc1=0.0361 trainsub_sentence/tau0.5/bacc10=0.2451 trainsub_sentence/tau0.5/bacc1=0.0294 trainsub_word/tau0.5/bacc10=0.3707 trainsub_word/tau0.5/bacc1=0.0460 step=2000 loss=5.6137 ce_v=5.6137 ce51=0.0000 examples=128000 word_epochs=2.8051 elapsed=301.5376 val_loss=5.6119 select_set=val_word val_score=0.2775 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:38:33] step 2200 loss 5.5750 (CE_V 5.5750, CE_51 0.0000) lr 3.52e-04 prog 0.37 5.76 it/s elapsed 331s
+[10:39:06] step 2400 loss 5.5709 (CE_V 5.5709, CE_51 0.0000) lr 3.27e-04 prog 0.40 6.07 it/s elapsed 364s
+[10:39:39] step 2600 loss 5.5003 (CE_V 5.5003, CE_51 0.0000) lr 3.02e-04 prog 0.43 6.02 it/s elapsed 397s
+[10:40:15] step 2800 loss 5.4343 (CE_V 5.4343, CE_51 0.0000) lr 2.76e-04 prog 0.47 5.60 it/s elapsed 433s
+[10:40:49] step 3000 loss 5.4906 (CE_V 5.4906, CE_51 0.0000) lr 2.50e-04 prog 0.50 5.93 it/s elapsed 467s
+[10:40:55] EVAL val_sentstart/tau0.5/bacc10=0.2459 val_sentstart/tau0.5/bacc1=0.0157 val_sentence/tau0.5/bacc10=0.2428 val_sentence/tau0.5/bacc1=0.0218 val_word/tau0.5/bacc10=0.3433 val_word/tau0.5/bacc1=0.0335 trainsub_sentstart/tau0.5/bacc10=0.2579 trainsub_sentstart/tau0.5/bacc1=0.0273 trainsub_sentence/tau0.5/bacc10=0.2483 trainsub_sentence/tau0.5/bacc1=0.0229 trainsub_word/tau0.5/bacc10=0.4605 trainsub_word/tau0.5/bacc1=0.0636 step=3000 loss=5.4906 ce_v=5.4906 ce51=0.0000 examples=192000 word_epochs=4.2077 elapsed=472.5013 val_loss=5.6711 select_set=val_word val_score=0.2993 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:41:26] step 3200 loss 5.3870 (CE_V 5.3870, CE_51 0.0000) lr 2.24e-04 prog 0.53 5.45 it/s elapsed 504s
+[10:41:58] step 3400 loss 5.3974 (CE_V 5.3974, CE_51 0.0000) lr 1.98e-04 prog 0.57 6.25 it/s elapsed 536s
+[10:42:31] step 3600 loss 5.3694 (CE_V 5.3694, CE_51 0.0000) lr 1.73e-04 prog 0.60 6.05 it/s elapsed 569s
+[10:43:02] step 3800 loss 5.3604 (CE_V 5.3604, CE_51 0.0000) lr 1.48e-04 prog 0.63 6.31 it/s elapsed 600s
+[10:43:31] step 4000 loss 5.3524 (CE_V 5.3524, CE_51 0.0000) lr 1.25e-04 prog 0.67 6.89 it/s elapsed 629s
+[10:43:36] EVAL val_sentstart/tau0.5/bacc10=0.2510 val_sentstart/tau0.5/bacc1=0.0172 val_sentence/tau0.5/bacc10=0.2467 val_sentence/tau0.5/bacc1=0.0199 val_word/tau0.5/bacc10=0.3171 val_word/tau0.5/bacc1=0.0431 trainsub_sentstart/tau0.5/bacc10=0.3255 trainsub_sentstart/tau0.5/bacc1=0.0262 trainsub_sentence/tau0.5/bacc10=0.2981 trainsub_sentence/tau0.5/bacc1=0.0315 trainsub_word/tau0.5/bacc10=0.4636 trainsub_word/tau0.5/bacc1=0.0860 step=4000 loss=5.3524 ce_v=5.3524 ce51=0.0000 examples=256000 word_epochs=5.6102 elapsed=634.2497 val_loss=5.6141 select_set=val_word val_score=0.3463 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:44:05] step 4200 loss 5.3125 (CE_V 5.3125, CE_51 0.0000) lr 1.03e-04 prog 0.70 5.88 it/s elapsed 663s
+[10:44:34] step 4400 loss 5.2590 (CE_V 5.2590, CE_51 0.0000) lr 8.28e-05 prog 0.73 6.90 it/s elapsed 692s
+[10:45:03] step 4600 loss 5.3252 (CE_V 5.3252, CE_51 0.0000) lr 6.43e-05 prog 0.77 6.87 it/s elapsed 721s
+[10:45:33] step 4800 loss 5.2728 (CE_V 5.2728, CE_51 0.0000) lr 4.78e-05 prog 0.80 6.82 it/s elapsed 751s
+[10:46:02] step 5000 loss 5.2274 (CE_V 5.2274, CE_51 0.0000) lr 3.36e-05 prog 0.83 6.88 it/s elapsed 780s
+[10:46:07] EVAL val_sentstart/tau0.5/bacc10=0.2420 val_sentstart/tau0.5/bacc1=0.0202 val_sentence/tau0.5/bacc10=0.2336 val_sentence/tau0.5/bacc1=0.0212 val_word/tau0.5/bacc10=0.3056 val_word/tau0.5/bacc1=0.0402 trainsub_sentstart/tau0.5/bacc10=0.2935 trainsub_sentstart/tau0.5/bacc1=0.0369 trainsub_sentence/tau0.5/bacc10=0.2917 trainsub_sentence/tau0.5/bacc1=0.0316 trainsub_word/tau0.5/bacc10=0.5044 trainsub_word/tau0.5/bacc1=0.1109 step=5000 loss=5.2274 ce_v=5.2274 ce51=0.0000 examples=320000 word_epochs=7.0128 elapsed=784.8525 val_loss=5.6196 select_set=val_word val_score=0.3034 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:46:36] step 5200 loss 5.2397 (CE_V 5.2397, CE_51 0.0000) lr 2.17e-05 prog 0.87 5.86 it/s elapsed 814s
+[10:47:07] step 5400 loss 5.2617 (CE_V 5.2617, CE_51 0.0000) lr 1.23e-05 prog 0.90 6.36 it/s elapsed 845s
+[10:47:41] step 5600 loss 5.2310 (CE_V 5.2310, CE_51 0.0000) lr 5.49e-06 prog 0.93 6.01 it/s elapsed 879s
+[10:48:25] step 5800 loss 5.2460 (CE_V 5.2460, CE_51 0.0000) lr 1.38e-06 prog 0.97 4.56 it/s elapsed 923s
+[10:49:02] step 6000 loss 5.2731 (CE_V 5.2731, CE_51 0.0000) lr 3.43e-11 prog 1.00 5.39 it/s elapsed 960s
+[10:49:08] EVAL val_sentstart/tau0.5/bacc10=0.2335 val_sentstart/tau0.5/bacc1=0.0171 val_sentence/tau0.5/bacc10=0.2354 val_sentence/tau0.5/bacc1=0.0186 val_word/tau0.5/bacc10=0.3260 val_word/tau0.5/bacc1=0.0402 trainsub_sentstart/tau0.5/bacc10=0.3348 trainsub_sentstart/tau0.5/bacc1=0.0390 trainsub_sentence/tau0.5/bacc10=0.3293 trainsub_sentence/tau0.5/bacc1=0.0335 trainsub_word/tau0.5/bacc10=0.5101 trainsub_word/tau0.5/bacc1=0.1113 step=6000 loss=5.2731 ce_v=5.2731 ce51=0.0000 examples=384000 word_epochs=8.4153 elapsed=965.7357 val_loss=5.6566 select_set=val_word val_score=0.3247 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:49:15] EVAL val_sentstart/tau0.5/bacc10=0.2335 val_sentstart/tau0.5/bacc1=0.0171 val_sentence/tau0.5/bacc10=0.2354 val_sentence/tau0.5/bacc1=0.0186 val_word/tau0.5/bacc10=0.3260 val_word/tau0.5/bacc1=0.0402 trainsub_sentstart/tau0.5/bacc10=0.3348 trainsub_sentstart/tau0.5/bacc1=0.0390 trainsub_sentence/tau0.5/bacc10=0.3293 trainsub_sentence/tau0.5/bacc1=0.0335 trainsub_word/tau0.5/bacc10=0.5101 trainsub_word/tau0.5/bacc1=0.1113 step=6001 loss=5.2799 ce_v=5.2799 ce51=0.0000 examples=384064 word_epochs=8.4167 elapsed=973.3338 val_loss=5.6566 select_set=val_word val_score=0.3247 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:49:15] training done: 6001 steps, best val_word bacc10 0.3463
+[10:49:15] RUN_OK conv250 best 0.3463 t=982s
+[10:49:15] === RUN lpconv50: {"name": "lpconv50", "front": "lp_conv", "stride": 2}
+[10:49:15] model A1 params 1.34M, head full (2001 outputs), zero_meg False
+[10:49:15] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[10:49:15] precision fp32, workers 3, train words 45631, sampling {'single': 1.0}
+[10:49:17] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=100, trainsub_sentence=208, trainsub_word=500 in 2s
+[10:49:44] step 200 loss 6.0823 (CE_V 6.0823, CE_51 0.0000) lr 3.32e-04 prog 0.03 7.50 it/s elapsed 27s
+[10:50:10] step 400 loss 5.7804 (CE_V 5.7804, CE_51 0.0000) lr 4.95e-04 prog 0.07 7.64 it/s elapsed 53s
+[10:50:29] step 600 loss 5.7425 (CE_V 5.7425, CE_51 0.0000) lr 4.88e-04 prog 0.10 10.71 it/s elapsed 72s
+[10:50:50] step 800 loss 5.7508 (CE_V 5.7508, CE_51 0.0000) lr 4.78e-04 prog 0.13 9.35 it/s elapsed 93s
+[10:51:13] step 1000 loss 5.6216 (CE_V 5.6216, CE_51 0.0000) lr 4.67e-04 prog 0.17 8.82 it/s elapsed 116s
+[10:51:18] EVAL val_sentstart/tau0.5/bacc10=0.2480 val_sentstart/tau0.5/bacc1=0.0252 val_sentence/tau0.5/bacc10=0.2353 val_sentence/tau0.5/bacc1=0.0212 val_word/tau0.5/bacc10=0.2863 val_word/tau0.5/bacc1=0.0316 trainsub_sentstart/tau0.5/bacc10=0.2891 trainsub_sentstart/tau0.5/bacc1=0.0464 trainsub_sentence/tau0.5/bacc10=0.2632 trainsub_sentence/tau0.5/bacc1=0.0355 trainsub_word/tau0.5/bacc10=0.3831 trainsub_word/tau0.5/bacc1=0.0442 step=1000 loss=5.6216 ce_v=5.6216 ce51=0.0000 examples=64000 word_epochs=1.4026 elapsed=120.4762 val_loss=5.5828 select_set=val_word val_score=0.2576 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:51:43] step 1200 loss 5.5714 (CE_V 5.5714, CE_51 0.0000) lr 4.52e-04 prog 0.20 6.72 it/s elapsed 145s
+[10:52:01] step 1400 loss 5.5484 (CE_V 5.5484, CE_51 0.0000) lr 4.36e-04 prog 0.23 10.87 it/s elapsed 164s
+[10:52:20] step 1600 loss 5.5068 (CE_V 5.5068, CE_51 0.0000) lr 4.17e-04 prog 0.27 10.35 it/s elapsed 183s
+[10:52:40] step 1800 loss 5.4852 (CE_V 5.4852, CE_51 0.0000) lr 3.97e-04 prog 0.30 10.15 it/s elapsed 203s
+[10:53:05] step 2000 loss 5.4645 (CE_V 5.4645, CE_51 0.0000) lr 3.75e-04 prog 0.33 8.01 it/s elapsed 228s
+[10:53:09] EVAL val_sentstart/tau0.5/bacc10=0.2496 val_sentstart/tau0.5/bacc1=0.0259 val_sentence/tau0.5/bacc10=0.2123 val_sentence/tau0.5/bacc1=0.0211 val_word/tau0.5/bacc10=0.2924 val_word/tau0.5/bacc1=0.0286 trainsub_sentstart/tau0.5/bacc10=0.2834 trainsub_sentstart/tau0.5/bacc1=0.0460 trainsub_sentence/tau0.5/bacc10=0.2476 trainsub_sentence/tau0.5/bacc1=0.0482 trainsub_word/tau0.5/bacc10=0.3735 trainsub_word/tau0.5/bacc1=0.0628 step=2000 loss=5.4645 ce_v=5.4645 ce51=0.0000 examples=128000 word_epochs=2.8051 elapsed=232.3257 val_loss=5.6557 select_set=val_word val_score=0.2522 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:53:35] step 2200 loss 5.4473 (CE_V 5.4473, CE_51 0.0000) lr 3.52e-04 prog 0.37 6.75 it/s elapsed 257s
+[10:53:55] step 2400 loss 5.3520 (CE_V 5.3520, CE_51 0.0000) lr 3.27e-04 prog 0.40 9.57 it/s elapsed 278s
+[10:54:19] step 2600 loss 5.3859 (CE_V 5.3859, CE_51 0.0000) lr 3.02e-04 prog 0.43 8.65 it/s elapsed 301s
+[10:54:46] step 2800 loss 5.3054 (CE_V 5.3054, CE_51 0.0000) lr 2.76e-04 prog 0.47 7.21 it/s elapsed 329s
+[10:55:21] step 3000 loss 5.2999 (CE_V 5.2999, CE_51 0.0000) lr 2.50e-04 prog 0.50 5.77 it/s elapsed 364s
+[10:55:28] EVAL val_sentstart/tau0.5/bacc10=0.2361 val_sentstart/tau0.5/bacc1=0.0325 val_sentence/tau0.5/bacc10=0.2332 val_sentence/tau0.5/bacc1=0.0237 val_word/tau0.5/bacc10=0.3118 val_word/tau0.5/bacc1=0.0288 trainsub_sentstart/tau0.5/bacc10=0.3111 trainsub_sentstart/tau0.5/bacc1=0.0243 trainsub_sentence/tau0.5/bacc10=0.2823 trainsub_sentence/tau0.5/bacc1=0.0352 trainsub_word/tau0.5/bacc10=0.4917 trainsub_word/tau0.5/bacc1=0.0984 step=3000 loss=5.2999 ce_v=5.2999 ce51=0.0000 examples=192000 word_epochs=4.2077 elapsed=371.0790 val_loss=5.6370 select_set=val_word val_score=0.2762 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:55:56] step 3200 loss 5.2820 (CE_V 5.2820, CE_51 0.0000) lr 2.24e-04 prog 0.53 5.63 it/s elapsed 399s
+[10:56:15] step 3400 loss 5.2663 (CE_V 5.2663, CE_51 0.0000) lr 1.98e-04 prog 0.57 10.69 it/s elapsed 418s
+[10:56:33] step 3600 loss 5.2857 (CE_V 5.2857, CE_51 0.0000) lr 1.73e-04 prog 0.60 11.42 it/s elapsed 436s
+[10:56:52] step 3800 loss 5.2480 (CE_V 5.2480, CE_51 0.0000) lr 1.48e-04 prog 0.63 10.12 it/s elapsed 455s
+[10:57:18] step 4000 loss 5.0976 (CE_V 5.0976, CE_51 0.0000) lr 1.25e-04 prog 0.67 7.81 it/s elapsed 481s
+[10:57:23] EVAL val_sentstart/tau0.5/bacc10=0.2088 val_sentstart/tau0.5/bacc1=0.0171 val_sentence/tau0.5/bacc10=0.2007 val_sentence/tau0.5/bacc1=0.0195 val_word/tau0.5/bacc10=0.2935 val_word/tau0.5/bacc1=0.0326 trainsub_sentstart/tau0.5/bacc10=0.3043 trainsub_sentstart/tau0.5/bacc1=0.0451 trainsub_sentence/tau0.5/bacc10=0.2808 trainsub_sentence/tau0.5/bacc1=0.0469 trainsub_word/tau0.5/bacc10=0.5411 trainsub_word/tau0.5/bacc1=0.1353 step=4000 loss=5.0976 ce_v=5.0976 ce51=0.0000 examples=256000 word_epochs=5.6102 elapsed=485.6001 val_loss=5.6997 select_set=val_word val_score=0.2560 select_tau=1.0000 alpha=0.0000 beta=0.0000

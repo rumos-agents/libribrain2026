@@ -1,0 +1,27 @@
+[13:00:51] env {'python': '3.14.7', 'torch': '2.11.0+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[13:01:01] sessions selected 2 of 162; events+index in 10s
+[13:01:01] data ready: 2 sessions, 0.6 h, t=10s
+[13:01:07] phonemes: 2577004 rows, 41 types (+ none)
+[13:01:07] index: 5295 usable words, train units 112, val units 198
+[13:01:07] === RUN div: {"name": "div", "phoneme_aux": 1.0, "div_lambda": 0.55, "div_refs": ["/home/rumo/Work/python/competitions/libribrain2026/server_runs/curr2b/curr_ph_dur_emb_s21/best.pt"]}
+[13:01:07] div_lambda 0.55: loss += lambda * corr(prior-corrected 50-word logits, mean of 1 refs)
+[13:01:07] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[13:01:07] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[13:01:07] precision fp32, workers 2, train words 1868, sampling default
+[13:01:08] eval sets (preloaded): val_sentstart=20, val_sentence=56, val_word=138, trainsub_sentstart=10, trainsub_sentence=21, trainsub_word=59 in 0s
+[13:01:08]   div corr with refs 0.308 (step 0)
+[13:01:09] step 5 loss 11.7842 (CE_V 7.6150, CE_51 4.0011) lr 4.52e-06 prog 0.20 7.27 it/s elapsed 1s
+[13:01:09]   div corr with refs 0.135 (step 5)
+[13:01:10] step 10 loss 11.7867 (CE_V 7.6272, CE_51 3.9972) lr 5.78e-06 prog 0.45 7.76 it/s elapsed 1s
+[13:01:10] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0815 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=10 loss=11.7867 ce_v=7.6272 ce51=3.9972 examples=80 word_epochs=0.1836 elapsed=1.7130 val_loss=7.7365 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[13:01:10]   div corr with refs 0.241 (step 10)
+[13:01:11] step 15 loss 11.7897 (CE_V 7.6360, CE_51 3.9949) lr 3.09e-06 prog 0.70 4.95 it/s elapsed 2s
+[13:01:11]   div corr with refs 0.254 (step 15)
+[13:01:11] step 20 loss 11.7843 (CE_V 7.6369, CE_51 3.9913) lr 1.23e-07 prog 0.95 7.59 it/s elapsed 3s
+[13:01:12] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0630 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=20 loss=11.7843 ce_v=7.6369 ce51=3.9913 examples=160 word_epochs=0.3667 elapsed=3.3351 val_loss=7.7303 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[13:01:12]   div corr with refs 0.228 (step 20)
+[13:01:12] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0630 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=21 loss=11.7842 ce_v=7.6380 ce51=3.9906 examples=168 word_epochs=0.3919 elapsed=3.7865 val_loss=7.7303 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[13:01:12] training done: 21 steps, best val_sentstart bacc10 0.0250
+[13:01:14] holdout: 960 rows, tau=1.0, best step 10 -> /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_div/div/submission_deep.csv
+[13:01:14] RUN_OK div best 0.0250 t=23s
+[13:01:14] ALL_DONE total 23s

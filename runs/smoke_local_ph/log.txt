@@ -1,0 +1,48 @@
+[08:44:39] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[08:44:45] sessions selected 2 of 162; events+index in 7s
+[08:44:45] data ready: 2 sessions, 0.6 h, t=7s
+[08:44:51] phonemes: 2577004 rows, 41 types (+ none)
+[08:44:51] index: 5295 usable words, train units 112, val units 198
+[08:44:51] === RUN ph05: {"name": "ph05", "phoneme_aux": 0.5}
+[08:44:51] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[08:44:51] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[08:44:51] precision fp32, workers 2, train words 1868, sampling default
+[08:44:51] eval sets (preloaded): val_sentstart=20, val_sentence=56, val_word=138, trainsub_sentstart=10, trainsub_sentence=21, trainsub_word=59 in 0s
+[08:44:52] step 10 loss 9.4638 (CE_V 7.5485, CE_51 3.8306) lr 7.94e-06 prog 0.30 16.46 it/s elapsed 1s
+[08:44:52] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1000 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=9.4774 ce_v=7.5605 ce51=3.8336 examples=120 word_epochs=0.2714 elapsed=1.2758 val_loss=7.7284 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:53] step 20 loss 9.4879 (CE_V 7.5711, CE_51 3.8335) lr 5.93e-06 prog 0.63 10.65 it/s elapsed 2s
+[08:44:53] step 30 loss 9.5045 (CE_V 7.5865, CE_51 3.8360) lr 8.22e-08 prog 0.97 18.22 it/s elapsed 2s
+[08:44:54] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0926 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=9.5045 ce_v=7.5865 ce51=3.8360 examples=240 word_epochs=0.5664 elapsed=2.4829 val_loss=7.7178 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:54] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1185 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0926 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=31 loss=9.5092 ce_v=7.5911 ce51=3.8361 examples=248 word_epochs=0.5846 elapsed=2.9280 val_loss=7.7178 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:54] training done: 31 steps, best val_sentstart bacc10 0.0250
+[08:44:56] holdout: 960 rows, tau=1.0, best step 15 -> /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ph/ph05/submission_deep.csv
+[08:44:56] RUN_OK ph05 best 0.0250 t=17s
+[08:44:56] === RUN ph05_iso: {"name": "ph05_iso", "phoneme_aux": 0.5, "mix": {"single": 1.0}}
+[08:44:56] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[08:44:56] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[08:44:56] precision fp32, workers 2, train words 1868, sampling {'single': 1.0}
+[08:44:56] eval sets (preloaded): val_sentstart=20, val_sentence=56, val_word=138, trainsub_sentstart=10, trainsub_sentence=21, trainsub_word=59 in 0s
+[08:44:56] step 10 loss 9.8006 (CE_V 7.8633, CE_51 3.8745) lr 7.94e-06 prog 0.30 41.83 it/s elapsed 0s
+[08:44:57] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1111 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=9.7879 ce_v=7.8516 ce51=3.8726 examples=120 word_epochs=0.0642 elapsed=0.7471 val_loss=7.7369 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:57] step 20 loss 9.7640 (CE_V 7.8303, CE_51 3.8674) lr 5.93e-06 prog 0.63 16.60 it/s elapsed 1s
+[08:44:57] step 30 loss 9.7215 (CE_V 7.7898, CE_51 3.8634) lr 8.22e-08 prog 0.97 59.84 it/s elapsed 1s
+[08:44:58] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1111 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=9.7215 ce_v=7.7898 ce51=3.8634 examples=240 word_epochs=0.1285 elapsed=1.3941 val_loss=7.7298 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:58] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1111 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1136 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=31 loss=9.7199 ce_v=7.7895 ce51=3.8608 examples=248 word_epochs=0.1328 elapsed=1.8046 val_loss=7.7298 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:44:58] training done: 31 steps, best val_sentstart bacc10 0.0250
+[08:45:00] holdout: 960 rows, tau=1.0, best step 15 -> /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ph/ph05_iso/submission_deep.csv
+[08:45:00] RUN_OK ph05_iso best 0.0250 t=21s
+[08:45:00] === RUN plain: {"name": "plain"}
+[08:45:00] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[08:45:00] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[08:45:00] precision fp32, workers 2, train words 1868, sampling default
+[08:45:00] eval sets (preloaded): val_sentstart=20, val_sentence=56, val_word=138, trainsub_sentstart=10, trainsub_sentence=21, trainsub_word=59 in 0s
+[08:45:01] step 10 loss 7.6675 (CE_V 7.6675, CE_51 0.0000) lr 7.94e-06 prog 0.30 16.41 it/s elapsed 1s
+[08:45:01] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.0926 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=7.6736 ce_v=7.6736 ce51=0.0000 examples=120 word_epochs=0.2773 elapsed=1.3245 val_loss=7.7280 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:45:02] step 20 loss 7.6787 (CE_V 7.6787, CE_51 0.0000) lr 5.93e-06 prog 0.63 9.84 it/s elapsed 2s
+[08:45:02] step 30 loss 7.6712 (CE_V 7.6712, CE_51 0.0000) lr 8.22e-08 prog 0.97 18.70 it/s elapsed 2s
+[08:45:03] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1000 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=7.6712 ce_v=7.6712 ce51=0.0000 examples=240 word_epochs=0.5691 elapsed=2.5514 val_loss=7.7138 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:45:03] EVAL val_sentstart/tau0.5/bacc10=0.1250 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1000 val_word/tau0.5/bacc1=0.0000 trainsub_sentstart/tau0.5/bacc10=0.1667 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0909 trainsub_word/tau0.5/bacc1=0.0000 step=31 loss=7.6699 ce_v=7.6699 ce51=0.0000 examples=248 word_epochs=0.5857 elapsed=3.0071 val_loss=7.7138 select_set=val_sentstart val_score=0.0250 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[08:45:03] training done: 31 steps, best val_sentstart bacc10 0.0250
+[08:45:05] holdout: 960 rows, tau=1.0, best step 15 -> /home/rumo/Work/python/competitions/libribrain2026/runs/smoke_local_ph/plain/submission_deep.csv
+[08:45:05] RUN_OK plain best 0.0250 t=26s
+[08:45:05] ALL_DONE total 26s

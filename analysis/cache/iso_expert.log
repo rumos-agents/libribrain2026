@@ -1,0 +1,34 @@
+local sessions 24; train words 74020; val scored words 2534; val words with next onset inside 1 s: 0.99
+  baseline plain          spliced-val macro top-10 0.2459
+  baseline plain_seed1    spliced-val macro top-10 0.2464
+  baseline plain_seed2    spliced-val macro top-10 0.2685
+  baseline ph1            spliced-val macro top-10 0.2579
+  baseline ph1_10p        spliced-val macro top-10 0.2534
+  baseline ph1_10p_seed1  spliced-val macro top-10 0.2727
+  baseline old6 ensemble 0.2660; ph3 0.2698
+  step 100 (98s) loss 4.885 expert spliced-val 0.2971 | old6+expert 0.2889
+  step 200 (194s) loss 5.200 expert spliced-val 0.3202 | old6+expert 0.2946
+  step 300 (290s) loss 5.181 expert spliced-val 0.3183 | old6+expert 0.2968
+  step 400 (386s) loss 5.107 expert spliced-val 0.3096 | old6+expert 0.2954
+  step 500 (482s) loss 5.421 expert spliced-val 0.3360 | old6+expert 0.2931
+  step 600 (578s) loss 4.842 expert spliced-val 0.3043 | old6+expert 0.2954
+  step 700 (674s) loss 4.788 expert spliced-val 0.3020 | old6+expert 0.2937
+  step 800 (771s) loss 4.794 expert spliced-val 0.3241 | old6+expert 0.2965
+  step 900 (866s) loss 4.969 expert spliced-val 0.3237 | old6+expert 0.3004
+  step 1000 (962s) loss 4.731 expert spliced-val 0.3159 | old6+expert 0.2969
+  step 1100 (1058s) loss 4.991 expert spliced-val 0.3270 | old6+expert 0.3000
+  step 1200 (1154s) loss 4.559 expert spliced-val 0.3265 | old6+expert 0.3000
+  step 1300 (1250s) loss 4.757 expert spliced-val 0.3297 | old6+expert 0.3024
+  step 1400 (1345s) loss 4.944 expert spliced-val 0.3245 | old6+expert 0.3010
+  step 1500 (1441s) loss 4.329 expert spliced-val 0.3244 | old6+expert 0.3065
+  step 1600 (1540s) loss 4.502 expert spliced-val 0.3210 | old6+expert 0.2997
+  step 1700 (1639s) loss 4.447 expert spliced-val 0.3277 | old6+expert 0.3039
+  step 1800 (1735s) loss 4.153 expert spliced-val 0.3128 | old6+expert 0.3074
+  step 1900 (1830s) loss 4.768 expert spliced-val 0.3432 | old6+expert 0.3052
+  step 2000 (1928s) loss 5.236 expert spliced-val 0.3190 | old6+expert 0.3047
+  step 2100 (2025s) loss 4.416 expert spliced-val 0.3266 | old6+expert 0.3024
+  step 2200 (2121s) loss 4.997 expert spliced-val 0.3165 | old6+expert 0.3015
+  step 2300 (2217s) loss 4.939 expert spliced-val 0.3443 | old6+expert 0.3038
+  step 2400 (2313s) loss 4.672 expert spliced-val 0.3272 | old6+expert 0.2926
+FINAL step 2498: expert 0.3388 | old6 0.2660 | old6+expert 0.3027
+holdout isolated: distinct top-1 21, words never in top-10 0

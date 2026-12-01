@@ -1,0 +1,18 @@
+[00:43:38] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[00:43:45] sessions selected 2 of 162; events+index in 7s
+[00:43:45] data ready: 2 sessions, 0.6 h, t=7s
+[00:43:45] index: 5295 usable words, train units 112, val units 198
+[00:43:45] === RUN vit_none: {"name": "vit_none", "arch": "A1", "alpha": 4.0, "beta": 1.0}
+[00:43:45] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:43:45] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:43:45] precision fp32, workers 0, train words 1868, sampling default
+[00:43:45] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:43:46] step 10 loss 22.6614 (CE_V 7.7935, CE_51 3.7170) lr 7.50e-04 19.69 it/s elapsed 1s
+[00:43:46] EVAL val_sentence/tau0.5/bacc10=0.1967 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1556 val_word/tau0.5/bacc1=0.0370 trainsub_sentence/tau0.5/bacc10=0.1591 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1970 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=22.7236 ce_v=7.8370 ce51=3.7216 examples=120 word_epochs=0.2752 elapsed=1.1704 val_loss=14.2269 val_score=0.2599 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:43:47] step 20 loss 22.8264 (CE_V 7.8604, CE_51 3.7415) lr 2.50e-04 10.60 it/s elapsed 1s
+[00:43:47] step 30 loss 22.0065 (CE_V 7.6926, CE_51 3.5785) lr 0.00e+00 20.92 it/s elapsed 2s
+[00:43:47] EVAL val_sentence/tau0.5/bacc10=0.2148 val_sentence/tau0.5/bacc1=0.0185 val_word/tau0.5/bacc10=0.1704 val_word/tau0.5/bacc1=0.0370 trainsub_sentence/tau0.5/bacc10=0.1591 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.2121 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=22.0065 ce_v=7.6926 ce51=3.5785 examples=240 word_epochs=0.5626 elapsed=2.2590 val_loss=13.9828 val_score=0.2858 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:43:47] training done: 30 steps, best val_sentence bacc10 0.2858
+[00:43:49] holdout: 960 rows, tau=0.0, best step 30 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/rebased/smoke_broad_off/vit_none/submission_deep.csv
+[00:43:49] RUN_OK vit_none best 0.2858 t=11s
+[00:43:49] ALL_DONE total 11s

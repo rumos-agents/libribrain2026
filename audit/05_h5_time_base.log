@@ -1,0 +1,15 @@
+=== Sherlock1_ses-10 ===
+  h5['times']: first=0.000000s last=805.995972s n=201500 (expected last = (n-1)/SFREQ = 805.996000s)
+  step size: mean=0.004000s std=1.91e-05s (1/SFREQ=0.004000s)
+  h5['times'] == arange(n)/SFREQ (what lb.data assumes): True
+  attrs duration_seconds=-1.000s vs n/SFREQ=806.000s
+  events timemeg range: [19.560, 770.036]s; h5 duration 806.000s (timemeg max should be well inside, not near/above the session duration, and not suspiciously offset from 0 at the start)
+
+=== MOCHATIMIT_ses-1 ===
+  h5['times']: first=0.000000s last=1328.995972s n=332250 (expected last = (n-1)/SFREQ = 1328.996000s)
+  step size: mean=0.004000s std=3.13e-05s (1/SFREQ=0.004000s)
+  h5['times'] == arange(n)/SFREQ (what lb.data assumes): True
+  attrs duration_seconds=1328.996s vs n/SFREQ=1329.000s
+  events timemeg range: [38.422, 1320.248]s; h5 duration 1329.000s (timemeg max should be well inside, not near/above the session duration, and not suspiciously offset from 0 at the start)
+
+All checked sessions: h5 time axis starts at 0 and matches sample_index/SFREQ exactly; event timemeg values fall inside the recording and are not offset. No clock mismatch found in the 2 sessions sampled (Sherlock + MOCHATIMIT families).

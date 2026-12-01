@@ -1,0 +1,10 @@
+sub-13_ses-12_ times[0] 0.0000 times[-1] 740.996 n 185250 dt 0.0040
+sub-1_ses-11_t times[0] 0.0000 times[-1] 1382.996 n 345750 dt 0.0040
+sub-23_ses-11_ times[0] 0.0000 times[-1] 346.496 n 86625 dt 0.0040
+sub-23_ses-12_ times[0] 0.0000 times[-1] 367.744 n 91937 dt 0.0040
+Sherlock1_ses-11_run-2           n= 707  S(0)=2.88  argmax shift +0.15 s (S=3.30); median S over |shift|>=0.5: 1.64
+Sherlock1_ses-10_run-1           n= 393  S(0)=2.09  argmax shift +0.15 s (S=2.63); median S over |shift|>=0.5: 1.46
+sub-1_Sherlock1_ses-11_run-1     n= 707  S(0)=3.41  argmax shift +0.35 s (S=3.61); median S over |shift|>=0.5: 1.53
+sub-13_Sherlock1_ses-12_run-1    n= 377  S(0)=2.43  argmax shift +0.10 s (S=3.01); median S over |shift|>=0.5: 1.57
+sub-23_Sherlock1_ses-11_run-1    n= 165  S(0)=1.73  argmax shift +0.10 s (S=2.21); median S over |shift|>=0.5: 1.35
+sub-23_Sherlock1_ses-12_run-1    n= 172  S(0)=2.07  argmax shift +0.05 s (S=2.27); median S over |shift|>=0.5: 1.36

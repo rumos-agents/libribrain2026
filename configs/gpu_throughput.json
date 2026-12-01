@@ -1,0 +1,33 @@
+{
+ "arch": "A1",
+ "d": 384,
+ "depth": 8,
+ "heads": 6,
+ "stride": 8,
+ "dropout": 0.1,
+ "loss": "full",
+ "lr": 0.0005,
+ "wd": 0.05,
+ "warmup": 500,
+ "steps": 1500,
+ "batch_size": 64,
+ "eval_every": 750,
+ "log_every": 50,
+ "eval_max_units": null,
+ "trainsub_units": 300,
+ "workers": null,
+ "require_gpu": true,
+ "sessions": "all",
+ "dl_threads": 6,
+ "time_budget_s": 1200,
+ "seed": 0,
+ "work_dir": "/kaggle/temp_lb",
+ "out_dir": "/kaggle/working",
+ "runs": [
+  {
+   "name": "tp_a4b0",
+   "alpha": 4.0,
+   "beta": 0.0
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+local sessions 24; train words 74020; val scored words 2534; val words with next onset inside 1 s: 0.99
+  step 100 (267s) loss 5.336 expert spliced-val 0.3176 | old6+expert 0.2492
+  step 200 (525s) loss 4.840 expert spliced-val 0.3198 | old6+expert 0.2482
+  step 300 (781s) loss 5.454 expert spliced-val 0.3443 | old6+expert 0.2750
+FINAL step 328: expert 0.3513 | old6 1.0000 | old6+expert 0.2694
+holdout isolated: distinct top-1 8, words never in top-10 4

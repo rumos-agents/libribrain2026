@@ -1,0 +1,17 @@
+1. EPOCH PROCESSING      mean|offset|   mean|slope|/s   edge/middle std
+   val sentence-start crops        0.206         0.202         0.953
+   HOLDOUT sentences               0.197         0.297         0.949
+   val 1 s word windows            0.337         0.717         0.937
+   HOLDOUT isolated words          0.282         0.708         0.917
+
+2. RECORDING SIMILARITY (corr of sensor-correlation matrices)
+   training session vs training session: mean 0.402  min 0.082  max 0.684
+   val session S1-11 (continuous)     vs training sessions: mean 0.413  min 0.137  max 0.505
+   HOLDOUT sentences (concat)         vs training sessions: mean 0.575  min 0.188  max 0.780
+   HOLDOUT isolated (concat)          vs training sessions: mean 0.573  min 0.183  max 0.779
+   val sentence-start crops (concat)  vs training sessions: mean 0.590  min 0.199  max 0.795
+
+3. ONSET ALIGNMENT (word-onset-locked average, grads)
+   sentences: val n=1426, holdout n=689: corr at lag 0 = -0.079; best lag -100 ms (corr 0.063)
+   isolated words (window from onset): val n=1308, holdout n=92: corr lag 0 = 0.430; best lag -72 ms (corr 0.484)
+   reference: val split-half (sentences): corr lag 0 = 0.373; best lag -28 ms

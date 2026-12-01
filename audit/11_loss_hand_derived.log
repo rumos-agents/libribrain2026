@@ -1,0 +1,13 @@
+hand-derived per-example losses: A=2.197225 (expect CE_V=CE51=log3=1.098612), B=1.504077 (expect CE_V=log3, CE51=log(1.5)=0.405465)
+weighted_loss(): loss=1.850651 (expected mean 1.850651), ce_v(mean)=1.098612 (expected 1.098612), ce51(mean)=0.752039 (expected 0.752039)
+weighted_loss matches the fully hand-derived values.
+
+per-class weight=10 on class 0: loss=11.738162 (expected 11.738162)
+per-class weighting applies to exactly the intended example.
+
+freq_weights([1,3,6], beta=1) = [3.33333333 1.11111111 0.55555556] (hand-derived expected [3.33333333 1.11111111 0.55555556])
+freq_weights matches the hand-derived values and preserves total mass.
+
+freq_weights([1,3,6], beta=0.5) = [1.92992796 1.11424443 0.78788979] matches hand formula.
+
+ALL HAND-DERIVED LOSS CHECKS PASSED

@@ -1,0 +1,24 @@
+ses-11 sub- 1: words 3427 vs sub-0 3427; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range -11.24..-10.66 s; word-to-word dt jumps > 0.5 s: 0 (max 0.02 s)
+ses-11 sub-23: words 3427 vs sub-0 3427; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range -3.08..-0.56 s; word-to-word dt jumps > 0.5 s: 0 (max 0.04 s)
+ses-11 sub-29: words 3421 vs sub-0 3427; same word in file order 1.0000; timemeg monotonic in file order 0.9825; dt range 18.12..35.48 s; word-to-word dt jumps > 0.5 s: 171 (max 13.64 s)
+ses-11 sub-31: words 3421 vs sub-0 3427; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range -2.33..0.15 s; word-to-word dt jumps > 0.5 s: 0 (max 0.03 s)
+    jump after word 13 'doyle' sentence 0.0 -> 1.0: dt 21.74 -> 19.61
+    jump after word 21 'domain' sentence 1.0 -> 2.0: dt 19.61 -> 18.49
+    jump after word 29 'life' sentence 3.0 -> 4.0: dt 18.12 -> 30.36
+    jump after word 69 'hope' sentence 4.0 -> 5.0: dt 30.36 -> 24.02
+    jump after word 92 'return' sentence 5.0 -> 6.0: dt 24.02 -> 21.67
+    jump after word 108 'heart' sentence 6.0 -> 7.0: dt 21.67 -> 22.61
+ses-12 sub- 1: words 3576 vs sub-0 3576; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range -0.26..0.00 s; word-to-word dt jumps > 0.5 s: 0 (max 0.26 s)
+ses-12 sub-23: words 3576 vs sub-0 3576; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range 5.47..6.86 s; word-to-word dt jumps > 0.5 s: 0 (max 0.25 s)
+ses-12 sub-29: words 3570 vs sub-0 3576; same word in file order 1.0000; timemeg monotonic in file order 0.9826; dt range 5.50..21.62 s; word-to-word dt jumps > 0.5 s: 154 (max 13.93 s)
+ses-12 sub-31: words 3570 vs sub-0 3576; same word in file order 1.0000; timemeg monotonic in file order 1.0000; dt range 13.24..14.60 s; word-to-word dt jumps > 0.5 s: 0 (max 0.26 s)
+    jump after word 13 'doyle' sentence 0.0 -> 1.0: dt 8.91 -> 6.91
+    jump after word 21 'domain' sentence 1.0 -> 2.0: dt 6.91 -> 5.92
+    jump after word 28 'angels' sentence 3.0 -> 4.0: dt 5.81 -> 9.56
+    jump after word 43 'paths' sentence 4.0 -> 5.0: dt 9.56 -> 11.20
+    jump after word 65 'more' sentence 5.0 -> 6.0: dt 11.20 -> 8.84
+    jump after word 78 'them' sentence 6.0 -> 7.0: dt 8.84 -> 11.92
+ses-11 sub-1: time-sorted words form 198 sentence blocks for 198 sentences; sentences presented out of text order: 0
+ses-11 sub-29: time-sorted words form 693 sentence blocks for 197 sentences; sentences presented out of text order: 0
+ses-12 sub-1: time-sorted words form 172 sentence blocks for 172 sentences; sentences presented out of text order: 0
+ses-12 sub-29: time-sorted words form 714 sentence blocks for 171 sentences; sentences presented out of text order: 0

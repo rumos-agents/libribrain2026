@@ -1,0 +1,16 @@
+loaded 162 sessions
+
+=== 1. cross-corpus TIMIT <-> MOCHATIMIT text-hash consistency ===
+  [strict] TIMIT distinct texts 2365, MOCHATIMIT distinct texts 461, shared texts 412
+  [strict] shared texts with DIFFERENT split in TIMIT vs MOCHATIMIT (cross-corpus leak candidates): 0
+  [fuzzy] TIMIT distinct texts 2365, MOCHATIMIT distinct texts 461, shared texts 412
+  [fuzzy] shared texts with DIFFERENT split in TIMIT vs MOCHATIMIT (cross-corpus leak candidates): 0
+
+=== 2. Sherlock1/TheMoth val+test text vs ALL training sessions (every task) ===
+  train pool: 768688 words, 48632 distinct sentences (>=4 words), 744022 distinct 6-grams
+  Sherlock1 ses-11 (val): 192 sentences, 6-gram overlap with train 26/3422 (0.76%), verbatim sentences in train 1/192
+  Sherlock1 ses-12 (test): 167 sentences, 6-gram overlap with train 28/3570 (0.78%), verbatim sentences in train 2/167
+  TheMoth ses-29 (val): 170 sentences, 6-gram overlap with train 5/2687 (0.19%), verbatim sentences in train 0/170
+  TheMoth ses-30 (test): 189 sentences, 6-gram overlap with train 1/1804 (0.06%), verbatim sentences in train 0/189
+
+Done. Compare against PLAN.md/text_overlap.log/audit_index.log claims (<1% Sherlock/Moth overlap, 0 TIMIT/MOCHA cross-split text leak) -- this script recomputes both independently.

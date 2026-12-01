@@ -1,0 +1,14 @@
+=== words-per-unit distribution (all units, by corpus) ===
+  MOCHATIMIT  n_units=   920  words/unit: median 7  mean 7.5  p90 10  max 13  frac >8 words 27.6%
+  Sherlock    n_units= 44857  words/unit: median 12  mean 14.6  p90 29  max 101  frac >8 words 65.8%
+  TIMIT       n_units=  6300  words/unit: median 8  mean 8.6  p90 11  max 19  frac >8 words 49.9%
+  TheMoth     n_units=  8204  words/unit: median 6  mean 7.5  p90 16  max 49  frac >8 words 32.4%
+
+  HOLDOUT sentences: n=156  words/sentence: median 5 mean 5.6 max 9  (all holdout sentences are <= their own true length)
+
+=== eval_units(mode='sentence', max_words=8) chunk alignment, val/test splits ===
+  val: 1817 sentence-mode eval items; 1007 (55.4%) start at a true unit boundary, 810 are mid-unit continuation chunks (unit had >8 words); duration range [1.03,6.37]s; items exceeding MAX_T=6.0s (would drop tail queries + trigger the per-corpus breakdown fallback to 'all'): 1
+  test: 1798 sentence-mode eval items; 1112 (61.8%) start at a true unit boundary, 686 are mid-unit continuation chunks (unit had >8 words); duration range [1.07,5.77]s; items exceeding MAX_T=6.0s (would drop tail queries + trigger the per-corpus breakdown fallback to 'all'): 0
+
+=== trainsub sanity ===
+  trainsub eval draws from 300 units; units NOT labelled split==0 (train): 0

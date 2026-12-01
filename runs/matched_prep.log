@@ -1,0 +1,15 @@
+[10:38:43] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+sessions 162, words 780212, units 60281, vocab 2001 incl. <rare> (97371 train tokens = 12.8% map to <rare>)
+  train: words  758370  vocab50 tokens 305294  units  58162  vocab50 classes present 50
+  val  : words   11116  vocab50 tokens   4108  units   1007  vocab50 classes present 50
+  test : words   10726  vocab50 tokens   3666  units   1112  vocab50 classes present 50
+  vocab50 words absent from train: []
+[10:38:53] sessions selected 11 of 162; events+index in 10s
+[10:40:02] prepared 9/9 sessions in 69s
+[10:40:02] data ready: 11 sessions, 3.7 h, t=79s
+[10:40:02] index: 33684 usable words, train units 1950, val units 198
+[10:40:02] === RUN noop: {"name": "noop", "steps": 1, "time_budget_s": 1, "predict_holdout": false}
+[10:40:02] model A1 params 16.78M, head full (2001 outputs), zero_meg False
+[10:40:02] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[10:40:02] precision fp32, workers 3, train words 30257, sampling default
+[10:40:05] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=200, trainsub_sentence=455, trainsub_word=1256 in 3s

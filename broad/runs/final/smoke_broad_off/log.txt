@@ -1,0 +1,17 @@
+[00:41:00] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[00:41:07] sessions selected 2 of 162; events+index in 7s
+[00:41:07] data ready: 2 sessions, 0.6 h, t=7s
+[00:41:07] index: 5295 usable words, train units 112, val units 198
+[00:41:07] === RUN vit_none: {"name": "vit_none", "arch": "A1", "alpha": 4.0, "beta": 1.0}
+[00:41:07] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:41:07] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:41:07] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:41:08] step 10 loss 24.1324 (CE_V 7.8078, CE_51 4.0812) lr 7.50e-04 19.45 it/s elapsed 1s
+[00:41:09] EVAL val_sentence/tau0.5/bacc10=0.1778 val_sentence/tau0.5/bacc1=0.0370 val_word/tau0.5/bacc10=0.1556 val_word/tau0.5/bacc1=0.0370 trainsub_sentence/tau0.5/bacc10=0.1174 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.0985 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=23.3671 ce_v=7.7034 ce51=3.9159 examples=120 elapsed=1.1417 val_score=0.3035 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:41:09] step 20 loss 22.4411 (CE_V 7.5663, CE_51 3.7187) lr 2.50e-04 11.60 it/s elapsed 1s
+[00:41:10] step 30 loss 21.9660 (CE_V 7.5023, CE_51 3.6159) lr 0.00e+00 18.48 it/s elapsed 2s
+[00:41:10] EVAL val_sentence/tau0.5/bacc10=0.1556 val_sentence/tau0.5/bacc1=0.0370 val_word/tau0.5/bacc10=0.1852 val_word/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1439 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1515 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=21.9660 ce_v=7.5023 ce51=3.6159 examples=240 elapsed=2.2516 val_score=0.2747 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:41:10] training done: 30 steps, best val_sentence bacc10 0.3035
+[00:41:12] holdout: 960 rows, tau=0.0, best step 15 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/final/smoke_broad_off/vit_none/submission_deep.csv
+[00:41:12] RUN_OK vit_none best 0.3035 t=12s
+[00:41:12] ALL_DONE total 12s

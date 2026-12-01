@@ -1,0 +1,1135 @@
+diff -ruN a/lb/broad.py b/lb/broad.py
+--- a/lb/broad.py	1970-01-01 01:00:00.000000000 +0100
++++ b/lb/broad.py	2026-10-05 00:48:20.056933262 +0200
+@@ -0,0 +1,111 @@
++"""Broad subjects (pnpl/LibriBrain2 Sherlock1/derivatives, sub-1..32) as extra TRAINING data.
++
++Every broad subject heard Sherlock1 ses-11 and ses-12, i.e. the same text as sub-0's validation
++(ses-11) and test (ses-12) sessions. Hence:
++  - broad sessions are always partition "train" (split 0), never val/test, and carry no zones;
++  - they are appended after all sub-0 sessions/units in the index, so sub-0 session ids, unit ids,
++    splits, zones, vocabulary and train_counts are unchanged (vocab is counted on sub-0 words only);
++  - whenever a broad session is loaded (n_samples > 0), the sub-0 units of the same (task, ses) are
++    removed from every evaluation set (eval filter, `eval_unit_mask`); only sub-0 units are evaluated.
++Recordings:
++  sub-1..12   serialised/                full sessions (~24 min)
++  sub-13..22  serialised_competition/    desc-firsthalf    (~12 min per session)
++  sub-23..32  serialised_competition/    desc-firstquarter (~6 min per session)
++Words whose window does not fit inside the (truncated) recording are dropped by Index.
++Config keys: broad (bool, default false), broad_subjects (list of ints, default 1..32 except sub-29, see SUSPECT),
++broad_weight (fraction of training crops from broad sessions; default None = proportional to units),
++subject_embed ("none" | "binary" | "per_subject", see model.py).
++"""
++import glob
++import os
++import re
++
++import numpy as np
++
++from .common import session_id
++
++TASK, SESSIONS, RUN = "Sherlock1", ("11", "12"), "1"
++ALL_SUBJECTS = tuple(range(1, 33))
++# sub-29: its event times interleave sentences (time-sorted words form ~700 sentence blocks for ~200 sentences;
++# all other subjects: one block per sentence) -> labels unreliable; used only when listed in broad_subjects.
++SUSPECT = (29,)
++DEFAULT_SUBJECTS = tuple(s for s in ALL_SUBJECTS if s not in SUSPECT)
++N_SUBJECT_IDS = 33                   # 0 = main subject, 1..32 broad
++
++
++def subjects_from_cfg(cfg):
++    """None when broad data is off, else the list of broad subject numbers."""
++    if not cfg.get("broad", False):
++        return None
++    subs = cfg.get("broad_subjects") or DEFAULT_SUBJECTS
++    subs = sorted({int(s) for s in subs})
++    assert all(1 <= s <= 32 for s in subs), subs
++    return subs
++
++
++def broad_sessions(subjects):
++    """Session dicts (same keys as sessions.json + subject) for the given broad subjects."""
++    return [dict(task=TASK, ses=ses, run=RUN, subject=str(n)) for n in subjects or () for ses in SESSIONS]
++
++
++def event_paths(events_dir, subjects):
++    """Event TSVs of the broad subjects present in events_dir, ordered by subject number then session."""
++    out = []
++    for n in subjects or ():
++        for ses in SESSIONS:
++            out += sorted(glob.glob(os.path.join(events_dir, f"sub-{n}_ses-{ses}_task-{TASK}_run-*_events.tsv")))
++    return out
++
++
++def subject_of_events(path):
++    return str(int(re.match(r"sub-(\d+)_", os.path.basename(path)).group(1)))
++
++
++def select_broad(sessions, cfg):
++    """Broad sessions (from index.json) to download/train on. A list-valued cfg['sessions'] restricts
++    them to the sids named there; otherwise all broad sessions in the index are used."""
++    if subjects_from_cfg(cfg) is None:
++        return []
++    br = [s for s in sessions if s.get("subject", "0") != "0"]
++    sel = cfg.get("sessions", "all")
++    if isinstance(sel, list):
++        br = [s for s in br if s["sid"] in sel]
++    return br
++
++
++def session_subjects(sessions):
++    return np.array([int(s.get("subject", "0")) for s in sessions], dtype=np.int64)
++
++
++def eval_unit_mask(index):
++    """Units allowed in evaluation sets: main subject only, minus sub-0 units whose (task, ses) text is
++    also heard in a LOADED broad session (those words are in training)."""
++    subj = index.sess_subj
++    loaded = index.n_samples > 0
++    leaked = {(s["task"], s["ses"]) for i, s in enumerate(index.sessions) if subj[i] != 0 and loaded[i]}
++    sess_ok = np.array([subj[i] == 0 and (s["task"], s["ses"]) not in leaked
++                        for i, s in enumerate(index.sessions)], dtype=bool)
++    return sess_ok[index.unit_sess] if len(index.unit_sess) else np.zeros(0, bool), sorted(leaked)
++
++
++def summary(index, log=print):
++    """Hours and words per broad subject among the loaded sessions."""
++    subj = index.sess_subj
++    ws = index.w["sess"]
++    rows = []
++    for n in sorted(set(subj[(subj != 0) & (index.n_samples > 0)].tolist())):
++        si = np.nonzero((subj == n) & (index.n_samples > 0))[0]
++        rows.append((n, len(si), index.n_samples[si].sum() / 250 / 3600, int(np.isin(ws, si).sum())))
++    if rows:
++        tot_h = sum(r[2] for r in rows)
++        tot_w = sum(r[3] for r in rows)
++        tr = index.unit_split == 0
++        share = float((subj[index.unit_sess[tr]] != 0).mean()) if tr.any() else 0.0
++        log(f"broad: {len(rows)} subjects, {sum(r[1] for r in rows)} sessions, {tot_h:.2f} h, {tot_w} words; "
++            f"{share:.1%} of train units (= crop share when broad_weight is None)")
++        for g, lo, hi in (("sub-1..12", 1, 12), ("sub-13..22", 13, 22), ("sub-23..32", 23, 32)):
++            rr = [r for r in rows if lo <= r[0] <= hi]
++            if rr:
++                log(f"  {g}: {len(rr)} subjects, {sum(r[2] for r in rr):.2f} h, {sum(r[3] for r in rr)} words "
++                    f"(per subject {np.mean([r[2] for r in rr]):.2f} h, {np.mean([r[3] for r in rr]):.0f} words)")
++    return rows
+diff -ruN a/lb/build_index.py b/lb/build_index.py
+--- a/lb/build_index.py	2026-10-05 00:48:20.056061432 +0200
++++ b/lb/build_index.py	2026-10-05 00:48:20.056969871 +0200
+@@ -24,6 +24,7 @@
+ import numpy as np
+ import pandas as pd
+ 
++from . import broad as broad_mod
+ from .common import VOCAB50_NORM, norm_word, session_id
+ 
+ SPLIT_ID = {"train": 0, "val": 1, "test": 2}
+@@ -45,17 +46,22 @@
+     return {0: "val", 1: "test"}.get(h, "train")
+ 
+ 
+-def build(events_dir, out_dir, vocab_size=2000, min_count=3):
++def build(events_dir, out_dir, vocab_size=2000, min_count=3, broad_subjects=None):
++    """broad_subjects: None (sub-0 only, as before) or broad subject numbers whose Sherlock1 sessions are
++    appended after all sub-0 sessions as train-only data (see lb/broad.py)."""
+     rows, sessions, zones = [], [], {}
+     unit_counter = 0
+-    for p in sorted(glob.glob(os.path.join(events_dir, "sub-0_*_events.tsv"))):
++    main_paths = sorted(glob.glob(os.path.join(events_dir, "sub-0_*_events.tsv")))
++    for p in main_paths + broad_mod.event_paths(events_dir, broad_subjects):
+         b = os.path.basename(p)
++        subj = "0" if p in main_paths else broad_mod.subject_of_events(p)
+         ses = re.search(r"ses-(\d+)", b).group(1)
+         task = re.search(r"task-([A-Za-z0-9]+)", b).group(1)
+         run = re.search(r"run-(\d+)", b).group(1)
+-        part = session_part(task, ses)
++        part = session_part(task, ses) if subj == "0" else "train"     # broad sessions: train only
+         si = len(sessions)
+-        sessions.append(dict(sid=session_id(task, ses, run), task=task, ses=ses, run=run, part=part))
++        sessions.append(dict(sid=session_id(task, ses, run, subj), task=task, ses=ses, run=run, part=part,
++                             **({} if subj == "0" else {"subject": subj})))
+         ev = pd.read_csv(p, sep="\t", usecols=lambda c: c in ("kind", "segment", "sentenceidx", "wavile", "timemeg", "duration"))
+         w = ev[ev.kind == "word"].dropna(subset=["segment", "timemeg"]).sort_values("timemeg").copy()
+         w["norm"] = w.segment.map(norm_word)
+@@ -77,6 +83,10 @@
+         if z:
+             zones[si] = z
+     df = pd.DataFrame(rows, columns=["sess", "onset", "dur", "unit", "word", "split", "pos"])
++    # vocab, train_counts and the summary use sub-0 words only (df); the saved arrays use all words (df_all)
++    n_main = len(main_paths)
++    is_main = df.sess.values < n_main
++    df_all, df = df, df[is_main]
+     cnt = Counter(df.word[df.split == 0])
+     vocab = [w for w in VOCAB50_NORM]
+     for w, c in cnt.most_common():
+@@ -89,6 +99,7 @@
+     rare_id = vid[RARE]
+     cnt[RARE] = int((~df.word[df.split == 0].isin(vid)).sum())
+     v50 = {w: i for i, w in enumerate(VOCAB50_NORM)}
++    df_main, df = df, df_all                           # save all words, sub-0 first
+     os.makedirs(out_dir, exist_ok=True)
+     np.savez(os.path.join(out_dir, "index.npz"),
+              sess=df.sess.values.astype(np.int16), onset=df.onset.values, dur=df.dur.values.astype(np.float32),
+@@ -98,6 +109,11 @@
+     with open(os.path.join(out_dir, "index.json"), "w") as f:
+         json.dump(dict(sessions=sessions, vocab=vocab, zones={str(k): v for k, v in zones.items()},
+                        train_counts={w: cnt.get(w, 0) for w in vocab}), f)
++    if len(df) > len(df_main):
++        d = df[~is_main]
++        print(f"broad: {len(sessions) - n_main} sessions, words {len(d)}, units {d.unit.nunique()} (train only, "
++              f"{(~d.word.isin(vid)).mean():.1%} map to {RARE}; not counted in vocab/train_counts)")
++    df = df_main
+     # summary
+     print(f"sessions {len(sessions)}, words {len(df)}, units {unit_counter}, vocab {len(vocab)} incl. {RARE} "
+           f"({cnt[RARE]} train tokens = {cnt[RARE] / (df.split == 0).sum():.1%} map to {RARE})")
+diff -ruN a/lb/common.py b/lb/common.py
+--- a/lb/common.py	2026-10-05 00:48:20.055929984 +0200
++++ b/lb/common.py	2026-10-05 00:48:20.056991201 +0200
+@@ -30,13 +30,26 @@
+ assert len(set(VOCAB50_NORM)) == 50
+ 
+ 
+-def session_id(task, ses, run):
+-    return f"{task}_ses-{ses}_run-{run}"
++def session_id(task, ses, run, subject="0"):
++    base = f"{task}_ses-{ses}_run-{run}"
++    return base if str(subject) == "0" else f"sub-{subject}_{base}"
+ 
+ 
+-def h5_relpath(task, ses, run):
+-    return f"{task}/derivatives/serialised/sub-0_ses-{ses}_task-{task}_run-{run}_proc-{PROC}_meg.h5"
++def repo_of(task, subject="0"):
++    """HF repo holding a session. Broad subjects (sub-1..32, Sherlock1) live in pnpl/LibriBrain2."""
++    return REPO_OF_TASK[task] if str(subject) == "0" else "pnpl/LibriBrain2"
+ 
+ 
+-def events_relpath(task, ses, run):
+-    return f"{task}/derivatives/events/sub-0_ses-{ses}_task-{task}_run-{run}_events.tsv"
++def h5_relpath(task, ses, run, subject="0"):
++    n = int(subject)
++    if n == 0:
++        return f"{task}/derivatives/serialised/sub-0_ses-{ses}_task-{task}_run-{run}_proc-{PROC}_meg.h5"
++    if n <= 12:      # broad, full sessions
++        return f"{task}/derivatives/serialised/sub-{n}_ses-{ses}_task-{task}_run-{run}_proc-{PROC}_meg.h5"
++    desc = "firsthalf" if n <= 22 else "firstquarter"     # broad, truncated sessions
++    return (f"{task}/derivatives/serialised_competition/"
++            f"sub-{n}_ses-{ses}_task-{task}_run-{run}_proc-{PROC}_desc-{desc}_meg.h5")
++
++
++def events_relpath(task, ses, run, subject="0"):
++    return f"{task}/derivatives/events/sub-{int(subject)}_ses-{ses}_task-{task}_run-{run}_events.tsv"
+diff -ruN a/lb/data.py b/lb/data.py
+--- a/lb/data.py	2026-10-05 00:48:20.055988074 +0200
++++ b/lb/data.py	2026-10-05 00:48:20.057017340 +0200
+@@ -13,7 +13,8 @@
+ import numpy as np
+ import torch
+ 
+-from .common import HOLDOUT_REPO, N_CH, REPO_OF_TASK, SFREQ, h5_relpath, events_relpath
++from .broad import eval_unit_mask, session_subjects
++from .common import HOLDOUT_REPO, N_CH, SFREQ, h5_relpath, events_relpath, repo_of
+ 
+ MAX_T = int(6.0 * SFREQ)   # 6 s crop cap
+ TAIL = 1.0                 # seconds after the last word's offset (matches holdout sentence_extra_end_s)
+@@ -40,10 +41,10 @@
+     os.makedirs(events_dir, exist_ok=True)
+     jobs = []
+     for s in sessions:
+-        rel = events_relpath(s["task"], s["ses"], s["run"])
++        rel = events_relpath(s["task"], s["ses"], s["run"], s.get("subject", "0"))
+         dst = os.path.join(events_dir, os.path.basename(rel))
+         if not os.path.exists(dst):
+-            jobs.append((f"https://huggingface.co/datasets/{REPO_OF_TASK[s['task']]}/resolve/main/{rel}", dst))
++            jobs.append((f"https://huggingface.co/datasets/{repo_of(s['task'], s.get('subject', '0'))}/resolve/main/{rel}", dst))
+     with cf.ThreadPoolExecutor(threads) as ex:
+         list(ex.map(lambda j: _get(*j), jobs))
+ 
+@@ -90,10 +91,10 @@
+     t0 = time.time()
+ 
+     def dl(s):
+-        rel = h5_relpath(s["task"], s["ses"], s["run"])
++        rel = h5_relpath(s["task"], s["ses"], s["run"], s.get("subject", "0"))
+         dst = os.path.join(h5_dir, os.path.basename(rel))
+         if not os.path.exists(dst):
+-            _get(f"https://huggingface.co/datasets/{REPO_OF_TASK[s['task']]}/resolve/main/{rel}", dst)
++            _get(f"https://huggingface.co/datasets/{repo_of(s['task'], s.get('subject', '0'))}/resolve/main/{rel}", dst)
+         return s, dst
+ 
+     with cf.ThreadPoolExecutor(threads) as ex:
+@@ -136,6 +137,10 @@
+         self.unit_split = self.w["split"][starts]
+         self.unit_sess = self.w["sess"][starts]
+         self.label_prior = np.array([self.train_counts.get(v, 0) for v in self.vocab], dtype=np.float64) + 1.0
++        # subjects (lb/broad.py): per-session subject number (0 = main); eval sets use only units with
++        # eval_ok (sub-0, minus sub-0 texts heard in a loaded broad session)
++        self.sess_subj = session_subjects(self.sessions)
++        self.eval_ok, self.eval_excluded = eval_unit_mask(self)
+ 
+     def memmap(self, sess):
+         return np.load(os.path.join(self.mm_dir, self.sessions[sess]["sid"] + ".npy"), mmap_mode="r")
+@@ -176,13 +181,27 @@
+         self.jitter, self.q_jitter, self.seed = jitter, q_jitter, seed
+         self.units = np.nonzero(index.unit_split == 0)[0]
+ 
++    # broad_weight (set by train.run from cfg): None -> uniform over all train units (identical to the subject-
++    # free sampler; broad share = broad unit share); else a crop comes from a broad-subject unit with this prob.
++    broad_weight = None
++
++    def _unit(self, rng):
++        if self.broad_weight is None:
++            return self.units[rng.integers(len(self.units))]
++        if getattr(self, "_pools", None) is None:
++            is_b = self.ix.sess_subj[self.ix.unit_sess[self.units]] != 0
++            self._pools = (self.units[~is_b], self.units[is_b])
++        main, br = self._pools
++        pool = br if len(br) and rng.random() < self.broad_weight else main
++        return pool[rng.integers(len(pool))]
++
+     def __iter__(self):
+         wi = torch.utils.data.get_worker_info()
+         rng = np.random.default_rng(self.seed + (wi.id if wi else 0) * 7919 + int(time.time()))
+         cache = {}
+         w = self.ix.w
+         while True:
+-            u = self.units[rng.integers(len(self.units))]
++            u = self._unit(rng)
+             st, ln, sess = self.ix.unit_start[u], self.ix.unit_len[u], self.ix.unit_sess[u]
+             mode = rng.choice(3, p=self.p)
+             if mode == 0:                                   # single word
+@@ -208,6 +227,7 @@
+             ex = make_example(cache[sess], t0, t1, qj, w["label"][sl], w["v50"][sl])
+             if len(ex["q"]) == 0:
+                 continue
++            ex["subj"] = int(self.ix.sess_subj[sess])
+             yield ex
+ 
+ 
+@@ -216,7 +236,7 @@
+     crop [first onset, last offset + 1 s]. mode='word': every vocab50 word, 1 s window, one query."""
+     w = index.w
+     rng = np.random.default_rng(seed)
+-    units = np.nonzero(index.unit_split == split)[0]
++    units = np.nonzero((index.unit_split == split) & index.eval_ok)[0]
+     if max_units is not None and len(units) > max_units:
+         units = np.sort(rng.choice(units, max_units, replace=False))
+     out = []
+@@ -245,7 +265,9 @@
+         if sess not in self.cache:
+             self.cache[sess] = self.ix.memmap(sess)
+         w = self.ix.w
+-        return make_example(self.cache[sess], t0, t1, w["onset"][sl], w["label"][sl], w["v50"][sl])
++        ex = make_example(self.cache[sess], t0, t1, w["onset"][sl], w["label"][sl], w["v50"][sl])
++        ex["subj"] = int(self.ix.sess_subj[sess])
++        return ex
+ 
+ 
+ def collate(batch):
+@@ -266,7 +288,8 @@
+         qmask[i, :n] = True
+         y[i, :n] = torch.from_numpy(b["y"].astype(np.int64))
+         v50[i, :n] = torch.from_numpy(b["v50"].astype(np.int64))
+-    return dict(x=x, xmask=xmask, q=q, qmask=qmask, y=y, v50=v50)
++    subj = torch.tensor([int(b.get("subj", 0)) for b in batch], dtype=torch.long)   # subject id, 0 = main
++    return dict(x=x, xmask=xmask, q=q, qmask=qmask, y=y, v50=v50, subj=subj)
+ 
+ 
+ # ----------------------------------------------------------------------------- holdout
+@@ -290,7 +313,7 @@
+     for i in range(len(n_t)):
+         x = np.clip((meg[i, :, :n_t[i]] - med[:, None]) / sig[:, None], -CLIP, CLIP).astype(np.float16)
+         q = on[i, m[i]].astype(np.float32)
+-        exs.append(dict(x=x[:, :MAX_T].astype(np.float32), q=q, y=np.full(len(q), -1), v50=np.full(len(q), -1)))
++        exs.append(dict(x=x[:, :MAX_T].astype(np.float32), q=q, y=np.full(len(q), -1), v50=np.full(len(q), -1), subj=0))
+     wd = np.load(files["word"])
+     wm = wd["meg"]
+     assert float(wd["sfreq"]) == SFREQ and float(wd["tmin"]) == 0.0
+@@ -298,6 +321,6 @@
+     med, sig = robust_scale_params(lambda a, b: flat[:, a:b], flat.shape[1], stride=1)
+     for e in wm:
+         x = np.clip((e - med[:, None]) / sig[:, None], -CLIP, CLIP).astype(np.float16).astype(np.float32)
+-        exs.append(dict(x=x, q=np.zeros(1, np.float32), y=np.full(1, -1), v50=np.full(1, -1)))
++        exs.append(dict(x=x, q=np.zeros(1, np.float32), y=np.full(1, -1), v50=np.full(1, -1), subj=0))   # holdout = main subject
+     n_rows = int(m.sum()) + len(wm)
+     return exs, n_rows
+diff -ruN a/lb/kernel_main.py b/lb/kernel_main.py
+--- a/lb/kernel_main.py	2026-10-05 00:48:20.056089364 +0200
++++ b/lb/kernel_main.py	2026-10-05 00:48:20.057040463 +0200
+@@ -12,7 +12,7 @@
+ import numpy as np
+ import torch
+ 
+-from . import build_index
++from . import broad, build_index
+ from .data import Index, fetch_events, prepare_sessions
+ from .train import predict_holdout, run
+ 
+@@ -64,11 +64,13 @@
+ 
+     all_sessions = json.load(open(cfg["sessions_file"]))
+     events_dir = os.path.join(work, "events")
+-    fetch_events(all_sessions, events_dir)
++    broad_subjects = broad.subjects_from_cfg(cfg)            # None unless cfg broad=true
++    fetch_events(all_sessions + broad.broad_sessions(broad_subjects), events_dir)
+     index_dir = os.path.join(work, "index")
+-    build_index.build(events_dir, index_dir)
++    build_index.build(events_dir, index_dir, broad_subjects=broad_subjects)
+     meta = json.load(open(os.path.join(index_dir, "index.json")))
+-    sel = select_sessions(meta["sessions"], cfg)
++    main_sessions = [s for s in meta["sessions"] if s.get("subject", "0") == "0"]
++    sel = select_sessions(main_sessions, cfg) + broad.select_broad(meta["sessions"], cfg)
+     log(f"sessions selected {len(sel)} of {len(meta['sessions'])}; events+index in {time.time()-t0:.0f}s")
+     n_samples = prepare_sessions(sel, os.path.join(work, "h5"), os.path.join(work, "mm"),
+                                  threads=cfg.get("dl_threads", 6), log=log)
+@@ -76,6 +78,13 @@
+     index = Index(index_dir, n_samples, os.path.join(work, "mm"))
+     log(f"index: {len(index.w['onset'])} usable words, train units {(index.unit_split == 0).sum()}, "
+         f"val units {(index.unit_split == 1).sum()}")
++    if broad_subjects is not None:
++        broad.summary(index, log=log)
++        n_val = int((index.unit_split == 1).sum())
++        log(f"broad eval filter: sub-0 texts also heard by loaded broad sessions {index.eval_excluded} excluded from "
++            f"val/test; val units remaining {int(((index.unit_split == 1) & index.eval_ok).sum())} of {n_val}, "
++            f"test units remaining {int(((index.unit_split == 2) & index.eval_ok).sum())} of "
++            f"{int((index.unit_split == 2).sum())}")
+     runs = cfg.get("runs") or [dict(name=".")]
+     for r in runs:
+         rc = {**{k: v for k, v in cfg.items() if k != "runs"}, **r}
+diff -ruN a/lb/model.py b/lb/model.py
+--- a/lb/model.py	2026-10-05 00:48:20.056023891 +0200
++++ b/lb/model.py	2026-10-05 00:48:20.057062244 +0200
+@@ -4,6 +4,12 @@
+ A0  LinearWindow: per query, the 1 s window from its onset, avg-pooled to 25 Hz, one linear layer.
+ A1  ViT1D: conv stem along time (sensors = channels, no layout), patch tokens + one query token per
+     word onset, pre-norm transformer encoder, linear head on the query outputs.
++
++Subject embedding (cfg subject_embed, batch key subj = subject number, 0 = main subject):
++  "none" (default): no parameters, forward identical to the subject-free model;
++  "binary": 2 ids (main sub-0 vs any broad subject); "per_subject": 33 ids (sub-0..32).
++  ViT1D adds the learned subject vector to every patch token (after the stem) and every query token.
++  LinearWindow gets a learned per-subject output bias (zero-initialised).
+ """
+ import math
+ 
+@@ -25,17 +31,40 @@
+     return torch.gather(src, 3, idx)
+ 
+ 
++def subject_ids(subj, mode):
++    """Subject number (B,) -> embedding row: binary -> 0 main / 1 other; per_subject -> the number."""
++    return (subj != 0).long() if mode == "binary" else subj
++
++
++def make_subject_table(mode, d, zero=False):
++    """None for mode 'none' (no parameters, no RNG use), else an Embedding with 2 or 33 rows."""
++    assert mode in ("none", "binary", "per_subject"), mode
++    if mode == "none":
++        return None
++    e = nn.Embedding(2 if mode == "binary" else 33, d)
++    if zero:
++        nn.init.zeros_(e.weight)
++    else:
++        nn.init.normal_(e.weight, std=0.02)
++    return e
++
++
+ class LinearWindow(nn.Module):
+-    def __init__(self, n_out, pool=10, win=250):
++    def __init__(self, n_out, pool=10, win=250, subject_embed="none"):
+         super().__init__()
+         self.pool, self.win = pool, win
+         self.lin = nn.Linear(N_CH * (win // pool), n_out)
++        self.subject_embed = subject_embed
++        self.subj_bias = make_subject_table(subject_embed, n_out, zero=True)   # per-subject output bias
+ 
+     def forward(self, b):
+         w = gather_windows(b["x"], b["q"], self.win)                   # B,Q,C,win
+         B, Q, C, W = w.shape
+         w = w.reshape(B, Q, C, W // self.pool, self.pool).mean(-1)
+-        return self.lin(w.reshape(B, Q, -1))
++        out = self.lin(w.reshape(B, Q, -1))
++        if self.subj_bias is not None:
++            out = out + self.subj_bias(subject_ids(b["subj"], self.subject_embed))[:, None]
++        return out
+ 
+ 
+ class TimeEmbed(nn.Module):
+@@ -53,7 +82,8 @@
+ 
+ 
+ class ViT1D(nn.Module):
+-    def __init__(self, n_out, d=384, depth=8, heads=6, stem=(256,), stride=8, dropout=0.1, mlp=4):
++    def __init__(self, n_out, d=384, depth=8, heads=6, stem=(256,), stride=8, dropout=0.1, mlp=4,
++                 subject_embed="none"):
+         super().__init__()
+         assert stride in (2, 4, 8, 16)
+         layers, c, s = [], N_CH, 1
+@@ -74,6 +104,9 @@
+         self.enc = nn.TransformerEncoder(enc, depth, enable_nested_tensor=False)
+         self.norm = nn.LayerNorm(d)
+         self.head = nn.Linear(d, n_out)
++        # created last so that, for a given seed, all other parameters initialise exactly as with "none"
++        self.subject_embed = subject_embed
++        self.subj = make_subject_table(subject_embed, d)
+ 
+     def forward(self, b):
+         x, xmask, q, qmask = b["x"], b["xmask"], b["q"], b["qmask"]
+@@ -84,6 +117,9 @@
+         valid_len = xmask.sum(1)                                       # B
+         pmask = (torch.arange(N, device=x.device)[None] * self.stride) < valid_len[:, None]
+         qt = self.query + self.temb(q) + self.kind[1]                  # B,Q,d
++        if self.subj is not None:                                      # subject vector on every token
++            se = self.subj(subject_ids(b["subj"], self.subject_embed))[:, None]   # B,1,d
++            h, qt = h + se, qt + se
+         z = torch.cat([h, qt], 1)
+         keep = torch.cat([pmask, qmask], 1)
+         z = self.enc(z, src_key_padding_mask=~keep)
+@@ -92,8 +128,9 @@
+ 
+ def build_model(cfg, n_out):
+     if cfg["arch"] == "A0":
+-        return LinearWindow(n_out)
++        return LinearWindow(n_out, subject_embed=cfg.get("subject_embed", "none"))
+     if cfg["arch"] == "A1":
+         return ViT1D(n_out, d=cfg.get("d", 384), depth=cfg.get("depth", 8), heads=cfg.get("heads", 6),
+-                     stride=cfg.get("stride", 8), dropout=cfg.get("dropout", 0.1))
++                     stride=cfg.get("stride", 8), dropout=cfg.get("dropout", 0.1),
++                     subject_embed=cfg.get("subject_embed", "none"))
+     raise ValueError(cfg["arch"])
+diff -ruN a/lb/train.py b/lb/train.py
+--- a/lb/train.py	2026-10-05 00:48:20.056121755 +0200
++++ b/lb/train.py	2026-10-05 00:48:20.057087121 +0200
+@@ -142,6 +142,9 @@
+     sl = SCORE
+     n_params = sum(p.numel() for p in model.parameters())
+     log(f"model {cfg['arch']} params {n_params/1e6:.2f}M, head {head} ({V if head == 'full' else 51} outputs), zero_meg {zero_meg}")
++    if cfg.get("subject_embed", "none") != "none" or (index.sess_subj[index.n_samples > 0] != 0).any():
++        log(f"subjects: subject_embed {cfg.get('subject_embed', 'none')}, broad_weight {cfg.get('broad_weight')} "
++            f"(None = proportional to train units)")
+     log_prior50 = np.log(index.label_prior[:50] / index.label_prior[:50].sum())
+     alpha, beta = float(cfg.get("alpha", 4.0)), float(cfg.get("beta", 0.0))
+     select_tau = float(cfg.get("select_tau", 0.0))      # fixed in advance; never a max over taus
+@@ -159,6 +162,7 @@
+     train_dl = torch.utils.data.DataLoader(TrainCrops(index, mix=cfg.get("mix"), seed=cfg.get("seed", 0)),
+                                            batch_size=bs, collate_fn=collate, num_workers=nw, pin_memory=amp,
+                                            persistent_workers=nw > 0, prefetch_factor=4 if nw > 0 else None)
++    train_dl.dataset.broad_weight = cfg.get("broad_weight")      # lb/broad.py; set before workers start
+     sets = {}
+     for split_name, split in (("val", 1), ("trainsub", 0)):
+         for mode in ("sentence", "word"):
+@@ -178,7 +182,7 @@
+     scaler = torch.amp.GradScaler(enabled=amp and not bf16)
+     loss_fn = lambda lg, y, v: weighted_loss(lg, y, v, alpha, w50, 0.0)[0]  # noqa: E731 (val loss, no smoothing)
+     words_seen = 0
+-    best, t_start, step = -1.0, time.time(), 0
++    best, t_start, step = -math.inf, time.time(), 0     # -inf: a checkpoint exists even with no val set
+     mf = open(os.path.join(out_dir, "metrics.jsonl"), "a")
+     loss_ema, seen, t_last = None, 0, time.time()
+     budget = cfg.get("time_budget_s", 1e12)
+diff -ruN a/tests_broad/clock_check.py b/tests_broad/clock_check.py
+--- a/tests_broad/clock_check.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/clock_check.py	2026-10-05 00:48:20.061231237 +0200
+@@ -0,0 +1,55 @@
++"""Clock check: h5 'times' start/end, and the onset-shift curve of the word-onset evoked response.
++For each session, evoked statistic S(shift) = mean RMS over channels in [0.05, 0.5] s after (onset+shift)
++divided by the RMS in [-0.2, 0] s; post-pause words only. Correct alignment -> S maximal near shift 0."""
++import glob
++import os
++import sys
++
++import h5py
++import numpy as np
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from tests_broad.inspect_broad import words      # noqa: E402
++
++W = os.path.join(ROOT, "data", "work")
++SHIFTS = np.round(np.arange(-1.0, 1.0001, 0.05), 3)
++
++
++def stat(mm, on, sf=250):
++    a, b = 50, 125
++    acc, n = np.zeros((mm.shape[0], a + b)), 0
++    for t in on:
++        s = int(round(t * sf))
++        if s - a < 0 or s + b > mm.shape[1]:
++            continue
++        acc += mm[:, s - a:s + b]
++        n += 1
++    ev = acc / n
++    ev -= ev[:, :a].mean(1, keepdims=True)
++    rms = np.sqrt((ev ** 2).mean(0))
++    return rms[a + 12:].mean() / rms[:a].mean()
++
++
++def main():
++    for h in sorted(glob.glob(os.path.join(W, "h5", "*.h5"))):
++        with h5py.File(h) as f:
++            t = f["times"]
++            print(f"{os.path.basename(h)[:14]:14s} times[0] {t[0]:.4f} times[-1] {t[-1]:.3f} n {t.shape[0]} "
++                  f"dt {t[1] - t[0]:.4f}")
++    cases = [("Sherlock1_ses-11_run-2", "sub-0_ses-11_task-Sherlock1_run-2"), ("Sherlock1_ses-10_run-1", "sub-0_ses-10_task-Sherlock1_run-1")]
++    cases += [(f"sub-{s}_Sherlock1_ses-{e}_run-1", f"sub-{s}_ses-{e}_task-Sherlock1_run-1") for s, e in (("1", "11"), ("13", "12"), ("23", "11"), ("23", "12"))]
++    for sid, ev in cases:
++        mm = np.load(os.path.join(W, "mm", sid + ".npy"), mmap_mode="r")
++        x = np.asarray(mm, dtype=np.float32)          # <= 212 MB fp16 -> 420 MB float32
++        on = words(os.path.join(W, "events", ev + "_events.tsv")).timemeg.values
++        gap = np.r_[10, np.diff(on)]
++        sel = on[(gap >= 0.5) & (on + 2 < x.shape[1] / 250)]
++        s = np.array([stat(x, sel + d) for d in SHIFTS])
++        print(f"{sid:32s} n={len(sel):4d}  S(0)={s[SHIFTS == 0][0]:.2f}  argmax shift {SHIFTS[s.argmax()]:+.2f} s "
++              f"(S={s.max():.2f}); median S over |shift|>=0.5: {np.median(s[np.abs(SHIFTS) >= 0.5]):.2f}")
++        del x
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN a/tests_broad/fetch_broad.py b/tests_broad/fetch_broad.py
+--- a/tests_broad/fetch_broad.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/fetch_broad.py	2026-10-05 00:48:20.059679508 +0200
+@@ -0,0 +1,28 @@
++"""Download all 64 broad event TSVs and a few broad h5 sessions (kept as h5 for inspection) into data/work,
++convert them to scaled fp16 memmaps with the pipeline's own prepare_sessions."""
++import json
++import os
++import sys
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from lb import broad                                    # noqa: E402
++from lb.common import session_id                        # noqa: E402
++from lb.data import fetch_events, prepare_sessions     # noqa: E402
++
++W = os.path.join(ROOT, "data", "work")
++H5_SESSIONS = [("1", "11"), ("13", "12"), ("23", "11"), ("23", "12")]
++
++
++def main():
++    fetch_events(broad.broad_sessions(broad.ALL_SUBJECTS), os.path.join(W, "events"))
++    n_ev = len([f for f in os.listdir(os.path.join(W, "events")) if not f.startswith("sub-0_")])
++    print(f"broad event files: {n_ev}")
++    sess = [dict(sid=session_id("Sherlock1", ses, "1", sub), task="Sherlock1", ses=ses, run="1", subject=sub)
++            for sub, ses in H5_SESSIONS]
++    done = prepare_sessions(sess, os.path.join(W, "h5"), os.path.join(W, "mm"), threads=2, keep_h5=True)
++    print(json.dumps(done))
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN a/tests_broad/inspect_broad.py b/tests_broad/inspect_broad.py
+--- a/tests_broad/inspect_broad.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/inspect_broad.py	2026-10-05 00:48:20.060412006 +0200
+@@ -0,0 +1,88 @@
++"""Inspect broad data: h5 attrs, events coverage vs recording length, text identity with sub-0 ses-11/12,
++and clock alignment via the word-onset evoked response (RMS over channels of the onset-locked average)."""
++import glob
++import os
++import sys
++
++import h5py
++import numpy as np
++import pandas as pd
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from lb.common import norm_word        # noqa: E402
++
++W = os.path.join(ROOT, "data", "work")
++EV = os.path.join(W, "events")
++
++
++def words(path):
++    ev = pd.read_csv(path, sep="\t")
++    w = ev[ev.kind == "word"].dropna(subset=["segment", "timemeg"]).sort_values("timemeg")
++    w = w.assign(norm=w.segment.map(norm_word))
++    return w[w.norm != ""]
++
++
++def evoked(mm, onsets, pre=0.2, post=0.6, sf=250):
++    a, b = int(pre * sf), int(post * sf)
++    acc, n = np.zeros((mm.shape[0], a + b)), 0
++    for t in onsets:
++        s = int(round(t * sf))
++        if s - a < 0 or s + b > mm.shape[1]:
++            continue
++        acc += mm[:, s - a:s + b].astype(np.float64)
++        n += 1
++    ev = acc / max(n, 1)
++    ev -= ev[:, :a].mean(1, keepdims=True)
++    rms = np.sqrt((ev ** 2).mean(0))
++    return rms, n, a
++
++
++def main():
++    for h in sorted(glob.glob(os.path.join(W, "h5", "*.h5"))):
++        with h5py.File(h) as f:
++            print(os.path.basename(h)[:40], "datasets", list(f.keys()), "shape", f["data"].shape,
++                  "attrs", {k: (v if np.size(v) < 5 else f"<{np.shape(v)}>") for k, v in f.attrs.items()})
++    ref = {ses: words(glob.glob(os.path.join(EV, f"sub-0_ses-{ses}_task-Sherlock1_run-*_events.tsv"))[0]) for ses in ("11", "12")}
++    print("\nText identity with sub-0 (word sequence) and onset differences:")
++    rows = []
++    for p in sorted(glob.glob(os.path.join(EV, "sub-*_task-Sherlock1_*_events.tsv"))):
++        b = os.path.basename(p)
++        if b.startswith("sub-0_"):
++            continue
++        sub, ses = int(b.split("_")[0][4:]), b.split("_")[1][4:]
++        w, r = words(p), ref[ses]
++        same = len(w) == len(r) and (w.norm.values == r.norm.values).all()
++        d = (w.timemeg.values - r.timemeg.values) if len(w) == len(r) else np.array([np.nan])
++        rows.append((sub, ses, len(w), len(r), same, float(np.nanmin(d)), float(np.nanmax(d)),
++                     float(w.timemeg.min()), float(w.timemeg.max())))
++    df = pd.DataFrame(rows, columns=["sub", "ses", "n_words", "n_words_sub0", "same_text", "dt_min", "dt_max", "first", "last"])
++    pd.set_option("display.width", 200)
++    print(df.sort_values(["sub", "ses"]).to_string(index=False))
++    print(f"all same text: {df.same_text.all()}; onset - sub0 onset range {df.dt_min.min():.3f}..{df.dt_max.max():.3f} s")
++
++    print("\nEvoked response to word onsets (RMS over channels of robust-z average; peak latency):")
++    cases = [("sub-0 ses-11", "Sherlock1_ses-11_run-2", "sub-0_ses-11_task-Sherlock1_run-2_events.tsv"),
++             ("sub-0 ses-10", "Sherlock1_ses-10_run-1", "sub-0_ses-10_task-Sherlock1_run-1_events.tsv"),
++             ("sub-1 ses-11", "sub-1_Sherlock1_ses-11_run-1", "sub-1_ses-11_task-Sherlock1_run-1_events.tsv"),
++             ("sub-13 ses-12", "sub-13_Sherlock1_ses-12_run-1", "sub-13_ses-12_task-Sherlock1_run-1_events.tsv"),
++             ("sub-23 ses-11", "sub-23_Sherlock1_ses-11_run-1", "sub-23_ses-11_task-Sherlock1_run-1_events.tsv"),
++             ("sub-23 ses-12", "sub-23_Sherlock1_ses-12_run-1", "sub-23_ses-12_task-Sherlock1_run-1_events.tsv")]
++    for name, sid, evf in cases:
++        mm = np.load(os.path.join(W, "mm", sid + ".npy"), mmap_mode="r")
++        w = words(os.path.join(EV, evf))
++        on = w.timemeg.values
++        inside = on[on + 1.0 < mm.shape[1] / 250]
++        # sentence-initial words (gap >= 0.3 s before) give a cleaner onset response
++        gap = np.r_[10, np.diff(on)]
++        first = on[(gap >= 0.3) & (on + 1.0 < mm.shape[1] / 250)]
++        rms, n, a = evoked(mm, first)
++        rms_s, _, _ = evoked(mm, first + 7.31)                  # control: shifted by an arbitrary offset
++        pk = np.argmax(rms[a:a + 100]) + a
++        print(f"  {name:14s} rec {mm.shape[1]/250/60:5.1f} min, words in rec {len(inside):5d}/{len(on)}, "
++              f"post-pause onsets {n:4d}: peak {(pk - a) * 4:4d} ms, peak/baseline-rms {rms[pk] / rms[:a].mean():.2f} "
++              f"(shifted control {rms_s[a:a + 100].max() / rms_s[:a].mean():.2f})")
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN a/tests_broad/sub29_check.py b/tests_broad/sub29_check.py
+--- a/tests_broad/sub29_check.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/sub29_check.py	2026-10-05 00:48:20.061856333 +0200
+@@ -0,0 +1,53 @@
++"""sub-29: is the timemeg order scrambled relative to text order? Compare onsets with sub-0 per word in FILE
++order (events row order = text order), using the 3421 words shared with sub-0 (sub-0 has 6 extra at the end)."""
++import os
++import sys
++
++import numpy as np
++import pandas as pd
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from lb.common import norm_word      # noqa: E402
++
++EV = os.path.join(ROOT, "data", "work", "events")
++
++
++def words_file_order(p):
++    ev = pd.read_csv(p, sep="\t")
++    w = ev[ev.kind == "word"].dropna(subset=["segment", "timemeg"])
++    w = w.assign(norm=w.segment.map(norm_word))
++    return w[w.norm != ""].reset_index(drop=True)
++
++
++def main():
++  for ses in ("11", "12"):
++      r = words_file_order(os.path.join(EV, f"sub-0_ses-{ses}_task-Sherlock1_run-2_events.tsv"))
++      for sub in (1, 23, 29, 31):
++          w = words_file_order(os.path.join(EV, f"sub-{sub}_ses-{ses}_task-Sherlock1_run-1_events.tsv"))
++          n = min(len(w), len(r))
++          same = (w.norm.values[:n] == r.norm.values[:n]).mean()
++          d = w.timemeg.values[:n] - r.timemeg.values[:n]
++          mono = (np.diff(w.timemeg.values) >= 0).mean()
++          dd = np.abs(np.diff(d))
++          print(f"ses-{ses} sub-{sub:2d}: words {len(w)} vs sub-0 {len(r)}; same word in file order {same:.4f}; "
++                f"timemeg monotonic in file order {mono:.4f}; dt range {d.min():.2f}..{d.max():.2f} s; "
++                f"word-to-word dt jumps > 0.5 s: {(dd > 0.5).sum()} (max {dd.max():.2f} s)")
++      w = words_file_order(os.path.join(EV, f"sub-29_ses-{ses}_task-Sherlock1_run-1_events.tsv"))
++      d = w.timemeg.values[:len(w)] - r.timemeg.values[:len(w)]
++      j = np.nonzero(np.abs(np.diff(d)) > 0.5)[0][:6]
++      for i in j:
++          print(f"    jump after word {i} '{w.norm[i]}' sentence {w.sentenceidx[i]} -> {w.sentenceidx[i+1]}: dt {d[i]:.2f} -> {d[i+1]:.2f}")
++
++  for ses in ("11", "12"):
++    for sub in (1, 29):
++      w = words_file_order(os.path.join(EV, f"sub-{sub}_ses-{ses}_task-Sherlock1_run-1_events.tsv"))
++      t = w.sort_values("timemeg", kind="stable")
++      blocks = int((t.sentenceidx.values[1:] != t.sentenceidx.values[:-1]).sum()) + 1
++      order = t.groupby("sentenceidx", sort=False).head(1).sentenceidx.values
++      print(f"ses-{ses} sub-{sub}: time-sorted words form {blocks} sentence blocks for {w.sentenceidx.nunique()} "
++            f"sentences; sentences presented out of text order: {int((np.diff(order) < 0).sum())}")
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN a/tests_broad/sub29_evoked.py b/tests_broad/sub29_evoked.py
+--- a/tests_broad/sub29_evoked.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/sub29_evoked.py	2026-10-05 00:48:20.062661928 +0200
+@@ -0,0 +1,51 @@
++"""sub-29 ses-11: are its own (non-monotonic) event times right? Download its truncated h5 (~0.11 GB), convert with the
++pipeline, then compare the onset-evoked statistic S (clock_check.stat) for post-pause words using
++ (a) sub-29's own timemeg, (b) sub-0's timemeg + the median sub-29 - sub-0 offset (a smooth, monotonic clock)."""
++import os
++import sys
++
++import numpy as np
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from lb.common import session_id                              # noqa: E402
++from lb.data import prepare_sessions                          # noqa: E402
++from tests_broad.clock_check import SHIFTS, stat              # noqa: E402
++from tests_broad.sub29_check import words_file_order, EV      # noqa: E402
++
++W = os.path.join(ROOT, "data", "work")
++
++
++def curve(x, on):
++    gap = np.r_[10, np.diff(np.sort(on))]
++    on_s = np.sort(on)
++    sel = on_s[(gap >= 0.5) & (on_s + 2 < x.shape[1] / 250) & (on_s > 1)]
++    s = np.array([stat(x, sel + d) for d in SHIFTS])
++    return len(sel), s[SHIFTS == 0][0], SHIFTS[s.argmax()], s.max(), np.median(s[np.abs(SHIFTS) >= 0.5])
++
++
++def main():
++    sid = session_id("Sherlock1", "11", "1", "29")
++    prepare_sessions([dict(sid=sid, task="Sherlock1", ses="11", run="1", subject="29")],
++                     os.path.join(W, "h5"), os.path.join(W, "mm"), threads=1, keep_h5=False)
++    x = np.asarray(np.load(os.path.join(W, "mm", sid + ".npy"), mmap_mode="r"), dtype=np.float32)
++    own = words_file_order(os.path.join(EV, "sub-29_ses-11_task-Sherlock1_run-1_events.tsv"))
++    ref = words_file_order(os.path.join(EV, "sub-0_ses-11_task-Sherlock1_run-2_events.tsv"))
++    n = len(own)
++    d = own.timemeg.values - ref.timemeg.values[:n]
++    alt = ref.timemeg.values[:n] + np.median(d)
++    inside = own.timemeg.values < x.shape[1] / 250
++    print(f"sub-29 ses-11: rec {x.shape[1] / 250:.0f} s; words inside {inside.sum()}; median offset vs sub-0 {np.median(d):.2f} s")
++    for name, on in (("own timemeg", own.timemeg.values), ("sub-0 timing + median offset", alt)):
++        k, s0, am, smax, base = curve(x, on)
++        print(f"  {name:30s}: n={k:4d} S(0)={s0:.2f} argmax {am:+.2f} s (S={smax:.2f}), median |shift|>=0.5: {base:.2f}")
++    # per-sentence: does each sentence's own time or the smooth time give the stronger onset response?
++    for name, on in (("own", own.timemeg.values), ("smooth", alt)):
++        first = own.groupby("sentenceidx").head(1).index.values
++        t = on[first]
++        t = t[(t > 1) & (t + 2 < x.shape[1] / 250)]
++        print(f"  sentence-initial words only ({name}): n={len(t)} S(0)={stat(x, t):.2f}")
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN a/tests_broad/test_broad.py b/tests_broad/test_broad.py
+--- a/tests_broad/test_broad.py	1970-01-01 01:00:00.000000000 +0100
++++ b/tests_broad/test_broad.py	2026-10-05 00:48:20.058889041 +0200
+@@ -0,0 +1,308 @@
++"""Known-answer tests for broad-subject support (CPU, memory-light). Run from the project root:
++    python tests_broad/test_broad.py [index|model|data|all]
++Needs: data/work/events with sub-0 + broad event TSVs, data/index (reference index built before this change),
++data/work/mm with Sherlock1 ses-10/ses-11 (sub-0) and the broad sessions from tests_broad/fetch_broad.py,
++lb_orig_snapshot/ (unmodified copy of lb/) for the model identity test.
++"""
++import json
++import os
++import sys
++import tempfile
++import time
++
++import numpy as np
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from lb import broad, build_index                       # noqa: E402
++from lb.data import Index, TrainCrops, EvalSet, collate, eval_units, load_holdout   # noqa: E402
++
++W = os.path.join(ROOT, "data", "work")
++REF_INDEX = os.path.join(ROOT, "data", "index")
++TMP = tempfile.mkdtemp(prefix="broadtest_", dir=os.environ.get("TMPDIR_BROAD"))
++TREE = os.environ.get("BROAD_TREE_DIR")      # dir with tree_serialised*.json (HF API listings), for size estimates
++
++
++def mm_samples():
++    out = {}
++    for f in os.listdir(os.path.join(W, "mm")):
++        if f.endswith(".npy"):
++            out[f[:-4]] = np.load(os.path.join(W, "mm", f), mmap_mode="r").shape[1]
++    return out
++
++
++# ----------------------------------------------------------------------------------------------- index
++
++def test_index_off():
++    out = os.path.join(TMP, "index_off")
++    build_index.build(os.path.join(W, "events"), out)            # broad_subjects=None (default)
++    a, b = np.load(os.path.join(out, "index.npz")), np.load(os.path.join(REF_INDEX, "index.npz"))
++    assert sorted(a.files) == sorted(b.files), (a.files, b.files)
++    for k in a.files:
++        assert a[k].dtype == b[k].dtype and np.array_equal(a[k], b[k]), k
++    ja, jb = open(os.path.join(out, "index.json"), "rb").read(), open(os.path.join(REF_INDEX, "index.json"), "rb").read()
++    assert ja == jb, "index.json differs"
++    same_npz = open(os.path.join(out, "index.npz"), "rb").read() == open(os.path.join(REF_INDEX, "index.npz"), "rb").read()
++    print(f"[index off] {len(a['onset'])} words: all {len(a.files)} arrays equal (dtype+values), index.json byte-identical "
++          f"({len(ja)} B); index.npz byte-identical: {same_npz}")
++    return out
++
++
++def est_samples(meta):
++    """Exact n_samples for downloaded sessions, else an estimate from the HF file size (bytes / 1228.6, fitted on
++    the downloaded files: 306 x float32 + float32 times + header). Sub-0 sessions that are not downloaded are
++    treated as complete (all their words usable), so unit counts refer to the full sub-0 data."""
++    n = mm_samples()
++    for s in meta["sessions"]:
++        if s.get("subject", "0") == "0":
++            n.setdefault(s["sid"], 10 ** 9)
++    if TREE:
++        sizes = {}
++        for p in ("serialised", "serialised_competition"):
++            for f in json.load(open(os.path.join(TREE, f"tree_{p}.json"))):
++                sizes[os.path.basename(f["path"])] = f["size"]
++        from lb.common import h5_relpath
++        for s in meta["sessions"]:
++            if s.get("subject", "0") != "0" and s["sid"] not in n:
++                n[s["sid"]] = int(sizes[os.path.basename(h5_relpath(s["task"], s["ses"], s["run"], s["subject"]))] / 1228.6)
++    return n
++
++
++def test_cfg():
++    assert broad.subjects_from_cfg({}) is None and broad.subjects_from_cfg({"broad": False, "broad_subjects": [3]}) is None
++    d = broad.subjects_from_cfg({"broad": True})
++    assert d == [s for s in range(1, 33) if s != 29] and broad.subjects_from_cfg({"broad": True, "broad_subjects": [29, 2]}) == [2, 29]
++    ss = broad.broad_sessions([3])
++    assert [s["ses"] for s in ss] == ["11", "12"] and all(s["subject"] == "3" for s in ss)
++    from lb.common import h5_relpath, events_relpath, repo_of, session_id
++    names = set()
++    for p in ("events", "serialised", "serialised_competition"):
++        if TREE:
++            names |= {f["path"] for f in json.load(open(os.path.join(TREE, f"tree_{p}.json")))}
++    for s in broad.broad_sessions(broad.ALL_SUBJECTS):
++        for rel in (h5_relpath(s["task"], s["ses"], s["run"], s["subject"]), events_relpath(s["task"], s["ses"], s["run"], s["subject"])):
++            assert not TREE or rel in names, rel
++    assert repo_of("Sherlock1", "5") == "pnpl/LibriBrain2" and repo_of("Sherlock1") == "pnpl/LibriBrain"
++    assert h5_relpath("Sherlock1", "11", "2") == "Sherlock1/derivatives/serialised/sub-0_ses-11_task-Sherlock1_run-2_proc-bads+headpos+sss+notch+bp+ds_meg.h5"
++    assert session_id("Sherlock1", "11", "2") == "Sherlock1_ses-11_run-2" and session_id("Sherlock1", "11", "1", "7") == "sub-7_Sherlock1_ses-11_run-1"
++    print(f"[cfg/paths] default broad subjects: 31 (sub-29 excluded); all 128 broad h5/event paths exist in the HF tree "
++          f"listing: {bool(TREE)}; sub-0 paths and sids unchanged")
++
++
++def test_index_on(ref_off):
++    out = os.path.join(TMP, "index_on")
++    build_index.build(os.path.join(W, "events"), out, broad_subjects=list(broad.ALL_SUBJECTS))
++    a, b = np.load(os.path.join(out, "index.npz")), np.load(os.path.join(ref_off, "index.npz"))
++    ja, jb = json.load(open(os.path.join(out, "index.json"))), json.load(open(os.path.join(ref_off, "index.json")))
++    n0 = len(b["onset"])
++    for k in b.files:                                            # sub-0 rows: unchanged prefix
++        assert np.array_equal(a[k][:n0], b[k]), k
++    assert ja["vocab"] == jb["vocab"] and ja["train_counts"] == jb["train_counts"] and ja["zones"] == jb["zones"]
++    assert ja["sessions"][:len(jb["sessions"])] == jb["sessions"]
++    extra = ja["sessions"][len(jb["sessions"]):]
++    assert len(extra) == 64 and all(s["part"] == "train" and s["subject"] != "0" for s in extra)
++    assert len({s["sid"] for s in ja["sessions"]}) == len(ja["sessions"]), "duplicate sid"
++    bw = slice(n0, None)
++    assert (a["split"][bw] == 0).all(), "broad words must all be train"
++    assert a["sess"][bw].min() >= len(jb["sessions"]) and a["unit"][bw].min() > b["unit"].max()
++    print(f"[index on] +{len(a['onset']) - n0} broad words in 64 sessions, all split 0; sub-0 prefix arrays, sessions, "
++          f"vocab ({len(ja['vocab'])}), train_counts, zones identical to broad-off")
++    # every broad session loaded (exact or estimated lengths) -> eval filter and per-subject inventory
++    n = est_samples(ja)
++    ix = Index(out, n, os.path.join(W, "mm"))
++    br = ix.sess_subj[ix.w["sess"]] != 0
++    end = ix.w["onset"] + ix.w["dur"] + 1.0
++    assert (end * 250 < ix.n_samples[ix.w["sess"]]).all()
++    rows = broad.summary(ix)
++    for n_, ns, h, nw in rows:
++        print(f"    sub-{n_:2d}: {ns} sessions {h:5.2f} h {nw:5d} words ({nw / max(h, 1e-9) / 3600:.2f} words/s)")
++    rate = np.array([r[3] / (r[2] * 3600) for r in rows])
++    assert len(rows) == (32 if TREE else len(rows)) and (rate > 1.5).all() and (rate < 4).all(), rate
++    v1 = (ix.unit_split == 1)
++    sh = {(s["task"], s["ses"]) for s in ix.sessions if s.get("subject", "0") == "0"}
++    ex_units = [u for u in np.nonzero(v1 | (ix.unit_split == 2))[0] if ix.eval_ok[u]
++                and ix.sessions[ix.unit_sess[u]]["task"] == "Sherlock1" and ix.sessions[ix.unit_sess[u]]["ses"] in ("11", "12")]
++    assert not ex_units, "sub-0 Sherlock1 ses-11/12 units left in an eval set"
++    assert ("Sherlock1", "11") in sh and ix.eval_excluded == [("Sherlock1", "11"), ("Sherlock1", "12")]
++    assert not ix.eval_ok[br[ix.unit_start]].any()               # broad units never evaluated
++    for sp, name in ((1, "val"), (2, "test")):
++        items = eval_units(ix, sp, "sentence")
++        bad = [s for s, _, _, _ in items if ix.sessions[s]["task"] == "Sherlock1" and ix.sessions[s]["ses"] in ("11", "12")]
++        assert not bad and all(ix.sess_subj[s] == 0 for s, _, _, _ in items)
++        print(f"    {name}: units {int((ix.unit_split == sp).sum())} -> {int(((ix.unit_split == sp) & ix.eval_ok).sum())} "
++              f"after the eval filter; eval_units(sentence) items {len(items)}, no Sherlock1 ses-11/12")
++    return out
++
++
++# ----------------------------------------------------------------------------------------------- model
++
++def fake_batch(B=3, T=750, Q=4, seed=0, subj=None):
++    import torch
++    g = torch.Generator().manual_seed(seed)
++    x = torch.randn(B, 306, T, generator=g)
++    xmask = torch.ones(B, T, dtype=torch.bool)
++    xmask[1, 500:] = False
++    q = torch.rand(B, Q, generator=g) * 2.0
++    qmask = torch.ones(B, Q, dtype=torch.bool)
++    qmask[2, 3] = False
++    b = dict(x=x, xmask=xmask, q=q, qmask=qmask)
++    if subj is not None:
++        b["subj"] = torch.tensor(subj, dtype=torch.long)
++    return b
++
++
++def test_model():
++    import torch
++    sys.path.insert(0, ROOT)
++    import lb_orig_snapshot.model as om
++    import lb.model as nm
++    # 1. subject_embed none == unmodified model: same params, same init for the same seed, same forward
++    for arch, cfg in (("A1", dict(arch="A1", d=64, depth=2, heads=2)), ("A0", dict(arch="A0"))):
++        torch.manual_seed(0)
++        m0 = om.build_model(cfg, 2001)
++        torch.manual_seed(0)
++        m1 = nm.build_model({**cfg, "subject_embed": "none"}, 2001)
++        p0, p1 = sum(p.numel() for p in m0.parameters()), sum(p.numel() for p in m1.parameters())
++        sd0, sd1 = m0.state_dict(), m1.state_dict()
++        assert p0 == p1 and list(sd0) == list(sd1) and all(torch.equal(sd0[k], sd1[k]) for k in sd0)
++        b = fake_batch(subj=[0, 3, 17])
++        for mode in ("eval", "train"):
++            getattr(m0, mode)(); getattr(m1, mode)()
++            torch.manual_seed(1); o0 = m0(b)
++            torch.manual_seed(1); o1 = m1(b)
++            assert torch.equal(o0, o1), (arch, mode)
++        print(f"[model none] {arch}: params {p0} == {p1}, state_dict equal, forward bit-identical (eval and train/dropout)")
++    # 2. binary / per_subject: subject changes every query; gradient reaches the embedding
++    for arch in ("A1", "A0"):
++        for mode in ("binary", "per_subject"):
++            torch.manual_seed(0)
++            m = nm.build_model(dict(arch=arch, d=64, depth=2, heads=2, subject_embed=mode), 2001).eval()
++            if arch == "A0":
++                with torch.no_grad():
++                    m.subj_bias.weight.normal_(0, 0.1)            # zero-init bias: give it values for the test
++            o_main = m(fake_batch(subj=[0, 0, 0]))
++            o_b5 = m(fake_batch(subj=[5, 5, 5]))
++            o_b9 = m(fake_batch(subj=[9, 9, 9]))
++            qm = fake_batch()["qmask"]
++            diff = (o_main - o_b5).abs().amax(-1)[qm]                  # per real query
++            same_other = torch.equal(o_b5, o_b9)
++            assert (diff > 0).all(), (arch, mode, diff)
++            assert same_other == (mode == "binary"), (arch, mode)
++            m.train()
++            out = m(fake_batch(subj=[0, 5, 5]))
++            out[fake_batch()["qmask"]].square().mean().backward()
++            emb = m.subj if arch == "A1" else m.subj_bias
++            gn = emb.weight.grad.norm(dim=1)
++            used = [0, 1] if mode == "binary" else [0, 5]
++            assert (gn[used] > 0).all() and (gn.sum() - gn[used].sum()) == 0
++            n_extra = emb.weight.numel()
++            print(f"[model {mode:11s}] {arch}: {emb.num_embeddings} ids, +{n_extra} params; main vs sub-5 changes all "
++                  f"{int(qm.sum())} queries (min |dlogit| {diff.min():.2e}); sub-5 vs sub-9 identical: {same_other}; "
++                  f"grad on used rows {gn[used].tolist()}, unused rows 0")
++    # 3. tokens: the vector is added to every patch and query token (hook on the encoder input)
++    torch.manual_seed(0)
++    m = nm.ViT1D(2001, d=64, depth=1, heads=2, subject_embed="per_subject").eval()
++    cap = {}
++    h = m.enc.register_forward_pre_hook(lambda mod, args, kw: cap.__setitem__("z", args[0].clone()), with_kwargs=True)
++    m(fake_batch(subj=[0, 0, 0])); z0 = cap["z"]
++    m(fake_batch(subj=[7, 7, 7])); z7 = cap["z"]
++    h.remove()
++    d = z7 - z0
++    expect = (m.subj.weight[7] - m.subj.weight[0])
++    assert torch.allclose(d, expect.expand_as(d), atol=1e-6)
++    print(f"[model tokens] encoder input differs by exactly emb[7]-emb[0] on all {d.shape[1]} tokens (patches + queries)")
++
++
++# ----------------------------------------------------------------------------------------------- data
++
++def test_data(index_on_dir):
++    import torch
++    n = mm_samples()
++    want = ["Sherlock1_ses-10_run-1", "Sherlock1_ses-11_run-2", "sub-1_Sherlock1_ses-11_run-1",
++            "sub-13_Sherlock1_ses-12_run-1", "sub-23_Sherlock1_ses-11_run-1", "sub-23_Sherlock1_ses-12_run-1"]
++    ix = Index(index_on_dir, {k: v for k, v in n.items() if k in want}, os.path.join(W, "mm"))
++    print(f"[data] loaded sessions: " + ", ".join(f"{ix.sessions[i]['sid']} ({ix.n_samples[i] / 250 / 60:.1f} min)"
++                                                for i in np.nonzero(ix.n_samples)[0]))
++    rows = broad.summary(ix)
++    # truncated sessions: words beyond the recording are dropped, the rest kept
++    for i in np.nonzero(ix.n_samples)[0]:
++        s = ix.sessions[i]
++        if s.get("subject", "0") != "0":
++            kept = int((ix.w["sess"] == i).sum())
++            print(f"    {s['sid']}: {kept} words inside the {ix.n_samples[i] / 250:.0f} s recording")
++    # eval filter: broad ses-11 loaded -> sub-0 Sherlock1 ses-11 val units excluded
++    v_all, v_ok = int((ix.unit_split == 1).sum()), int(((ix.unit_split == 1) & ix.eval_ok).sum())
++    assert v_all > 0 and v_ok == 0 and eval_units(ix, 1, "sentence") == []
++    print(f"    eval filter (broad ses-11 loaded): val units {v_all} -> {v_ok}; excluded {ix.eval_excluded}")
++    ix12 = Index(index_on_dir, {k: v for k, v in n.items() if k in want and "ses-11_run-1" not in k},
++                 os.path.join(W, "mm"))
++    assert ix12.eval_excluded == [("Sherlock1", "12")] and ((ix12.unit_split == 1) & ix12.eval_ok).sum() == (ix12.unit_split == 1).sum()
++    print(f"    eval filter (only broad ses-12 loaded): excluded {ix12.eval_excluded}, val units kept "
++          f"{int(((ix12.unit_split == 1) & ix12.eval_ok).sum())}/{int((ix12.unit_split == 1).sum())}")
++    # trainsub (split 0 eval) uses only sub-0 units, identical to the broad-off selection
++    ix_off = Index(os.path.join(TMP, "index_off"), {k: v for k, v in n.items() if not k.startswith("sub-")}, os.path.join(W, "mm"))
++    a = eval_units(ix, 0, "sentence", max_units=10, seed=1)
++    b = eval_units(ix_off, 0, "sentence", max_units=10, seed=1)
++    assert [(s, t0, t1, sl.start, sl.stop) for s, t0, t1, sl in a] == [(s, t0, t1, sl.start, sl.stop) for s, t0, t1, sl in b]
++    print(f"    trainsub eval items identical with and without broad data ({len(a)} items)")
++    # subj carried by every producer
++    es = EvalSet(ix12, eval_units(ix12, 1, "sentence", max_units=3))
++    bt = collate([es[i] for i in range(len(es))])
++    assert bt["subj"].dtype == torch.long and (bt["subj"] == 0).all()
++    tc = TrainCrops(ix, seed=0)
++    it = iter(tc)
++    exs = [next(it) for _ in range(400)]
++    sj = np.array([e["subj"] for e in exs])
++    unit_share = float((ix.sess_subj[ix.unit_sess[tc.units]] != 0).mean())
++    bt = collate(exs[:8])
++    assert bt["subj"].shape == (8,) and set(np.unique(sj)) <= {0, 1, 13, 23}
++    print(f"    TrainCrops(broad_weight=None): broad crop share {np.mean(sj != 0):.3f} vs broad unit share {unit_share:.3f} "
++          f"(n=400); subjects seen {sorted(set(sj.tolist()))}; collate subj {bt['subj'].tolist()}")
++    for wgt in (0.0, 0.25, 0.8):
++        tc = TrainCrops(ix, seed=0)
++        tc.broad_weight = wgt
++        it = iter(tc)
++        t0 = time.time()
++        sj = np.array([next(it)["subj"] for _ in range(1000)])
++        dt = (time.time() - t0) / 1000
++        lo, hi = wgt - 4 * np.sqrt(wgt * (1 - wgt) / 1000) - 0.01, wgt + 4 * np.sqrt(wgt * (1 - wgt) / 1000) + 0.01
++        assert lo <= np.mean(sj != 0) <= hi, (wgt, np.mean(sj != 0))
++        print(f"    TrainCrops(broad_weight={wgt}): broad share {np.mean(sj != 0):.3f} (n=1000), {dt * 1e3:.2f} ms/crop")
++    tc = TrainCrops(ix, seed=0)                                  # as in train.run: attribute set before workers start
++    dl = torch.utils.data.DataLoader(tc, batch_size=8, collate_fn=collate, num_workers=2, persistent_workers=True)
++    tc.broad_weight = 0.8
++    sj = torch.cat([bt["subj"] for bt, _ in zip(dl, range(100))]).numpy()
++    assert 0.74 <= np.mean(sj != 0) <= 0.86, np.mean(sj != 0)
++    print(f"    DataLoader(2 workers) with broad_weight 0.8: broad share {np.mean(sj != 0):.3f} (n={len(sj)})")
++    del dl
++    it = iter(TrainCrops(ix, seed=0))
++    t0 = time.time()
++    for _ in range(1000):
++        next(it)
++    print(f"    TrainCrops(broad_weight=None): {(time.time() - t0):.2f} ms/crop")
++    # broad crops come from the broad memmap with its own scaling: robust stats of the memmap ~ (0, 1)
++    for sid in ("sub-23_Sherlock1_ses-11_run-1", "sub-13_Sherlock1_ses-12_run-1"):
++        mm = np.load(os.path.join(W, "mm", sid + ".npy"), mmap_mode="r")
++        x = np.asarray(mm[:, ::50], dtype=np.float32)
++        med = np.median(x, 1)
++        mad = np.median(np.abs(x - med[:, None]), 1) * 1.4826
++        print(f"    {sid}: per-channel median |max| {np.abs(med).max():.3f}, MAD-sigma {mad.min():.2f}..{mad.max():.2f} (expect ~0, ~1)")
++        assert np.abs(med).max() < 0.1 and 0.85 < mad.min() and mad.max() < 1.15
++    # holdout: subject 0 on every example
++    exs, n_rows = load_holdout(os.path.join(W, "holdout"))
++    assert all(e["subj"] == 0 for e in exs) and (collate(exs[:5])["subj"] == 0).all()
++    print(f"    holdout: {len(exs)} examples / {n_rows} rows, all subj 0")
++
++
++if __name__ == "__main__":
++    what = sys.argv[1] if len(sys.argv) > 1 else "all"
++    print(f"tmp dir {TMP}")
++    test_cfg()
++    if what in ("index", "data", "all"):
++        off = test_index_off()
++        on = test_index_on(off)
++    if what in ("model", "all"):
++        test_model()
++    if what in ("data", "all"):
++        test_data(on)
++    print("BROAD TESTS PASSED")

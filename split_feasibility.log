@@ -1,0 +1,8 @@
+                              file     corpus  hours  words  vocab_frac  vocab_words  sentences  sent_len_med  sent_silence_before_med  all_vocab_sents  vocab_runs_ge2  vocab_runs_ge4  isolated_like
+sub-0_ses-10_task-Sherlock1_run-1_  Sherlock1   0.21   1868       0.377          705        112          15.0                     1.10                2             157              13              0
+sub-0_ses-10_task-TIMIT_run-1_even      TIMIT   0.60   3850       0.305         1175        450           8.5                     1.96                0             192               2              0
+sub-0_ses-10_task-TheMoth_run-1_ev    TheMoth   0.14   1388       0.432          600        232           5.0                     0.63               14             146              11              3
+sub-0_ses-11_task-TIMIT_run-1_even      TIMIT   0.61   3911       0.307         1202        450           9.0                     1.95                0             192               2              0
+sub-0_ses-11_task-TheMoth_run-1_ev    TheMoth   0.19   1795       0.415          745        248           6.0                     0.78                6             196               9              2
+sub-0_ses-1_task-MOCHATIMIT_run-1_ MOCHATIMIT   0.36   1713       0.263          451        230           7.0                     3.07                0              73               0              0
+sub-0_ses-2_task-MOCHATIMIT_run-1_ MOCHATIMIT   0.36   1748       0.296          518        230           7.0                     3.09                0              82               0              0

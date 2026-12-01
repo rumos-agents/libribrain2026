@@ -1,0 +1,60 @@
+{
+ "env": {
+  "python": "3.14.7",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "n_gpu": 0,
+  "cpus": 12
+ },
+ "cfg": {
+  "arch": "A1",
+  "d": 384,
+  "depth": 8,
+  "heads": 6,
+  "dropout": 0.1,
+  "loss": "full",
+  "alpha": 0.0,
+  "beta": 0.0,
+  "lr": 0.0005,
+  "wd": 0.05,
+  "warmup": 300,
+  "steps": 60,
+  "batch_size": 64,
+  "eval_every": 1000000,
+  "log_every": 20,
+  "eval_max_units": null,
+  "trainsub_units": 100000,
+  "trainsub_sessions": 2,
+  "workers": 2,
+  "buffer_sessions": 2,
+  "crops_per_unit": 4.0,
+  "require_gpu": false,
+  "sessions": [
+   "Sherlock1_ses-9_run-1",
+   "Sherlock1_ses-10_run-1",
+   "Sherlock1_ses-11_run-2"
+  ],
+  "mix": {
+   "single": 1.0
+  },
+  "select_set": "val_word",
+  "select_tau": 1.0,
+  "time_budget_s": 4000,
+  "seed": 0,
+  "predict_holdout": false,
+  "sessions_file": "/home/rumo/Work/python/competitions/libribrain2026/data/sessions.json",
+  "work_dir": "/home/rumo/Work/python/competitions/libribrain2026/data/work",
+  "out_dir": "/home/rumo/Work/python/competitions/libribrain2026/runs/mem_probe_speed",
+  "runs": [
+   {
+    "name": "speed",
+    "dropout": 0.0,
+    "wd": 0.0
+   }
+  ],
+  "stride": 8,
+  "front": "conv",
+  "save_preds_every_eval": false
+ }
+}

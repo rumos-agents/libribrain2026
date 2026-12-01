@@ -1,0 +1,9 @@
+1. metric random=0.197 (expect ~0.20) oracle=1.000 (expect 1.0)
+6. loss: alpha=0 == CE; CE_51 closed form ok; penalises 50-mass on other targets; beta=1 equalises class totals (freq ratio max/min 124x -> weights 0.153..19.0)
+7. sampler: start crops are unit prefixes 1.000; single crops 1 s/1 query 1.000; mid crops are within-unit runs 1.000; mean words per start crop 5.1
+3. csv header equal: True; rows 961 vs 961; first row equal: True
+4. window cut matches h5 (fp16 tolerance): max abs err 0.0038, query at 0.000s
+5. A0 out (2, 3, 2001), A1 out (2, 3, 2001), padded query rows 2
+2. holdout rows 960; source order matches pnpl; max onset diff vs pnpl 0.00e+00 s
+   row 5 window: corr(raw pnpl ch0, ours ch0) = 1.0000 (expect ~1)
+ALL CHECKS PASSED

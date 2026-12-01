@@ -1,0 +1,16 @@
+step | val_sentence/tau0  meg    zero   | val_word/tau0   meg    zero
+  500 |                    0.2556 0.2564   |                 0.2073 0.2000
+ 1000 |                    0.3411 0.2381   |                 0.2180 0.2000
+ 1500 |                    0.3689 0.2435   |                 0.2293 0.2000
+ 2000 |                    0.3825 0.2632   |                 0.2356 0.2000
+ 2500 |                    0.4085 0.2755   |                 0.2477 0.2000
+ 3000 |                    0.4090 0.2750   |                 0.2501 0.2000
+
+At matched step 3000 (same training budget for both arms, identical cfg otherwise):
+  val_sentence bacc10: real-MEG=0.4090, zero_meg=0.2750, chance=0.2000
+  zero_meg captures 35.9% of (real_MEG - chance) using ONLY onset timing / crop length / query count -- no MEG signal at all.
+
+Sanity: val_word/tau0 (real MEG) across steps: [0.2073, 0.218, 0.2293, 0.2356, 0.2477, 0.2501] (rises above chance -> harness detects signal when present)
+        val_word/tau0 (zero_meg) across steps:   [0.2, 0.2, 0.2, 0.2, 0.2, 0.2] (expect exactly 0.2 every time: isolated-word crops with x=0 are a CONSTANT input (fixed q=0, fixed 1s window) -> a degenerate constant classifier scores exactly 10/50 balanced-top10, not a sign of leakage)
+
+Both sanity assertions hold.

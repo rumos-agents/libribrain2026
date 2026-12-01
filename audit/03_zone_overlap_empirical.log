@@ -1,0 +1,19 @@
+Building Index with real index.npz/index.json and fake (zero) session data ...
+zones: 1281 exclusion windows across 18 sessions (all TIMIT/MOCHATIMIT)
+
+=== Normal sampler (real Index.in_zone guard), 200000 draws ===
+accepted crops: 200000; from a zone-bearing session: 20135 (10.07%)
+independently-checked overlaps with a val/test zone: 0
+
+=== Positive control: Index.in_zone forced to return False (guard disabled) ===
+accepted crops: 200000; from a zone-bearing session: 20425 (10.21%)
+independently-checked overlaps with a val/test zone (guard disabled): 149 (0.73% of at-risk draws)
+  example overlap (guard disabled): (np.int16(93), 2023.112, 2027.704)
+  example overlap (guard disabled): (np.int16(127), 1960.252, 1963.988)
+  example overlap (guard disabled): (np.int16(30), 151.012, 153.592)
+  example overlap (guard disabled): (np.int16(40), 236.476, 240.54)
+  example overlap (guard disabled): (np.int16(40), 811.172, 814.18)
+
+=== Verdict ===
+zone guard holds with 0 overlaps in 200000 draws: True
+positive control fires (proves the overlap test is sensitive): True

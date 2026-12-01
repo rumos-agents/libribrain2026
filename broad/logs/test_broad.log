@@ -1,0 +1,82 @@
+tmp dir /tmp/claude-1000/-home-rumo-Work-python/5a295dee-a253-4877-81ce-2393e61b71ef/scratchpad/broad/broadtest_orxidu6h
+[cfg/paths] default broad subjects: 31 (sub-29 excluded); all 128 broad h5/event paths exist in the HF tree listing: True; sub-0 paths and sids unchanged
+sessions 162, words 780212, units 60281, vocab 2001 incl. <rare> (97371 train tokens = 12.8% map to <rare>)
+  train: words  758370  vocab50 tokens 305294  units  58162  vocab50 classes present 50
+  val  : words   11116  vocab50 tokens   4108  units   1007  vocab50 classes present 50
+  test : words   10726  vocab50 tokens   3666  units   1112  vocab50 classes present 50
+  vocab50 words absent from train: []
+[index off] 780212 words: all 8 arrays equal (dtype+values), index.json byte-identical (95621 B); index.npz byte-identical: True
+broad: 64 sessions, words 224060, units 11834 (train only, 16.4% map to <rare>; not counted in vocab/train_counts)
+sessions 226, words 780212, units 72115, vocab 2001 incl. <rare> (97371 train tokens = 12.8% map to <rare>)
+  train: words  758370  vocab50 tokens 305294  units  58162  vocab50 classes present 50
+  val  : words   11116  vocab50 tokens   4108  units   1007  vocab50 classes present 50
+  test : words   10726  vocab50 tokens   3666  units   1112  vocab50 classes present 50
+  vocab50 words absent from train: []
+[index on] +224060 broad words in 64 sessions, all split 0; sub-0 prefix arrays, sessions, vocab (2001), train_counts, zones identical to broad-off
+broad: 32 subjects, 64 sessions, 15.75 h, 136827 words; 11.0% of train units (= crop share when broad_weight is None)
+  sub-1..12: 12 subjects, 9.73 h, 84036 words (per subject 0.81 h, 7003 words)
+  sub-13..22: 10 subjects, 4.02 h, 35958 words (per subject 0.40 h, 3596 words)
+  sub-23..32: 10 subjects, 2.00 h, 16833 words (per subject 0.20 h, 1683 words)
+    sub- 1: 2 sessions  0.79 h  7003 words (2.48 words/s)
+    sub- 2: 2 sessions  0.80 h  7003 words (2.42 words/s)
+    sub- 3: 2 sessions  0.81 h  7003 words (2.39 words/s)
+    sub- 4: 2 sessions  0.81 h  7003 words (2.39 words/s)
+    sub- 5: 2 sessions  0.82 h  7003 words (2.38 words/s)
+    sub- 6: 2 sessions  0.80 h  7003 words (2.44 words/s)
+    sub- 7: 2 sessions  0.86 h  7003 words (2.27 words/s)
+    sub- 8: 2 sessions  0.81 h  7003 words (2.40 words/s)
+    sub- 9: 2 sessions  0.83 h  7003 words (2.35 words/s)
+    sub-10: 2 sessions  0.81 h  7003 words (2.39 words/s)
+    sub-11: 2 sessions  0.80 h  7003 words (2.44 words/s)
+    sub-12: 2 sessions  0.79 h  7003 words (2.46 words/s)
+    sub-13: 2 sessions  0.40 h  3609 words (2.49 words/s)
+    sub-14: 2 sessions  0.41 h  3629 words (2.45 words/s)
+    sub-15: 2 sessions  0.40 h  3564 words (2.47 words/s)
+    sub-16: 2 sessions  0.41 h  3619 words (2.47 words/s)
+    sub-17: 2 sessions  0.39 h  3541 words (2.50 words/s)
+    sub-18: 2 sessions  0.40 h  3598 words (2.50 words/s)
+    sub-19: 2 sessions  0.40 h  3513 words (2.44 words/s)
+    sub-20: 2 sessions  0.41 h  3704 words (2.52 words/s)
+    sub-21: 2 sessions  0.40 h  3590 words (2.50 words/s)
+    sub-22: 2 sessions  0.40 h  3591 words (2.49 words/s)
+    sub-23: 2 sessions  0.20 h  1694 words (2.37 words/s)
+    sub-24: 2 sessions  0.20 h  1667 words (2.33 words/s)
+    sub-25: 2 sessions  0.20 h  1691 words (2.39 words/s)
+    sub-26: 2 sessions  0.21 h  1721 words (2.33 words/s)
+    sub-27: 2 sessions  0.20 h  1705 words (2.38 words/s)
+    sub-28: 2 sessions  0.20 h  1684 words (2.36 words/s)
+    sub-29: 2 sessions  0.20 h  1623 words (2.26 words/s)
+    sub-30: 2 sessions  0.20 h  1676 words (2.30 words/s)
+    sub-31: 2 sessions  0.20 h  1670 words (2.34 words/s)
+    sub-32: 2 sessions  0.20 h  1702 words (2.31 words/s)
+    val: units 1007 -> 809 after the eval filter; eval_units(sentence) items 1303, no Sherlock1 ses-11/12
+    test: units 1112 -> 940 after the eval filter; eval_units(sentence) items 1275, no Sherlock1 ses-11/12
+[model none] A1: params 887697 == 887697, state_dict equal, forward bit-identical (eval and train/dropout)
+[model none] A0: params 15309651 == 15309651, state_dict equal, forward bit-identical (eval and train/dropout)
+[model binary     ] A1: 2 ids, +128 params; main vs sub-5 changes all 11 queries (min |dlogit| 1.56e-01); sub-5 vs sub-9 identical: True; grad on used rows [0.019143378362059593, 0.026537811383605003], unused rows 0
+[model per_subject] A1: 33 ids, +2112 params; main vs sub-5 changes all 11 queries (min |dlogit| 2.56e-01); sub-5 vs sub-9 identical: False; grad on used rows [0.01866108551621437, 0.025809109210968018], unused rows 0
+[model binary     ] A0: 2 ids, +4002 params; main vs sub-5 changes all 11 queries (min |dlogit| 5.91e-01); sub-5 vs sub-9 identical: True; grad on used rows [0.0022358570713549852, 0.0034429668448865414], unused rows 0
+[model per_subject] A0: 33 ids, +66033 params; main vs sub-5 changes all 11 queries (min |dlogit| 4.98e-01); sub-5 vs sub-9 identical: False; grad on used rows [0.0022024395875632763, 0.0035741771571338177], unused rows 0
+[model tokens] encoder input differs by exactly emb[7]-emb[0] on all 98 tokens (patches + queries)
+[data] loaded sessions: Sherlock1_ses-10_run-1 (13.4 min), Sherlock1_ses-11_run-2 (22.5 min), sub-1_Sherlock1_ses-11_run-1 (23.1 min), sub-13_Sherlock1_ses-12_run-1 (12.3 min), sub-23_Sherlock1_ses-11_run-1 (5.8 min), sub-23_Sherlock1_ses-12_run-1 (6.1 min)
+broad: 3 subjects, 4 sessions, 0.79 h, 6978 words; 76.9% of train units (= crop share when broad_weight is None)
+  sub-1..12: 1 subjects, 0.38 h, 3427 words (per subject 0.38 h, 3427 words)
+  sub-13..22: 1 subjects, 0.21 h, 1857 words (per subject 0.21 h, 1857 words)
+  sub-23..32: 1 subjects, 0.20 h, 1694 words (per subject 0.20 h, 1694 words)
+    sub-1_Sherlock1_ses-11_run-1: 3427 words inside the 1383 s recording
+    sub-13_Sherlock1_ses-12_run-1: 1857 words inside the 741 s recording
+    sub-23_Sherlock1_ses-11_run-1: 810 words inside the 346 s recording
+    sub-23_Sherlock1_ses-12_run-1: 884 words inside the 368 s recording
+    eval filter (broad ses-11 loaded): val units 198 -> 0; excluded [('Sherlock1', '11'), ('Sherlock1', '12')]
+    eval filter (only broad ses-12 loaded): excluded [('Sherlock1', '12')], val units kept 198/198
+    trainsub eval items identical with and without broad data (21 items)
+    TrainCrops(broad_weight=None): broad crop share 0.765 vs broad unit share 0.769 (n=400); subjects seen [0, 1, 13, 23]; collate subj [23, 23, 1, 1, 0, 1, 1, 23]
+    TrainCrops(broad_weight=0.0): broad share 0.000 (n=1000), 0.31 ms/crop
+    TrainCrops(broad_weight=0.25): broad share 0.256 (n=1000), 0.34 ms/crop
+    TrainCrops(broad_weight=0.8): broad share 0.811 (n=1000), 0.36 ms/crop
+    DataLoader(2 workers) with broad_weight 0.8: broad share 0.818 (n=800)
+    TrainCrops(broad_weight=None): 0.33 ms/crop
+    sub-23_Sherlock1_ses-11_run-1: per-channel median |max| 0.072, MAD-sigma 0.93..1.07 (expect ~0, ~1)
+    sub-13_Sherlock1_ses-12_run-1: per-channel median |max| 0.045, MAD-sigma 0.95..1.06 (expect ~0, ~1)
+    holdout: 248 examples / 960 rows, all subj 0
+BROAD TESTS PASSED

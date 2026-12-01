@@ -1,0 +1,10 @@
+156 sentence clips, durations 1.67-4.12s (median 2.52s)
+pooled-across-clips (what load_holdout actually uses): median MAD across channels 4.468e-12, range [1.245e-13, 1.744e-11] (raw MEG units)
+
+per-clip vs pooled scale (if each clip had been normalised with its OWN stats instead):
+  median shift (units of pooled MAD): mean 0.197, p95 0.518, max 2.276
+  MAD relative difference: mean 12.8%, p95 31.5%, max 180.0%
+  worst case: sentence 144 (dur 2.23s), channel 157
+
+train session (Sherlock1 ses-10) median MAD across channels: 4.718e-12 (raw MEG units)
+holdout pooled vs train-session MAD ratio per channel: median 1.009, range [0.728, 1.417]  (PLAN.md: whole-session std inflates ~2.5x from drift -- a ratio far from 1 here would be consistent with that kind of mismatch; note holdout clips and this Sherlock session are different corpora/recording stretches so some difference is expected regardless)

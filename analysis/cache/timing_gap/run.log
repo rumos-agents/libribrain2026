@@ -1,0 +1,73 @@
+val: 943 chunks (0 cut by the 6 s cap), 6136 words, 2534 scored
+ours zero-MEG ViT, tau 0.0         top-10 0.457  top-1 0.080  Sherlock 0.538  Moth 0.404  rows 2534
+ours zero-MEG ViT, tau 0.5         top-10 0.511  top-1 0.109  Sherlock 0.620  Moth 0.428  rows 2534
+ours zero-MEG ViT, tau 0.75        top-10 0.528  top-1 0.105  Sherlock 0.623  Moth 0.438  rows 2534
+ours zero-MEG ViT, tau 1.0         top-10 0.565  top-1 0.099  Sherlock 0.618  Moth 0.478  rows 2534
+ours zero-MEG ViT, tau 1.25        top-10 0.565  top-1 0.092  Sherlock 0.619  Moth 0.487  rows 2534
+train: 58162 sentences / 120692 chunks; selection (test split): 1112 / 1798
+  nat ep 1 loss 3.237 sel 0.6445 8s
+  nat ep 2 loss 3.007 sel 0.6458 8s
+  nat ep 3 loss 2.946 sel 0.6785 9s
+  nat ep 4 loss 2.902 sel 0.6781 9s
+  nat ep 5 loss 2.872 sel 0.6876 8s
+  nat ep 6 loss 2.846 sel 0.6874 8s
+  nat ep 7 loss 2.828 sel 0.6699 9s
+  nat ep 8 loss 2.806 sel 0.6842 8s
+  nat ep 9 loss 2.790 sel 0.7047 8s
+  nat ep 10 loss 2.777 sel 0.7006 8s
+  nat ep 11 loss 2.765 sel 0.6995 8s
+  nat ep 12 loss 2.757 sel 0.6975 8s
+  nat ep 13 loss 2.741 sel 0.6903 8s
+  nat ep 14 loss 2.727 sel 0.6840 8s
+nat: selected epoch 9, 118 s, train seqs 58162
+nat -> val chunks (same words)     top-10 0.514  top-1 0.107  Sherlock 0.533  Moth 0.465  rows 2534
+nat -> val whole sentences         top-10 0.680  top-1 0.201  Sherlock 0.714  Moth 0.575  rows 2534
+  chunk ep 1 loss 3.250 sel 0.6261 9s
+  chunk ep 2 loss 3.081 sel 0.6371 9s
+  chunk ep 3 loss 3.042 sel 0.6535 9s
+  chunk ep 4 loss 3.017 sel 0.6375 9s
+  chunk ep 5 loss 3.000 sel 0.6618 9s
+  chunk ep 6 loss 2.979 sel 0.6658 9s
+  chunk ep 7 loss 2.969 sel 0.6510 9s
+  chunk ep 8 loss 2.954 sel 0.6710 9s
+  chunk ep 9 loss 2.945 sel 0.6505 9s
+  chunk ep 10 loss 2.932 sel 0.6486 9s
+  chunk ep 11 loss 2.922 sel 0.6654 9s
+  chunk ep 12 loss 2.913 sel 0.6697 9s
+  chunk ep 13 loss 2.903 sel 0.6680 9s
+chunk: selected epoch 8, 115 s, train seqs 120692
+chunk -> val chunks (same words)   top-10 0.631  top-1 0.155  Sherlock 0.661  Moth 0.538  rows 2534
+chunk -> val whole sentences       top-10 0.451  top-1 0.058  Sherlock 0.432  Moth 0.412  rows 2534
+  chunk_jit ep 1 loss 3.334 sel 0.6173 8s
+  chunk_jit ep 2 loss 3.193 sel 0.6209 8s
+  chunk_jit ep 3 loss 3.159 sel 0.6457 9s
+  chunk_jit ep 4 loss 3.138 sel 0.6301 9s
+  chunk_jit ep 5 loss 3.124 sel 0.6382 9s
+  chunk_jit ep 6 loss 3.105 sel 0.6345 9s
+  chunk_jit ep 7 loss 3.095 sel 0.6326 9s
+  chunk_jit ep 8 loss 3.083 sel 0.6352 9s
+chunk_jit: selected epoch 3, 69 s, train seqs 120692
+chunk_jit -> val chunks (same words) top-10 0.592  top-1 0.134  Sherlock 0.644  Moth 0.510  rows 2534
+chunk_jit -> val whole sentences   top-10 0.473  top-1 0.073  Sherlock 0.501  Moth 0.419  rows 2534
+  chunk_abs ep 1 loss 3.732 sel 0.3812 27s
+  chunk_abs ep 2 loss 3.457 sel 0.5161 27s
+  chunk_abs ep 3 loss 3.319 sel 0.5714 27s
+  chunk_abs ep 4 loss 3.234 sel 0.5663 28s
+  chunk_abs ep 5 loss 3.183 sel 0.6050 28s
+  chunk_abs ep 6 loss 3.137 sel 0.6238 28s
+  chunk_abs ep 7 loss 3.107 sel 0.6086 28s
+  chunk_abs ep 8 loss 3.079 sel 0.6026 28s
+  chunk_abs ep 9 loss 3.055 sel 0.6241 28s
+  chunk_abs ep 10 loss 3.034 sel 0.6134 28s
+  chunk_abs ep 11 loss 3.014 sel 0.6123 28s
+  chunk_abs ep 12 loss 2.988 sel 0.6307 28s
+  chunk_abs ep 13 loss 2.965 sel 0.6391 28s
+  chunk_abs ep 14 loss 2.947 sel 0.6276 29s
+  chunk_abs ep 15 loss 2.928 sel 0.6078 27s
+  chunk_abs ep 16 loss 2.906 sel 0.6118 27s
+  chunk_abs ep 17 loss 2.895 sel 0.6054 27s
+  chunk_abs ep 18 loss 2.868 sel 0.6178 27s
+chunk_abs: selected epoch 13, 500 s, train seqs 120692
+chunk_abs -> val chunks (same words) top-10 0.553  top-1 0.129  Sherlock 0.626  Moth 0.447  rows 2534
+chunk_abs -> val whole sentences   top-10 0.382  top-1 0.067  Sherlock 0.438  Moth 0.357  rows 2534
+TIMING_GAP_DONE

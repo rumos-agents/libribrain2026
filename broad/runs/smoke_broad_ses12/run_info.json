@@ -1,0 +1,69 @@
+{
+ "env": {
+  "python": "3.14.7",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "gpu": null,
+  "n_gpu": 0,
+  "cpus": 12
+ },
+ "cfg": {
+  "arch": "A1",
+  "d": 64,
+  "depth": 2,
+  "heads": 2,
+  "stride": 8,
+  "dropout": 0.1,
+  "loss": "full",
+  "lr": 0.001,
+  "wd": 0.05,
+  "warmup": 5,
+  "steps": 30,
+  "batch_size": 8,
+  "eval_every": 15,
+  "log_every": 10,
+  "eval_max_units": 20,
+  "trainsub_units": 10,
+  "workers": 0,
+  "require_gpu": false,
+  "sessions": [
+   "Sherlock1_ses-10_run-1",
+   "Sherlock1_ses-11_run-2",
+   "sub-13_Sherlock1_ses-12_run-1",
+   "sub-23_Sherlock1_ses-12_run-1"
+  ],
+  "sessions_file": "/home/rumo/Work/python/competitions/libribrain2026_broad/data/sessions.json",
+  "work_dir": "/home/rumo/Work/python/competitions/libribrain2026_broad/data/work",
+  "out_dir": "/home/rumo/Work/python/competitions/libribrain2026_broad/runs/smoke_broad_ses12",
+  "seed": 0,
+  "broad": true,
+  "broad_subjects": [
+   13,
+   23
+  ],
+  "runs": [
+   {
+    "name": "vit_binary_w03",
+    "arch": "A1",
+    "subject_embed": "binary",
+    "broad_weight": 0.3,
+    "alpha": 4.0,
+    "beta": 1.0
+   },
+   {
+    "name": "vit_persubj",
+    "arch": "A1",
+    "subject_embed": "per_subject",
+    "alpha": 4.0,
+    "beta": 1.0
+   },
+   {
+    "name": "a0_binary",
+    "arch": "A0",
+    "subject_embed": "binary",
+    "alpha": 4.0,
+    "beta": 1.0
+   }
+  ]
+ }
+}

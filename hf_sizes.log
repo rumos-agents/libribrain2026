@@ -1,0 +1,14 @@
+Sherlock1    files= 12      4.5 GB  ~  4.1 h
+Sherlock2    files= 12      5.1 GB  ~  4.6 h
+Sherlock3    files= 12     12.4 GB  ~ 11.2 h
+Sherlock4    files= 12     10.1 GB  ~  9.1 h
+Sherlock5    files= 15      7.1 GB  ~  6.4 h
+Sherlock6    files= 14     13.4 GB  ~ 12.1 h
+Sherlock7    files= 14      6.9 GB  ~  6.3 h
+Sherlock8    files= 10      8.1 GB  ~  7.3 h
+Sherlock9    files= 13      9.5 GB  ~  8.6 h
+TIMIT        files= 14      9.5 GB  ~  8.6 h
+MOCHATIMIT   files=  4      1.7 GB  ~  1.5 h
+TheMoth      files= 30      7.6 GB  ~  6.9 h
+TOTAL                     95.8 GB  ~ 86.7 h  (float32, 250 Hz)
+as float16 at 250 Hz: 47.9 GB

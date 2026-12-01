@@ -1,0 +1,8 @@
+  train word windows         n=  600  median within-window std: mag=2.74e-13 grad=5.65e-12
+  holdout sentence windows   n=  868  median within-window std: mag=2.84e-13 grad=5.85e-12
+  holdout isolated words     n=   92  median within-window std: mag=3.18e-13 grad=6.59e-12
+  train recording (1/20 subsample)   median per-channel MAD: mag=2.01e-13 grad=4.05e-12
+  holdout sentences (1/20 subsample) median per-channel MAD: mag=1.96e-13 grad=4.18e-12
+
+  implied last-word duration (end - 1.0s - last onset): min=0.022 median=0.360 max=1.780
+  train word durations: p5=0.080 median=0.240 p95=0.610

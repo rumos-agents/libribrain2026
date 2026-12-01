@@ -1,0 +1,20 @@
+[10:30:19] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+sessions 162, words 780212, units 60281, vocab 2001 incl. <rare> (97371 train tokens = 12.8% map to <rare>)
+  train: words  758370  vocab50 tokens 305294  units  58162  vocab50 classes present 50
+  val  : words   11116  vocab50 tokens   4108  units   1007  vocab50 classes present 50
+  test : words   10726  vocab50 tokens   3666  units   1112  vocab50 classes present 50
+  vocab50 words absent from train: []
+[10:30:26] sessions selected 14 of 162; events+index in 7s
+[10:31:11] prepared 10/12 sessions in 45s
+[10:32:43] prepared 12/12 sessions in 137s
+[10:32:43] data ready: 14 sessions, 5.2 h, t=144s
+[10:32:43] index: 49058 usable words, train units 3021, val units 198
+[10:32:43] === RUN noop: {"name": "noop", "steps": 1, "time_budget_s": 1}
+[10:32:43] model A1 params 1.86M, head full (2001 outputs), zero_meg False
+[10:32:43] loss: CE_V + 0.0 * CE_51, freq-weight beta 0.0 (w50 min 1.000 max 1.00), select_tau 1.0
+[10:32:43] precision fp32, workers 3, train words 45631, sampling {'single': 1.0}
+[10:32:45] eval sets (preloaded): val_sentstart=198, val_sentence=514, val_word=1308, trainsub_sentstart=100, trainsub_sentence=208, trainsub_word=500 in 2s
+[10:32:52] EVAL val_sentstart/tau0.5/bacc10=0.1785 val_sentstart/tau0.5/bacc1=0.0000 val_sentence/tau0.5/bacc10=0.2048 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1567 val_word/tau0.5/bacc1=0.0213 trainsub_sentstart/tau0.5/bacc10=0.1527 trainsub_sentstart/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1782 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1518 trainsub_word/tau0.5/bacc1=0.0217 step=2 loss=7.6277 ce_v=7.6277 ce51=0.0000 examples=128 word_epochs=0.0028 elapsed=6.5412 val_loss=7.6626 select_set=val_word val_score=0.1383 select_tau=1.0000 alpha=0.0000 beta=0.0000
+[10:32:52] training done: 2 steps, best val_word bacc10 0.1383
+[10:32:52] RUN_OK noop best 0.1383 t=153s
+[10:32:52] ALL_DONE total 153s

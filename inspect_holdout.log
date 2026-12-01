@@ -1,0 +1,70 @@
+
+===== subj00_holdout01_sentence.npz =====
+  member meg.npy                          compressed=   115.6MB raw=   196.7MB
+  member sentence_n_times.npy             compressed=     0.0MB raw=     0.0MB
+  member sentence_sample_mask.npy         compressed=     0.0MB raw=     0.2MB
+  member word_onsets_s.npy                compressed=     0.0MB raw=     0.0MB
+  member word_mask.npy                    compressed=     0.0MB raw=     0.0MB
+  member sfreq.npy                        compressed=     0.0MB raw=     0.0MB
+  member sentence_extra_end_s.npy         compressed=     0.0MB raw=     0.0MB
+  member shuffle_seed.npy                 compressed=     0.0MB raw=     0.0MB
+  meg                          float32 shape=(156, 306, 1030)
+  sentence_n_times             int64 shape=(156,)
+  sentence_sample_mask         bool shape=(156, 1030)
+  word_onsets_s                float32 shape=(156, 9)
+  word_mask                    bool shape=(156, 9)
+  sfreq                        float64 shape=() value=array(250.)
+  sentence_extra_end_s         float64 shape=() value=array(1.)
+  shuffle_seed                 int64 shape=() value=array(112345)
+
+===== subj00_holdout2_word.npz =====
+  member meg.npy                          compressed=    26.6MB raw=    28.2MB
+  member sfreq.npy                        compressed=     0.0MB raw=     0.0MB
+  member tmin.npy                         compressed=     0.0MB raw=     0.0MB
+  member tmax.npy                         compressed=     0.0MB raw=     0.0MB
+  member shuffle_seed.npy                 compressed=     0.0MB raw=     0.0MB
+  meg                          float32 shape=(92, 306, 250)
+  sfreq                        float64 shape=() value=array(250.)
+  tmin                         float64 shape=() value=array(0.)
+  tmax                         float64 shape=() value=array(1.)
+  shuffle_seed                 int64 shape=() value=array(12345)
+
+--- sentence source structure ---
+  n_sentences=156, padded T=1030 (4.12s)
+  sentence durations (s): min=1.67 median=2.52 max=4.12 total=6.6min
+  sample_mask consistent with n_times: True
+  words/sentence: min=1 median=5.0 max=9 total=868
+  words/sentence histogram: [0, 2, 0, 2, 24, 55, 37, 23, 11, 2]
+  word_mask is a contiguous prefix in every sentence: True
+  NaN onsets among valid words: 0; non-NaN among invalid: 0
+  first-word onset (s): min=0.000 median=0.000 max=1.460
+  inter-onset gaps (s): min=0.010 p5=0.070 median=0.210 p95=0.570 max=0.920
+  negative/zero gaps (unsorted onsets?): 0
+  last onset -> sentence end (s): min=1.022 median=1.360 max=2.780  (sentence_extra_end_s=1.0)
+  onsets on 250Hz grid: max residual 0.5 samples
+  distinct onset patterns: 155 of 156 sentences; patterns occurring >1x: 1 (sizes [2])
+  padding values beyond n_times all zero: True
+
+--- MEG stats: sentence (valid samples only) ---
+  global: mean=-7.325e-14 std=6.496e-12 min=-9.17e-11 max=8.684e-11
+  per-channel std: min=1.274e-13 median=4.831e-12 max=1.874e-11
+  per-channel std (first 12): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+  all-zero channels: []
+  fraction of exact zeros: 0.0000
+  fraction |x|>5: 0.00000, |x|>10: 0.000000
+
+--- word source structure ---
+  n_epochs=92, samples=250 (1.000s), tmin=0.0, tmax=1.0
+
+--- MEG stats: word epochs ---
+  global: mean=-1.043e-13 std=7.088e-12 min=-1.054e-10 max=8.9e-11
+  per-channel std: min=1.38e-13 median=5.331e-12 max=1.97e-11
+  per-channel std (first 12): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+  all-zero channels: []
+  fraction of exact zeros: 0.0000
+  fraction |x|>5: 0.00000, |x|>10: 0.000000
+  word-epoch nearest-neighbour correlation: median=0.173 p95=0.244 max=0.300
+  off-diagonal corr: mean=0.0190 std=0.0629
+
+  sentence-word windows: (868, 306, 250); std=6.528e-12 vs word-epoch std=7.088e-12
+  fraction of sentence windows overlapping the next word's window (gap<1s): 1.000

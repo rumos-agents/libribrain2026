@@ -1,0 +1,38 @@
+(a) all words, lag search +-1 s
+    best lag -316 ms, corr 0.358
+(b/c) by word position: GFP peak latency (ms after onset, 50-400 ms) and pattern lag
+    word 0: n val  198 hold  156 | GFP peak val  396 ms, holdout  396 ms | pattern lag   -72 ms (corr 0.648)
+    word 1: n val  197 hold  154 | GFP peak val  392 ms, holdout  276 ms | pattern lag  -120 ms (corr 0.534)
+    word 2: n val  197 hold  154 | GFP peak val  236 ms, holdout  396 ms | pattern lag  -336 ms (corr 0.365)
+    word 3: n val  192 hold  152 | GFP peak val  364 ms, holdout  332 ms | pattern lag  -376 ms (corr 0.208)
+    GFP time course (first word, every 40 ms from -200 ms):
+       -200 ms  val 0.072  holdout 0.007
+       -160 ms  val 0.062  holdout 0.005
+       -120 ms  val 0.051  holdout 0.007
+        -80 ms  val 0.053  holdout 0.005
+        -40 ms  val 0.072  holdout 0.005
+          0 ms  val 0.078  holdout 0.192
+         40 ms  val 0.074  holdout 0.198
+         80 ms  val 0.080  holdout 0.167
+        120 ms  val 0.072  holdout 0.193
+        160 ms  val 0.069  holdout 0.197
+        200 ms  val 0.135  holdout 0.218
+        240 ms  val 0.109  holdout 0.256
+        280 ms  val 0.162  holdout 0.284
+        320 ms  val 0.192  holdout 0.314
+        360 ms  val 0.162  holdout 0.348
+        400 ms  val 0.228  holdout 0.387
+        440 ms  val 0.231  holdout 0.336
+        480 ms  val 0.252  holdout 0.417
+        520 ms  val 0.222  holdout 0.388
+        560 ms  val 0.234  holdout 0.369
+        600 ms  val 0.233  holdout 0.324
+        640 ms  val 0.188  holdout 0.307
+        680 ms  val 0.206  holdout 0.275
+        720 ms  val 0.183  holdout 0.267
+        760 ms  val 0.157  holdout 0.246
+        800 ms  val 0.181  holdout 0.235
+        840 ms  val 0.202  holdout 0.181
+        880 ms  val 0.152  holdout 0.189
+        920 ms  val 0.165  holdout 0.145
+        960 ms  val 0.149  holdout 0.144

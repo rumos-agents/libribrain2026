@@ -1,0 +1,355 @@
+[REF        0s] python 3.14.7 | smoke=True | temp=/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp | out=/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/out
+[REF        0s] disk free at /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp: 832.9 GB (needs ~25 GB: data 4.5, T5 3, 2 ckpts x 7.3)
+[REF        0s] extracted repo code to /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+[REF        4s] torch 2.11.0+cpu cuda=False cpus=12
+[REF        4s] overrides: {'infra.folder': '/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80', 'infra.cluster': None, 'infra.workdir': None, 'use_wandb': False, 'data.num_workers': 2, 'data.query': "subject == 'LibriBrain100/0' and task == 'Sherlock1' and ((session == '10' and run == '1') or (session == '11' and run == '2') or (session == '12' and run == '2'))", 'trainer_config.n_epochs': 1, 'data.feature.model_name': 't5-small', 'brain_model_config.n_subjects': 10}
+[REF        4s] setup_run: events, MEG preprocessing, T5 embeddings, loaders ...
+Loaded 1 subjects and 2253 words
+Preprocessing text
+Using dataset-provided train/val/test splits
+  0%|          | 0/3 [00:00<?, ?it/s]100%|##########| 3/3 [00:00<00:00, 640.78it/s]
+[REF       11s] train: 1868 segments, 15 batches
+[REF       11s] val: 3427 segments, 27 batches
+[REF       11s] test: 3576 segments, 28 batches
+[REF       11s] fit ...
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+Seed set to 0
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/callbacks/model_checkpoint.py:881: Checkpoint directory /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80 exists and is not empty.
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/utilities/model_summary/model_summary.py:543: The total number of parameters detected may be inaccurate because the model contains an instance of `UninitializedParameter`. To get an accurate number, set `self.example_input_array` in your LightningModule.
+Neuro shape:  torch.Size([128, 306, 150])
+Feature shape:  torch.Size([128, 512])
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type               ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ model             │ SimpleConvTimeAgg  │  9.3 M │ train │     0 │
+│ 1 │ transformer       │ TransformerEncoder │ 67.2 M │ train │     0 │
+│ 2 │ loss              │ SigLipLoss         │      2 │ train │     0 │
+│ 3 │ metrics           │ ModuleDict         │      0 │ train │     0 │
+│ 4 │ retrieval_metrics │ ModuleDict         │      0 │ train │     0 │
+└───┴───────────────────┴────────────────────┴────────┴───────┴───────┘
+Trainable params: 76.5 M                                                        
+Non-trainable params: 0                                                         
+Total params: 76.5 M                                                            
+Total estimated model params size (MB): 305.954                                 
+Modules in train mode: 511                                                      
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]Sanity Checking DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]Sanity Checking DataLoader 0: 100%|##########| 2/2 [00:01<00:00,  1.47it/s]                                                                           /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/loops/fit_loop.py:321: The number of training batches (15) is smaller than the logging interval Trainer(log_every_n_steps=20). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+
+Validation: |          | 0/? [00:00<?, ?it/s][A/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/27 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|##########| 27/27 [00:17<00:00,  1.52it/s][A[REF       33s] val stage=fit epoch=0 step=0 val_retrieval_acc10_vocab=libribrain50_macro_0=0.21276596188545227 acc1_macro=0.021276595070958138 train_loss=None val_loss=9.662975311279297
+
+                                                                        [A┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃            Validate metric            ┃             DataLoader 0             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│             val_cnn_loss              │          9.361221313476562           │
+│      val_contrastive_cosine_sim       │         0.034529343247413635         │
+│       val_contrastive_mean_rank       │          63.07703399658203           │
+│      val_contrastive_median_rank      │                 63.0                 │
+│       val_contrastive_top1_acc        │         0.008170410990715027         │
+│       val_contrastive_top5_acc        │         0.03939305618405342          │
+│ val_retrieval_acc10_instance-agg_siz… │         0.009242144413292408         │
+│ val_retrieval_acc10_instance-agg_voc… │         0.21276596188545227          │
+│    val_retrieval_acc10_size=all_0     │         0.00671140942722559          │
+│ val_retrieval_acc10_size=all_macro_0  │         0.009242144413292408         │
+│ val_retrieval_acc10_vocab=libribrain… │         0.24923548102378845          │
+│ val_retrieval_acc10_vocab=libribrain… │         0.21276596188545227          │
+│ val_retrieval_acc1_instance-agg_size… │        0.0009242144296877086         │
+│ val_retrieval_acc1_instance-agg_voca… │         0.021276595070958138         │
+│     val_retrieval_acc1_size=all_0     │        0.00029180041747167706        │
+│  val_retrieval_acc1_size=all_macro_0  │        0.0009242144296877086         │
+│ val_retrieval_acc1_vocab=libribrain5… │         0.012996941804885864         │
+│ val_retrieval_acc1_vocab=libribrain5… │         0.021276595070958138         │
+│ val_retrieval_rank_instance-agg_size… │                539.0                 │
+│ val_retrieval_rank_instance-agg_voca… │                 23.0                 │
+│     val_retrieval_rank_size=all_0     │                386.0                 │
+│  val_retrieval_rank_size=all_macro_0  │          540.4759521484375           │
+│ val_retrieval_rank_vocab=libribrain5… │                 17.0                 │
+│ val_retrieval_rank_vocab=libribrain5… │                 23.0                 │
+│  val_sentence_bleu1_correct=False_0   │                 0.0                  │
+│   val_sentence_bleu1_correct=True_0   │                 0.0                  │
+│  val_sentence_bleu2_correct=False_0   │                 0.0                  │
+│   val_sentence_bleu2_correct=True_0   │                 0.0                  │
+│         val_transformer_loss          │          9.662975311279297           │
+└───────────────────────────────────────┴──────────────────────────────────────┘
+Training: |          | 0/? [00:00<?, ?it/s]Training: |          | 0/? [00:00<?, ?it/s]Epoch 0:   0%|          | 0/15 [00:00<?, ?it/s]Epoch 0: 100%|##########| 15/15 [00:25<00:00,  0.60it/s]Epoch 0: 100%|##########| 15/15 [00:25<00:00,  0.60it/s, val_cnn_loss=9.360, val_transformer_loss=9.660, val_contrastive_cosine_sim=0.0345, val_contrastive_median_rank=63.00, val_contrastive_mean_rank=63.10, val_contrastive_top1_acc=0.00817, val_contrastive_top5_acc=0.0394]/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/27 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|##########| 27/27 [00:17<00:00,  1.53it/s][A[REF       77s] val stage=fit epoch=0 step=15 val_retrieval_acc10_vocab=libribrain50_macro_0=0.21276596188545227 acc1_macro=0.021276595070958138 train_loss=None val_loss=5.858990669250488
+
+                                                                        [AEpoch 0: 100%|##########| 15/15 [00:44<00:00,  0.34it/s, val_cnn_loss=9.240, val_transformer_loss=5.860, val_contrastive_cosine_sim=0.525, val_contrastive_median_rank=63.00, val_contrastive_mean_rank=63.10, val_contrastive_top1_acc=0.00817, val_contrastive_top5_acc=0.0391] [REF       77s] train epoch 0 done, fit time 0.02 h
+Epoch 0: 100%|##########| 15/15 [00:44<00:00,  0.34it/s, val_cnn_loss=9.240, val_transformer_loss=5.860, val_contrastive_cosine_sim=0.525, val_contrastive_median_rank=63.00, val_contrastive_mean_rank=63.10, val_contrastive_top1_acc=0.00817, val_contrastive_top5_acc=0.0391, train_cnn_loss=9.550, train_transformer_loss=6.240]Metric val_retrieval_acc10_vocab=libribrain50_macro_0 improved. New best score: 0.213
+`Trainer.fit` stopped: `max_epochs=1` reached.
+Epoch 0: 100%|##########| 15/15 [00:47<00:00,  0.31it/s, val_cnn_loss=9.240, val_transformer_loss=5.860, val_contrastive_cosine_sim=0.525, val_contrastive_median_rank=63.00, val_contrastive_mean_rank=63.10, val_contrastive_top1_acc=0.00817, val_contrastive_top5_acc=0.0391, train_cnn_loss=9.550, train_transformer_loss=6.240]
+[REF       81s] fit done in 70s; best=/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt epoch=0 score=0.21276596188545227
+Restoring states from the checkpoint path at /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt
+Loaded model weights from the checkpoint at /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Testing: |          | 0/? [00:00<?, ?it/s]/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+Testing: |          | 0/? [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/28 [00:00<?, ?it/s]Testing DataLoader 0: 100%|##########| 28/28 [00:18<00:00,  1.54it/s][REF      101s] test stage=test_best epoch=1 step=15 val_retrieval_acc10_vocab=libribrain50_macro_0=None acc1_macro=None train_loss=None val_loss=None
+Testing DataLoader 0: 100%|##########| 28/28 [00:19<00:00,  1.44it/s]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃             Test metric              ┃             DataLoader 0              ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│            test_cnn_loss             │           9.233428001403809           │
+│     test_contrastive_cosine_sim      │          0.5244078040122986           │
+│      test_contrastive_mean_rank      │          63.365631103515625           │
+│     test_contrastive_median_rank     │                 63.0                  │
+│      test_contrastive_top1_acc       │         0.007829977199435234          │
+│      test_contrastive_top5_acc       │         0.039709173142910004          │
+│ test_retrieval_acc10_instance-agg_s… │         0.008733624592423439          │
+│ test_retrieval_acc10_instance-agg_v… │          0.21739129722118378          │
+│   test_retrieval_acc10_size=all_0    │         0.002796420594677329          │
+│ test_retrieval_acc10_size=all_macro… │         0.008733624592423439          │
+│ test_retrieval_acc10_vocab=libribra… │          0.24140453338623047          │
+│ test_retrieval_acc10_vocab=libribra… │          0.21739129722118378          │
+│ test_retrieval_acc1_instance-agg_si… │         0.0008733624708838761         │
+│ test_retrieval_acc1_instance-agg_vo… │         0.021739130839705467          │
+│    test_retrieval_acc1_size=all_0    │         0.0002796420594677329         │
+│ test_retrieval_acc1_size=all_macro_0 │         0.0008733624708838761         │
+│ test_retrieval_acc1_vocab=libribrai… │         0.009509875439107418          │
+│ test_retrieval_acc1_vocab=libribrai… │         0.021739130839705467          │
+│ test_retrieval_rank_instance-agg_si… │                 572.0                 │
+│ test_retrieval_rank_instance-agg_vo… │                 22.0                  │
+│    test_retrieval_rank_size=all_0    │                 570.0                 │
+│ test_retrieval_rank_size=all_macro_0 │           571.9755249023438           │
+│ test_retrieval_rank_vocab=libribrai… │                 26.0                  │
+│ test_retrieval_rank_vocab=libribrai… │                 22.5                  │
+│ test_sentence_bleu1_correct=False_0  │                  0.0                  │
+│  test_sentence_bleu1_correct=True_0  │                  0.0                  │
+│ test_sentence_bleu2_correct=False_0  │                  0.0                  │
+│  test_sentence_bleu2_correct=True_0  │                  0.0                  │
+│        test_transformer_loss         │           5.866184234619141           │
+└──────────────────────────────────────┴───────────────────────────────────────┘
+Restoring states from the checkpoint path at /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt
+Loaded model weights from the checkpoint at /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/.venv/lib/python3.14/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+Validation: |          | 0/? [00:00<?, ?it/s]Validation: |          | 0/? [00:00<?, ?it/s]Validation DataLoader 0:   0%|          | 0/27 [00:00<?, ?it/s]Validation DataLoader 0: 100%|##########| 27/27 [00:17<00:00,  1.52it/s][REF      121s] val stage=val_best epoch=1 step=15 val_retrieval_acc10_vocab=libribrain50_macro_0=0.21276596188545227 acc1_macro=0.021276595070958138 train_loss=None val_loss=5.858990669250488
+Validation DataLoader 0: 100%|##########| 27/27 [00:18<00:00,  1.43it/s]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃            Validate metric            ┃             DataLoader 0             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│             val_cnn_loss              │          9.239392280578613           │
+│      val_contrastive_cosine_sim       │          0.5250235199928284          │
+│       val_contrastive_mean_rank       │          63.076744079589844          │
+│      val_contrastive_median_rank      │                 63.0                 │
+│       val_contrastive_top1_acc        │         0.008170410990715027         │
+│       val_contrastive_top5_acc        │          0.0391012541949749          │
+│ val_retrieval_acc10_instance-agg_siz… │         0.009242144413292408         │
+│ val_retrieval_acc10_instance-agg_voc… │         0.21276596188545227          │
+│    val_retrieval_acc10_size=all_0     │        0.0049606068059802055         │
+│ val_retrieval_acc10_size=all_macro_0  │         0.009242144413292408         │
+│ val_retrieval_acc10_vocab=libribrain… │         0.15061162412166595          │
+│ val_retrieval_acc10_vocab=libribrain… │         0.21276596188545227          │
+│ val_retrieval_acc1_instance-agg_size… │        0.0009242144296877086         │
+│ val_retrieval_acc1_instance-agg_voca… │         0.021276595070958138         │
+│     val_retrieval_acc1_size=all_0     │        0.00029180041747167706        │
+│  val_retrieval_acc1_size=all_macro_0  │        0.0009242144296877086         │
+│ val_retrieval_acc1_vocab=libribrain5… │         0.012996941804885864         │
+│ val_retrieval_acc1_vocab=libribrain5… │         0.021276595070958138         │
+│ val_retrieval_rank_instance-agg_size… │                539.0                 │
+│ val_retrieval_rank_instance-agg_voca… │                 23.0                 │
+│     val_retrieval_rank_size=all_0     │                545.0                 │
+│  val_retrieval_rank_size=all_macro_0  │          540.4893798828125           │
+│ val_retrieval_rank_vocab=libribrain5… │                 31.0                 │
+│ val_retrieval_rank_vocab=libribrain5… │          23.010639190673828          │
+│  val_sentence_bleu1_correct=False_0   │                 0.0                  │
+│   val_sentence_bleu1_correct=True_0   │                 0.0                  │
+│  val_sentence_bleu2_correct=False_0   │                 0.0                  │
+│   val_sentence_bleu2_correct=True_0   │                 0.0                  │
+│         val_transformer_loss          │          5.858990669250488           │
+└───────────────────────────────────────┴──────────────────────────────────────┘
+[REF      121s] extras on cpu
+[REF      121s] loaded best weights: missing=2 unexpected=0
+/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/dascoli/neuralset/neuralset/features/text.py:419: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  latent = torch.Tensor(next(self._get_latents([event])))
+[REF      121s] vocab50 embeddings (50, 512); not in any split's events (fresh T5, no batch padding): ['really']
+[REF      126s] ses-11 preprocessed through the standalone path in 4s: (306, 67500)
+[REF      129s] val loader windows read in 3s
+[REF      162s] KNOWN-ANSWER CHECK pass: input maxdiff=0.00e+00 prep maxdiff=3.8075321810993046e-06 y_pred maxdiff=0.00e+00 (loader-input 0.00e+00) cand-emb maxdiff=0.00e+00 scores maxdiff=0.00e+00 rank mismatches=0/1308 acc10 reproduced=0.2128 pipeline export=0.2127659574468085 logged=0.21276596188545227
+[REF      179s] VAL ses-11 [full] acc10_macro(47 present cand)=0.2128 acc1=0.0213 n_tok=1308 n_seq=198 mean_avail=3.00s
+[REF      193s] VAL ses-11 [sentstart] acc10_macro(47 present cand)=0.2128 acc1=0.0213 n_tok=1308 n_seq=466 mean_avail=2.24s
+[REF      219s] VAL ses-11 [isolated] acc10_macro(47 present cand)=0.2128 acc1=0.0213 n_tok=1308 n_seq=3427 mean_avail=1.00s
+[REF      245s] holdout preprocessed in 25s (248 MNE 'filter longer than signal' warnings: expected, epochs are 1-4 s)
+[REF      249s] HOLDOUT rows=960 (sentence 868 + word 92) -> /home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/out/holdout_dascoli_scores.npz; min avail 1.00s
+{
+ "status": "ok",
+ "smoke": true,
+ "infra_overrides": {
+  "infra.folder": "/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80",
+  "infra.cluster": "None",
+  "infra.workdir": "None",
+  "use_wandb": "False",
+  "data.num_workers": "2",
+  "data.query": "subject == 'LibriBrain100/0' and task == 'Sherlock1' and ((session == '10' and run == '1') or (session == '11' and run == '2') or (session == '12' and run == '2'))",
+  "trainer_config.n_epochs": "1",
+  "data.feature.model_name": "t5-small",
+  "brain_model_config.n_subjects": "10"
+ },
+ "job_folder": "/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80",
+ "prepare_s": 7.5,
+ "n_train_segments": 1868,
+ "n_val_segments": 3427,
+ "n_test_segments": 3576,
+ "train_s": 69.6,
+ "best_ckpt": "/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/temp/runs/results/sentence_decoding/libribrain100/data.query=subject-==-LibriBrain10[.]==-2-or-session-==-12-and-run-==-2-fae8fe80/best.ckpt",
+ "best_monitor_score": 0.21276596188545227,
+ "epochs_run": 1,
+ "best_epoch": 0,
+ "best_global_step": 15,
+ "best_state_dict_dropped_uninitialized": [
+  "model.time_agg_out.Ua.weight",
+  "model.time_agg_out.Ua.bias"
+ ],
+ "best_state_dict": "/home/rumo/Work/python/competitions/libribrain2026/kaggle/dascoli_ref/smoke_work/out/best_state_dict.pt",
+ "best_state_dict_mb": 306.6,
+ "test_s": 20.1,
+ "test_metrics": {
+  "test_cnn_loss": 9.233428001403809,
+  "test_transformer_loss": 5.866184234619141,
+  "test_contrastive_cosine_sim": 0.5244078040122986,
+  "test_contrastive_median_rank": 63.0,
+  "test_contrastive_mean_rank": 63.365631103515625,
+  "test_contrastive_top1_acc": 0.007829977199435234,
+  "test_contrastive_top5_acc": 0.039709173142910004,
+  "test_retrieval_rank_size=all_0": 570.0,
+  "test_retrieval_rank_size=all_macro_0": 571.9755249023438,
+  "test_retrieval_rank_instance-agg_size=all_0": 572.0,
+  "test_retrieval_acc1_size=all_0": 0.0002796420594677329,
+  "test_retrieval_acc1_size=all_macro_0": 0.0008733624708838761,
+  "test_retrieval_acc1_instance-agg_size=all_0": 0.0008733624708838761,
+  "test_retrieval_acc10_size=all_0": 0.002796420594677329,
+  "test_retrieval_acc10_size=all_macro_0": 0.008733624592423439,
+  "test_retrieval_acc10_instance-agg_size=all_0": 0.008733624592423439,
+  "test_retrieval_rank_vocab=libribrain50_0": 26.0,
+  "test_retrieval_rank_vocab=libribrain50_macro_0": 22.5,
+  "test_retrieval_rank_instance-agg_vocab=libribrain50_0": 22.0,
+  "test_retrieval_acc1_vocab=libribrain50_0": 0.009509875439107418,
+  "test_retrieval_acc1_vocab=libribrain50_macro_0": 0.021739130839705467,
+  "test_retrieval_acc1_instance-agg_vocab=libribrain50_0": 0.021739130839705467,
+  "test_retrieval_acc10_vocab=libribrain50_0": 0.24140453338623047,
+  "test_retrieval_acc10_vocab=libribrain50_macro_0": 0.21739129722118378,
+  "test_retrieval_acc10_instance-agg_vocab=libribrain50_0": 0.21739129722118378,
+  "test_sentence_bleu1_correct=False_0": 0.0,
+  "test_sentence_bleu2_correct=False_0": 0.0,
+  "test_sentence_bleu1_correct=True_0": 0.0,
+  "test_sentence_bleu2_correct=True_0": 0.0
+ },
+ "val_metrics_best": {
+  "val_cnn_loss": 9.239392280578613,
+  "val_transformer_loss": 5.858990669250488,
+  "val_contrastive_cosine_sim": 0.5250235199928284,
+  "val_contrastive_median_rank": 63.0,
+  "val_contrastive_mean_rank": 63.076744079589844,
+  "val_contrastive_top1_acc": 0.008170410990715027,
+  "val_contrastive_top5_acc": 0.0391012541949749,
+  "val_retrieval_rank_size=all_0": 545.0,
+  "val_retrieval_rank_size=all_macro_0": 540.4893798828125,
+  "val_retrieval_rank_instance-agg_size=all_0": 539.0,
+  "val_retrieval_acc1_size=all_0": 0.00029180041747167706,
+  "val_retrieval_acc1_size=all_macro_0": 0.0009242144296877086,
+  "val_retrieval_acc1_instance-agg_size=all_0": 0.0009242144296877086,
+  "val_retrieval_acc10_size=all_0": 0.0049606068059802055,
+  "val_retrieval_acc10_size=all_macro_0": 0.009242144413292408,
+  "val_retrieval_acc10_instance-agg_size=all_0": 0.009242144413292408,
+  "val_retrieval_rank_vocab=libribrain50_0": 31.0,
+  "val_retrieval_rank_vocab=libribrain50_macro_0": 23.010639190673828,
+  "val_retrieval_rank_instance-agg_vocab=libribrain50_0": 23.0,
+  "val_retrieval_acc1_vocab=libribrain50_0": 0.012996941804885864,
+  "val_retrieval_acc1_vocab=libribrain50_macro_0": 0.021276595070958138,
+  "val_retrieval_acc1_instance-agg_vocab=libribrain50_0": 0.021276595070958138,
+  "val_retrieval_acc10_vocab=libribrain50_0": 0.15061162412166595,
+  "val_retrieval_acc10_vocab=libribrain50_macro_0": 0.21276596188545227,
+  "val_retrieval_acc10_instance-agg_vocab=libribrain50_0": 0.21276596188545227,
+  "val_sentence_bleu1_correct=False_0": 0.0,
+  "val_sentence_bleu2_correct=False_0": 0.0,
+  "val_sentence_bleu1_correct=True_0": 0.0,
+  "val_sentence_bleu2_correct=True_0": 0.0
+ },
+ "val_word_export": {
+  "n_items": 1308,
+  "n_candidates": 47,
+  "recomputed_acc10_macro": 0.2127659574468085,
+  "recomputed_acc1_macro": 0.02127659574468085,
+  "recomputed_acc10_micro": 0.15061162079510704
+ },
+ "test_word_export": {
+  "n_items": 1367,
+  "n_candidates": 46,
+  "recomputed_acc10_macro": 0.21739130434782608,
+  "recomputed_acc1_macro": 0.021739130434782608,
+  "recomputed_acc10_micro": 0.24140453547915142
+ },
+ "val_acc10": 0.21276596188545227,
+ "val_acc1": 0.021276595070958138,
+ "test_acc10": 0.21739129722118378,
+ "test_acc1": 0.021739130839705467,
+ "extras_errors": [],
+ "best_state_dict_weights_only_ok": true,
+ "vocab50_columns": {
+  "competition": [
+   "is",
+   "the",
+   "a",
+   "to",
+   "it",
+   "i",
+   "not",
+   "was",
+   "we",
+   "be",
+   "he",
+   "that",
+   "have",
+   "this",
+   "they",
+   "of",
+   "there",
+   "and",
+   "are",
+   "in",
+   "but",
+   "will",
+   "so",
+   "all",
+   "my",
+REF_DONE val_acc10=0.21276596188545227 test_acc10=0.21739129722118378 val_acc1=0.021276595070958138 test_acc1=0.021739130839705467 best_epoch=0 train_h=0.02 inf_check=pass inf_acc10=0.2127659574468085 val_acc10_full=0.2127659574468085 val_acc10_sentstart=0.2127659574468085 val_acc10_isolated=0.2127659574468085 holdout_rows=960 extras_errors=0 status=ok
+EXIT CODE: 0

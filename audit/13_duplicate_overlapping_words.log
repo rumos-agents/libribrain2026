@@ -1,0 +1,12 @@
+total word rows: 780212
+consecutive-within-unit pairs with IDENTICAL onset (<1us apart): 4
+consecutive-within-unit pairs with onset(i+1) < onset(i) (out of time order): 0
+consecutive-within-unit pairs whose [onset,onset+dur) intervals OVERLAP: 74 (0.0095% of within-unit consecutive pairs)
+  example overlap: unit 1422 onset 566.748 dur 0.290 (end 567.038) -> next onset 566.988 dur 0.150
+  example overlap: unit 3233 onset 1166.840 dur 0.290 (end 1167.130) -> next onset 1167.020 dur 0.150
+  example overlap: unit 3694 onset 1788.586 dur 0.330 (end 1788.916) -> next onset 1788.906 dur 0.220
+  example overlap: unit 3953 onset 421.312 dur 0.400 (end 421.712) -> next onset 421.662 dur 0.110
+  example overlap: unit 6128 onset 2157.656 dur 1.700 (end 2159.356) -> next onset 2159.236 dur 0.250
+  overlap magnitude: median 0.0300s, max 1.5200s
+
+exact duplicate (sess, onset, dur, label) rows anywhere in the dataset: 1

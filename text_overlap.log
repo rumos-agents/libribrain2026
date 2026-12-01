@@ -1,0 +1,24 @@
+162 sessions
+
+== val/test sessions vs train ==
+  Sherlock1   ses-11  val  : 6-grams in train   0.8%  sentences verbatim in train 1/192
+  Sherlock1   ses-12  test : 6-grams in train   0.8%  sentences verbatim in train 2/167
+  TheMoth     ses-29  val  : 6-grams in train   0.2%  sentences verbatim in train 0/170
+  MOCHATIMIT  ses-2   val  : 6-grams in train  34.8%  sentences verbatim in train 210/228
+  TheMoth     ses-30  test : 6-grams in train   0.1%  sentences verbatim in train 0/189
+  MOCHATIMIT  ses-3   test : 6-grams in train  35.7%  sentences verbatim in train 209/228
+
+== val vs test per corpus ==
+  Sherlock1  : test 6-grams also in val   0.4%; shared sentences 1 (val 192, test 167)
+  TheMoth    : test 6-grams also in val   0.0%; shared sentences 0 (val 170, test 189)
+  MOCHATIMIT : test 6-grams also in val  35.6%; shared sentences 227 (val 228, test 228)
+
+== session pairs sharing >20% of 6-grams (repeated stimuli) ==
+  MOCHATIMIT ses-1 (train) ~ MOCHATIMIT ses-4 (train): 34%
+  MOCHATIMIT ses-2 (val) ~ MOCHATIMIT ses-3 (test): 36%
+  (2 pairs)
+
+== TIMIT utterances ==
+  utterances 6300, distinct texts 2365, kinds {'SX': 3150, 'SI': 1890, 'SA': 1260}
+  texts read more than once: 455 (max repeats 630); utterances with a repeated text: 4390
+  repeated texts spanning >1 session: 455

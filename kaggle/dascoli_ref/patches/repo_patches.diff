@@ -1,0 +1,74 @@
+diff --git i/neuralset/neuralset/studies/libribrain100.py w/neuralset/neuralset/studies/libribrain100.py
+index 28370ad..f82de3f 100644
+--- i/neuralset/neuralset/studies/libribrain100.py
++++ w/neuralset/neuralset/studies/libribrain100.py
+@@ -118,6 +118,13 @@ class LibriBrain100(BaseData):
+         words = words.dropna(subset=["segment", "timemeg"])
+         words["segment"] = words["segment"].astype(str).str.strip()
+         words = words.loc[words.segment != ""]
++        # PATCH: drop words with a negative duration (Word requires duration >= 0)
++        _dur = pd.to_numeric(_column_or_default(words, "duration", 0.0), errors="coerce")
++        _neg = (_dur < 0).to_numpy()
++        if _neg.any():
++            print(f"LibriBrain100 {self.run_key}: dropping {int(_neg.sum())} word(s) with "
++                  f"negative duration {_dur[_neg].tolist()}", flush=True)
++            words = words.loc[~_neg]
+ 
+         out = pd.DataFrame(
+             {
+diff --git i/sentence_decoding/decoder.py w/sentence_decoding/decoder.py
+index 9164af6..4de60c3 100644
+--- i/sentence_decoding/decoder.py
++++ w/sentence_decoding/decoder.py
+@@ -7,14 +7,18 @@
+ import os
+ import typing as tp
+ 
+-import kenlm
+ import torch
+ 
++try:  # PATCH: kenlm optional (only used when lm_path is set)
++    import kenlm
++except ImportError:  # pragma: no cover
++    kenlm = None
++
+ 
+ class BeamState:
+ 
+     def __init__(
+-        self, sentence: str = "", score: float = 0.0, lm_state: kenlm.State = None
++        self, sentence: str = "", score: float = 0.0, lm_state=None
+     ):
+         self.sentence = sentence
+         self.score = score
+diff --git i/sentence_decoding/main.py w/sentence_decoding/main.py
+index 7f3f976..648b241 100644
+--- i/sentence_decoding/main.py
++++ w/sentence_decoding/main.py
+@@ -13,7 +13,6 @@ import lightning.pytorch as pl
+ import numpy as np
+ import pandas as pd
+ import pydantic
+-import wandb
+ import yaml
+ from lightning.pytorch.callbacks import (
+     EarlyStopping,
+@@ -29,7 +28,7 @@ from sentence_decoding.utils import (
+     StandardScaler,
+     preprocess_text,
+ )
+-from pytorch_lightning.loggers import WandbLogger
++WandbLogger = tp.Any  # PATCH: lazy import (wandb not installed)
+ from torch import nn
+ from torch.utils.data import DataLoader
+ from tqdm import tqdm
+@@ -384,6 +383,9 @@ class Experiment(pydantic.BaseModel):
+         )
+ 
+         if self.use_wandb:
++            import wandb  # PATCH: lazy import
++            from lightning.pytorch.loggers import WandbLogger
++
+             print(self.project)
+             wandb.login()
+             exp_group, exp_name = self.infra.folder.split("/")[-2:]

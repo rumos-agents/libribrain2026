@@ -1,0 +1,6 @@
+[
+  {
+    "name": "data-description",
+    "content": "This competition uses the **LibriBrain100** dataset, a large-scale MEG dataset of neural responses recorded while participants listened to speech. The full dataset is hosted on [HuggingFace](https://huggingface.co/datasets/pnpl/LibriBrain) and can be loaded directly using the PNPL library.\n\n### Tracks\n\n- **Track 1 (Deep):** Data from a single deeply-sampled subject (`subj0`), recorded across a wide range of stimuli including audiobooks, phonetically balanced speech corpora, and narrative podcasts.\n- **Track 2 (Broad):** Data from 32 held-out subjects with varying amounts of labelled data per subject (ranging from ~40 minutes down to subject identifiers only).\n\n\n### Getting Started\n\nAll data loading and submission utilities are provided through the PNPL library. See the starter notebook for a complete walkthrough covering installation, data loading, and submission file generation.\n\n```\npip install pnpl\n```"
+  }
+]

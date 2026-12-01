@@ -1,0 +1,22 @@
+[00:41:35] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+[00:41:42] sessions selected 4 of 166; events+index in 7s
+[00:41:42] data ready: 4 sessions, 1.1 h, t=7s
+[00:41:42] index: 9532 usable words, train units 358, val units 198
+[00:41:42] broad: 2 subjects, 2 sessions, 0.48 h, 4237 words; 68.7% of train units (= crop share when broad_weight is None)
+[00:41:42]   sub-1..12: 1 subjects, 0.38 h, 3427 words (per subject 0.38 h, 3427 words)
+[00:41:42]   sub-23..32: 1 subjects, 0.10 h, 810 words (per subject 0.10 h, 810 words)
+[00:41:42] broad eval filter: sub-0 texts also heard by loaded broad sessions [('Sherlock1', '11')] excluded from val/test; val units remaining 0 of 198, test units remaining 0 of 0
+[00:41:42] === RUN vit_binary: {"name": "vit_binary", "arch": "A1", "subject_embed": "binary", "alpha": 4.0, "beta": 1.0}
+[00:41:42] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:41:42] subjects: subject_embed binary, broad_weight None (None = proportional to train units)
+[00:41:42] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:41:42] eval sets: trainsub_sentence=21, trainsub_word=59
+[00:41:43] step 10 loss 19.5599 (CE_V 7.5868, CE_51 2.9933) lr 7.50e-04 18.76 it/s elapsed 1s
+[00:41:44] EVAL trainsub_sentence/tau0.5/bacc10=0.0833 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1136 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=19.2547 ce_v=7.5140 ce51=2.9352 examples=120 elapsed=0.9110 val_score=-1 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:41:44] step 20 loss 18.7012 (CE_V 7.3796, CE_51 2.8304) lr 2.50e-04 15.07 it/s elapsed 1s
+[00:41:44] step 30 loss 18.5324 (CE_V 7.3115, CE_51 2.8052) lr 0.00e+00 20.07 it/s elapsed 2s
+[00:41:44] EVAL trainsub_sentence/tau0.5/bacc10=0.0909 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1364 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=18.5324 ce_v=7.3115 ce51=2.8052 examples=240 elapsed=1.7903 val_score=-1 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:41:44] training done: 30 steps, best val_sentence bacc10 -1.0000
+[00:41:46] holdout: 960 rows, tau=0.0, best step 15 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/final/smoke_broad_ses11/vit_binary/submission_deep.csv
+[00:41:46] RUN_OK vit_binary best -1.0000 t=11s
+[00:41:46] ALL_DONE total 11s

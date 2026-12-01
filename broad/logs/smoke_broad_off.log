@@ -1,0 +1,23 @@
+[00:47:25] env {'python': '3.14.7', 'torch': '2.14.1+cpu', 'device': 'cpu', 'gpu': None, 'n_gpu': 0, 'cpus': 12}
+sessions 162, words 780212, units 60281, vocab 2001 incl. <rare> (97371 train tokens = 12.8% map to <rare>)
+  train: words  758370  vocab50 tokens 305294  units  58162  vocab50 classes present 50
+  val  : words   11116  vocab50 tokens   4108  units   1007  vocab50 classes present 50
+  test : words   10726  vocab50 tokens   3666  units   1112  vocab50 classes present 50
+  vocab50 words absent from train: []
+[00:47:32] sessions selected 2 of 162; events+index in 7s
+[00:47:32] data ready: 2 sessions, 0.6 h, t=7s
+[00:47:32] index: 5295 usable words, train units 112, val units 198
+[00:47:32] === RUN vit_none: {"name": "vit_none", "arch": "A1", "alpha": 4.0, "beta": 1.0}
+[00:47:32] model A1 params 0.89M, head full (2001 outputs), zero_meg False
+[00:47:32] loss: CE_V + 4.0 * CE_51, freq-weight beta 1.0 (w50 min 0.153 max 18.97), select_tau 0.0
+[00:47:32] precision fp32, workers 0, train words 1868, sampling default
+[00:47:32] eval sets: val_sentence=56, val_word=138, trainsub_sentence=21, trainsub_word=59
+[00:47:33] step 10 loss 21.6913 (CE_V 8.2401, CE_51 3.3628) lr 7.50e-04 19.10 it/s elapsed 1s
+[00:47:34] EVAL val_sentence/tau0.5/bacc10=0.1852 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1111 val_word/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0227 trainsub_word/tau0.5/bacc10=0.1364 trainsub_word/tau0.5/bacc1=0.0000 step=15 loss=21.5229 ce_v=8.1519 ce51=3.3427 examples=120 word_epochs=0.2907 elapsed=1.1746 val_loss=14.2345 val_score=0.2310 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:47:34] step 20 loss 21.2583 (CE_V 8.0692, CE_51 3.2973) lr 2.50e-04 10.84 it/s elapsed 1s
+[00:47:34] step 30 loss 20.2754 (CE_V 7.8283, CE_51 3.1118) lr 0.00e+00 19.70 it/s elapsed 2s
+[00:47:35] EVAL val_sentence/tau0.5/bacc10=0.2037 val_sentence/tau0.5/bacc1=0.0000 val_word/tau0.5/bacc10=0.1852 val_word/tau0.5/bacc1=0.0000 trainsub_sentence/tau0.5/bacc10=0.1364 trainsub_sentence/tau0.5/bacc1=0.0000 trainsub_word/tau0.5/bacc10=0.1818 trainsub_word/tau0.5/bacc1=0.0000 step=30 loss=20.2754 ce_v=7.8283 ce51=3.1118 examples=240 word_epochs=0.5915 elapsed=2.2804 val_loss=13.9286 val_score=0.2395 select_tau=0.0000 alpha=4.0000 beta=1.0000
+[00:47:35] training done: 30 steps, best val_sentence bacc10 0.2395
+[00:47:36] holdout: 960 rows, tau=0.0, best step 30 -> /home/rumo/Work/python/competitions/libribrain2026_broad/runs/final2/smoke_broad_off/vit_none/submission_deep.csv
+[00:47:36] RUN_OK vit_none best 0.2395 t=12s
+[00:47:36] ALL_DONE total 12s
